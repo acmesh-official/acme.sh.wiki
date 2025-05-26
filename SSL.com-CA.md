@@ -1,6 +1,6 @@
-SSL.com is providing free 104 days certs. 
+SSL.com is providing free 396 day certs. 
 
-The cert can only contain one domain and its `www` sub domain.
+The cert can only contain one domain and its `www` sub domain unless you have a paid account.
 
 No wildcard certs.
 
