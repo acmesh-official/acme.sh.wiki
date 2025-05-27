@@ -1178,7 +1178,7 @@ services:
 
 </details>
 
-### Example `multideploy.yaml` for three docker containers:
+### Example `multideploy.yaml` for five various deployments:
 ```yaml
 # check your acme.sh version in wiki!
 version: 1.0
@@ -1188,9 +1188,9 @@ services:
     hook: "docker"
     environment:
       - DEPLOY_DOCKER_CONTAINER_LABEL: "sh.acme.autoload.service=traefik"
-      - DEPLOY_DOCKER_CONTAINER_KEY_FILE: "/certs/$DOMAIN_DIR/key.pem",
-      - DEPLOY_DOCKER_CONTAINER_CERT_FILE: "/certs/$DOMAIN_DIR/cert.pem",
-      - DEPLOY_DOCKER_CONTAINER_CA_FILE: "/certs/$DOMAIN_DIR/ca.pem",
+      - DEPLOY_DOCKER_CONTAINER_KEY_FILE: "/certs/$DOMAIN_DIR/key.pem"
+      - DEPLOY_DOCKER_CONTAINER_CERT_FILE: "/certs/$DOMAIN_DIR/cert.pem"
+      - DEPLOY_DOCKER_CONTAINER_CA_FILE: "/certs/$DOMAIN_DIR/ca.pem"
       - DEPLOY_DOCKER_CONTAINER_FULLCHAIN_FILE: "/certs/$DOMAIN_DIR/fullchain.pem"
   - name: "adguardhome"
     hook: "docker"
