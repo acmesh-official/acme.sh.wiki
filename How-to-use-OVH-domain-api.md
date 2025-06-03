@@ -13,7 +13,7 @@ and use hereafter settings
 * GET /domain
 * GET /domain/zone/*
 * GET /domain/zone/*/record
-* GET /domain/zone/*/record/*
+* GET /domain/zone/\*/record/\*
 * POST /domain/zone/*/record
 * POST /domain/zone/*/refresh
 * PUT /domain/zone/\*/record/\*
