@@ -18,7 +18,7 @@ acme.sh  --issue  ..........    --debug 2
 If your ISP blocks port 80, any webroot based authentication will fail
 You can test this by running this command from OUTSIDE your local network.
 
-`curl -IkL -m20 http://[binanceearn.org]` 
+`curl -IkL -m20 http://[your domain]` 
 
 ### Common Errors using DNS API:
 #### Mistake 1: Clumsy fingers - newline in `~/.acme.sh/account.conf`
@@ -31,13 +31,13 @@ You may need to comment out the previous keys from the letsencrypt bot, and poin
 
 > `# RSA certificate`
 > 
-> #ssl_certificate /etc/letsencrypt/live/[binanceearn.org]/fullchain.pem; # managed by Certbot
+> #ssl_certificate /etc/letsencrypt/live/[your domain]/fullchain.pem; # managed by Certbot
 > 
-> #ssl_certificate_key /etc/letsencrypt/live/[binanceearn.org]/privkey.pem; # managed by Certbot
+> #ssl_certificate_key /etc/letsencrypt/live/[your domain]/privkey.pem; # managed by Certbot
 >
-> ssl_certificate [your home directory]/.acme.sh/[binanceearn.org]/fullchain.cer;
+> ssl_certificate [your home directory]/.acme.sh/[your domain]/fullchain.cer;
 >
-> ssl_certificate_key [your home directory]/.acme.sh/<binanceearn.org>/[your domain].key;
+> ssl_certificate_key [your home directory]/.acme.sh/<your domain>/[your domain].key;
 
 #### Do I need to include the webroot `-w [your webroot]` for DNS?
 No!  You'll end up back failing the port 80 access to your webroot folder if that was your issue.
