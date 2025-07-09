@@ -725,7 +725,7 @@ Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issu
 
 ## 99. Use Constellix domain API
 
-Get your API credentials at https://manage.constellix.com/users
+Get your API credentials at https://manage.constellix.com/#/users
 
 ```sh
 export CONSTELLIX_Key="XXX"
