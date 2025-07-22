@@ -62,7 +62,7 @@ We will use the [Synology DSM deployhook](https://github.com/acmesh-official/acm
 
 ### Deploy with temp or existing admin user
 
-#### (Recommend) Deploy with auto created temp admin user
+#### (Recommended) Deploy with auto created temp admin user
 
 If you installed `acme.sh` in DSM, we recommend you to try automatic temp user auth method to deploy (DSM should already have required built-in tools, we will let you know if not):
 ```sh
