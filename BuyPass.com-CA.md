@@ -1,6 +1,5 @@
-See https://github.com/acmesh-official/acme.sh/pull/1989
 
-Buypass has decided to **terminate** the service for issuing TLS/SSL Certificates, including Go SSL (ACME). Certificates may be applied for until 15 October 2025. The _last_ issuance date will be 31 October 2025.
+# Buypass has decided to **terminate** the service for issuing TLS/SSL Certificates, including Go SSL (ACME). Certificates may be applied for until 15 October 2025. The _last_ issuance date will be 31 October 2025.
 
 All certificates issued prior to 31 October 2025 will remain valid until they reach their expiry date or are revoked.
 See https://www.buypass.com/products/tls-ssl-certificates/discontinues-issuance-of-tls-ssl-certificates and https://community.buypass.com/t/y4y130p for more information.
