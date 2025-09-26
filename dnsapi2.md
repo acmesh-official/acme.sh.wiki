@@ -2764,6 +2764,9 @@ To issue a cert, run command:
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/4419)
 
+
+<a name="dns_restena"/>
+
 ## 187.  Use RESTENA DNS API
 
 Contact RESTENA Luxembourg to get an API key.
@@ -2778,6 +2781,8 @@ To issue a cert, run command:
 ```sh
 acme.sh --issue -d example.lu --dns dns_restena
 ```
+
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/6532)
 
 <a name="dns_myapi"/>
 
