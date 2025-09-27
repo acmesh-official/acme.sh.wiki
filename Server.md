@@ -10,7 +10,7 @@ The supported short names are:
 | sslcom | https://acme.ssl.com/sslcom-dv-rsa, https://acme.ssl.com/sslcom-dv-ecc  | [SSL.com CA](https://github.com/acmesh-official/acme.sh/wiki/SSL.com-CA) |
 | google | https://dv.acme-v02.api.pki.goog/directory |  [Google Public CA](https://github.com/acmesh-official/acme.sh/wiki/Google-Trust-Services-CA) |
 | googletest |  https://dv.acme-v02.test-api.pki.goog/directory | [Google Public CA](https://github.com/acmesh-official/acme.sh/wiki/Google-Trust-Services-CA) | 
-| actalis  | https://acme-api.actalis.com/acme/directory  | -- |
+| actalis  | https://acme-api.actalis.com/acme/directory  | [Actalis.com CA](https://github.com/acmesh-official/acme.sh/wiki/Actalis.com-CA) |
 
 
 The short name will be treated as the same as the URL:
