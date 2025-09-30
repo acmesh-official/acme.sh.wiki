@@ -2422,7 +2422,7 @@ Please report any bugs or issues [here](https://github.com/acmesh-official/acme.
 
 <a name="dns_mijnhost"/>
 
-## 175. Use mijn.host DNS API *(merge request pending)*
+## 175. Use mijn.host DNS API
 
 This script uses DNS API for [mijn.host](https://mijn.host/) dns service and is based on [API documentation](https://mijn.host/api/doc/)
 
