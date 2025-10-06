@@ -10,6 +10,10 @@ If you want to use DNS-based certificate verification, also install the DNS prov
 
 `opkg install acme-acmesh-dnsapi`
 
+If the above command doesn't work, try this command:
+
+`opkg install acme-dnsapi`
+
 ### Step 2: Configure Web Server
 Here we'll tell uhttpd redirect to HTTPS.
 
