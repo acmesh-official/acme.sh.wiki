@@ -1,4 +1,4 @@
-SSL.com is providing free 90 day certs.
+Actalis is providing free 90 day certs.
 
 The cert can only contain one domain and its `www` sub domain unless you have a paid account.
 
