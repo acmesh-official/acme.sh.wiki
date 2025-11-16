@@ -1,3 +1,6 @@
+
+<img width="880" height="156" alt="acmesh" src="https://github.com/user-attachments/assets/7531085e-399b-4ac2-82a2-90d14a0b7f05" />
+
 Welcome to the acme.sh wiki!
 
 https://wiki.acme.sh
