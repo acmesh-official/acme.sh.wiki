@@ -1,5 +1,7 @@
 
-<img width="880" height="156" alt="acmesh" src="https://github.com/user-attachments/assets/7531085e-399b-4ac2-82a2-90d14a0b7f05" />
+
+[![zerossl.com](https://github.com/user-attachments/assets/7531085e-399b-4ac2-82a2-90d14a0b7f05)](https://zerossl.com/?fromacme.sh)
+
 
 Welcome to the acme.sh wiki!
 
