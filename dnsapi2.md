@@ -2837,11 +2837,11 @@ You will need to provide 2 environment variables to acme.sh:
 
 ### Using in OpenLiteSpeed
 
-This feature is fully supported and documented in version 1.9 and later of OpenLiteSpeed.  See the OpenLiteSpeed (documentation)[https://docs.openlitespeed.org/config/advanced/acme/).
+This feature is fully supported and documented in version 1.9 and later of OpenLiteSpeed.  See the OpenLiteSpeed [documentation](https://docs.openlitespeed.org/config/advanced/acme/).
 
 ### Bugs
 
-Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/6625)
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/6625).
 
 ### License
 
