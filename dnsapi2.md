@@ -111,7 +111,7 @@
 - [187. Use RESTENA DNS API](#dns_restena)
 - [188. Use Hetzner Cloud DNS API](#dns_hetznercloud)
 - [189. Use QUIC.cloud DNS API](#dns_qc)
-- [190. Use Infoblox UDDI DNS API](#dns_infoblox_uddi
+- [190. Use Infoblox UDDI DNS API](#dns_infoblox_uddi)
 - [Use custom API](#dns_myapi)
 - [Use lexicon DNS API](#dns_lexicon)
 
