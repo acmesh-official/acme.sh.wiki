@@ -32,7 +32,7 @@ When using such profiles, you should also set the `--days` parameter to ensure t
 acme.sh --issue --server letsencrypt -d 203.0.113.195 \
         -w /home/username/public_html \
         --certificate-profile shortlived \
-        --days 6
+        --days 3
 ```
 
 ## Notes
