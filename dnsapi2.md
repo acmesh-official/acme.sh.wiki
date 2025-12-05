@@ -2767,7 +2767,7 @@ To issue a cert, run command:
 ./acme.sh --issue --dns dns_wts -d example.com -d *.example.com
 ```
 
-Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/4419)
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/6372)
 
 
 <a name="dns_restena"/>
