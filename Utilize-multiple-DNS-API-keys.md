@@ -6,7 +6,7 @@ So, what if you have multiple dns api keys.  The key point is to use multiple `a
 
 You can use either of the following ways:
 
-## 1. Use muitlple linux users to install and use acme.sh
+## 1. Use multiple linux users to install and use acme.sh
 
 It's the easiest way to use.  You can just create multiple Linux users, and install and use acme.sh for each users:
 
