@@ -2895,7 +2895,7 @@ Issue a cert:
 ```
 The variables above are saved in ~/.acme.sh/account.conf for reuse.
 
-Report any bugs or issues [here](https://github.com/hostup/acme.sh/issues/1).
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/6700).
 
 
 <a name="dns_sotoon"/>
