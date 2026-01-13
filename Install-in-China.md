@@ -15,4 +15,4 @@ cd acme.sh
 ./acme.sh --install -m my@example.com
 ```
 
-不要使用！！！gitee版本未更新，可能存在bug
+不要使用！！！gitee版本未更新，可能存在bug（2026.1.13测试，使用dns_tencent出现问题，但是github版本正常）
