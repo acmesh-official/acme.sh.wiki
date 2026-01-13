@@ -15,4 +15,4 @@ cd acme.sh
 ./acme.sh --install -m my@example.com
 ```
 
-不要使用！！！gitee版本未更新，可能存在bug
+
