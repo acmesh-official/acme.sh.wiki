@@ -1824,7 +1824,7 @@ Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issu
 
 ## 150. Use Bunny DNS API to automatically issue cert
 
-Find your API key at https://panel.bunny.net/account
+Find your API key at https://dash.bunny.net/account
 Then export the key:
 
 ```sh
