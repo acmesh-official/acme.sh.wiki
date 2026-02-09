@@ -94,6 +94,18 @@ Then run acme.sh:
 docker compose up -d
 ```
 
+By default, acme.sh runs as root. The provided Docker image creates a user named `acme` with UID/GID 1000. Users who want to run as a non-root user can add `--user 1000:1000` to the above `docker run` command line, or `user: '1000:1000'` to the above `docker-compose.yml`.
+
+### Additional considerations for non-root
+
+* If you are using the `docker` deploy-hook and therefore mounting `/var/run/docker.sock`, you must ensure your non-root user has permission to read/write to `/var/run/docker.sock` by adding the user to the host's Docker GID (e.g. `--group-add 999` on the command line or `group_add: 999` in your `docker-compose.yml`
+* If you are using the `ssh` deploy-hook, take note of where your `.ssh` keys are stored. **LE_CONFIG_HOME (/acme.sh) is used as home for this Docker image, so your keys will be stored in `/acme.sh/.ssh` regardless of the user. **Existing users**: your keys may have stored in `/root/.ssh` and need to be migrated into the proper directory where it will persist in the VOLUME.
+* If the `crontab` is missing, one will be generated in LE_CONFIG_HOME (/acme.sh). Since this is a VOLUME, subsequent changes to `crontab` made by the user will persist.
+* The non-root `acme` user (UID/GID 1000) must have proper read and write permissions to the acme.sh volume mounted at /acme.sh. **Existing users**: Depending on your mount type, you may have to set it manually either with `chown` or `chmod`.
+
+
+
+
 ### 2. Then you can just use `docker exec` to execute any acme.sh commands.
 
 ```sh
@@ -112,3 +124,5 @@ Yes, again, You can use **any commands** that **acme.sh** supports here.
 
 
 
+
+***
