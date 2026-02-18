@@ -2389,7 +2389,7 @@ SAVED_Technitium_Expiry_Ttl=300
 
 If neither of these are set the default 0 will be used to indicate that Technitium will not automatically delete the record, and the script will attempt to delete it. 
 
-Using the Expiry TTL is useful when limiting the token's permissions to create-only. Otherwise the ACME token DNS entries will build up until manually deleted.
+Using the Expiry TTL is useful when limiting the token's permissions to create-only. Otherwise the ACME DNS entries will build up until manually deleted.
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/6116)
 
