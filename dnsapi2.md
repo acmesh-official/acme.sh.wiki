@@ -3047,7 +3047,7 @@ Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issu
 
 <a name="dns_bhosted"/>
 
-## 198. Use bHosted domain API:
+## 198. Use bHosted API:
 
 First, log in to your bHosted account (https://www.bhosted.nl/login
 ), then go to Webservices -> "IP adressen" and disable the function "[Zet de controle op IP adressen uit]".
