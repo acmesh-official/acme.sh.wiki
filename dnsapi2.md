@@ -3049,9 +3049,10 @@ Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issu
 
 ## 106. Use bHosted domain API:
 
-First you need to login to your bHosted account(https://www.bhosted.nl/login) to Webservices -> "IP adressen" and disable the function "[Zet de controle op IP adressen uit]" 
+First, log in to your bHosted account (https://www.bhosted.nl/login
+), then go to Webservices -> "IP adressen" and disable the function "[Zet de controle op IP adressen uit]".
 
-Contact the bHosted.nl Support for your MD5 Password (info@bhosted.nl)
+Contact bHosted.nl support at info@bhosted.nl to request your MD5 password.
 
 ```sh
 export BHOSTED_Username="Username"
