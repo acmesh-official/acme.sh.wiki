@@ -3065,7 +3065,7 @@ To issue a cert:
 ./acme.sh --issue --dns dns_bhosted -d example.nl --dnssleep 120 -d *.example.nl
 ```
 
-Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/)
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/6821)
 
 <a name="dns_myapi"/>
 ## Use custom API
