@@ -120,6 +120,7 @@
 - [196. Use CZECHIA.COM DNS API](#dns_czechia)
 - [197. Use Calrissia.be DNS API](#dns_calrissia)
 - [198. Use bHosted.nl DNS API](#dns_bhosted)
+- [199. Use FireStorm.ch DNS API](#dns_firestorm)
 - [Use custom API](#dns_myapi)
 - [Use lexicon DNS API](#dns_lexicon)
 
@@ -3067,6 +3068,33 @@ To issue a cert:
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/6821)
 
+
+## 199. Use FireStorm.ch API:
+<a name="dns_firestorm"/>
+
+### Use Firestorm.ch DNS API
+
+[Firestorm.ch](https://firestorm.ch) is a Swiss hosting provider with managed DNS (PowerDNS).
+
+First, enable API access in your customer portal at [admin.firestorm.ch](https://admin.firestorm.ch) under Profile → API Access. Note your Customer ID and API Secret.
+
+```sh
+export FST_Key="your-customer-id"
+export FST_Secret="your-api-secret"
+```
+
+To issue a cert:
+```sh
+./acme.sh --issue --dns dns_firestorm -d example.ch -d *.example.ch
+```
+
+Optionally, you can set a custom API URL (default: `https://api.firestorm.ch/acme-dns`):
+```sh
+export FST_Url="https://api.firestorm.ch/acme-dns"
+```
+
+The `FST_Key` and `FST_Secret` will be saved in `~/.acme.sh/account.conf` and reused for automatic renewal.
+
 <a name="dns_myapi"/>
 ## Use custom API
 
@@ -3082,11 +3110,19 @@ Let's assume you want to name it `myapi`:
 ./acme.sh --issue --dns dns_myapi -d example.com -d *.example.com
 ```
 
+
+## Wiki documentation for dnsapi2
+Please add the following to the [dnsapi2 wiki page](https://github.com/acmesh-official/acme.sh/wiki/dnsapi2):
+
+---
+
+
 For more details, please check our sample script: [dns_myapi.sh](https://github.com/acmesh-official/acme.sh/blob/master/dnsapi/dns_myapi.sh)
 
 See: [DNS API Dev Guide](https://github.com/acmesh-official/acme.sh/wiki/DNS-API-Dev-Guide)
 
 <a name="dns_lexicon"/>
+
 
 ## Use lexicon DNS API
 
@@ -3095,3 +3131,4 @@ See: [DNS API Dev Guide](https://github.com/acmesh-official/acme.sh/wiki/DNS-API
 -----------------------------------
 
 **More APIs coming soon...**
+
