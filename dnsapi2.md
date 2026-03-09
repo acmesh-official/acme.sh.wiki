@@ -3074,7 +3074,7 @@ Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issu
 
 ### Use Firestorm.ch DNS API
 
-[Firestorm.ch](https://firestorm.ch) is a Swiss hosting provider with managed DNS (PowerDNS).
+[Firestorm.ch](https://firestorm.ch) is a Swiss hosting provider with managed DNS.
 
 First, enable API access in your customer portal at [admin.firestorm.ch](https://admin.firestorm.ch) under Profile → API Access. Note your Customer ID and API Secret.
 
