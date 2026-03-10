@@ -124,6 +124,7 @@
 - [200. Use subreg.cz DNS API](#dns_subreg)
 - [201. Use Hostinger.com DNS API](#dns_hostinger)
 - [202. Use lexicon DNS API](#dns_lexicon)
+- [203. Use Baidu Cloud BCD DNS API](#dns_baidu)
 - [Use custom API](#dns_myapi)
 
 
@@ -3144,6 +3145,39 @@ Report any bugs or issues to the open github issue [here](https://github.com/acm
 
 
 [How to use lexicon DNS API](https://github.com/acmesh-official/acme.sh/wiki/How-to-use-lexicon-DNS-API)
+
+## 203. Use Baidu Cloud BCD DNS API:
+<a name="dns_baidu"/>
+
+The Baidu Cloud BCD DNS API can be used to automatically issue certificates via DNS-01.
+
+You will need an Access Key ID and Secret Access Key from Baidu Cloud.
+
+```sh
+export Baidu_AK="your-access-key-id"
+export Baidu_SK="your-secret-access-key"
+```
+
+To issue a cert:
+
+```sh
+./acme.sh --issue --dns dns_baidu -d example.com -d '*.example.com'
+```
+
+Optional settings:
+
+```sh
+export Baidu_BCD_Host="bcd.baidubce.com"
+export Baidu_BCD_Version="1"
+export Baidu_View="DEFAULT"
+export Baidu_TTL="600"
+```
+
+The `Baidu_AK` and `Baidu_SK` will be saved in `~/.acme.sh/account.conf` and reused for automatic renewal.
+
+Docs:
+- [AK/SK](https://cloud.baidu.com/doc/Reference/s/9jwvz2egb)
+- [BCD-API]https://cloud.baidu.com/doc/BCD/s/pjwvymihl
 
 <a name="dns_myapi"/>
 ## Use custom API
