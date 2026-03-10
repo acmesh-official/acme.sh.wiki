@@ -3115,8 +3115,9 @@ To issue a cert:
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/6835)
 
-<a name="dns_hostinger"/>
+
 ## 201. Use Hostinger API:
+<a name="dns_hostinger"/>
 
 Hostinger is a VPS and Domain registrar with DNS functionality. 
 
@@ -3137,8 +3138,10 @@ To issue a cert:
 
 Report any bugs or issues to the open github issue [here](https://github.com/acmesh-official/acme.sh/issues/6831)
 
-<a name="dns_lexicon"/>
+
 ## 202. Use lexicon DNS API:
+<a name="dns_lexicon"/>
+
 
 [How to use lexicon DNS API](https://github.com/acmesh-official/acme.sh/wiki/How-to-use-lexicon-DNS-API)
 
