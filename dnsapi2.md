@@ -3177,7 +3177,7 @@ The `Baidu_AK` and `Baidu_SK` will be saved in `~/.acme.sh/account.conf` and reu
 
 Docs:
 - [AK/SK](https://cloud.baidu.com/doc/Reference/s/9jwvz2egb)
-- [BCD-API]https://cloud.baidu.com/doc/BCD/s/pjwvymihl
+- [BCD-API](https://cloud.baidu.com/doc/BCD/s/pjwvymihl)
 
 <a name="dns_myapi"/>
 ## Use custom API
