@@ -3153,27 +3153,27 @@ The Baidu Cloud BCD DNS API can be used to automatically issue certificates via 
 
 You will need an Access Key ID and Secret Access Key from Baidu Cloud.
 
-```sh
-export Baidu_AK="your-access-key-id"
-export Baidu_SK="your-secret-access-key"
-```
-
 To issue a cert:
 
 ```sh
+export Baidu_AK="your-access-key-id"
+export Baidu_SK="your-secret-access-key"
+
 ./acme.sh --issue --dns dns_baidu -d example.com -d '*.example.com'
 ```
+
+The `Baidu_AK` and `Baidu_SK` will be saved in `~/.acme.sh/account.conf` and reused for automatic renewal.
 
 Optional settings:
 
 ```sh
 export Baidu_BCD_Host="bcd.baidubce.com"
 export Baidu_BCD_Version="1"
+export Baidu_BCD_Expire=3600
 export Baidu_View="DEFAULT"
 export Baidu_TTL="600"
+export Baidu_RM_Max Max=20
 ```
-
-The `Baidu_AK` and `Baidu_SK` will be saved in `~/.acme.sh/account.conf` and reused for automatic renewal.
 
 Docs:
 - [AK/SK](https://cloud.baidu.com/doc/Reference/s/9jwvz2egb)
