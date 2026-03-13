@@ -3184,7 +3184,7 @@ Docs:
 
 ## 204. Use BEST-HOSTING DNS API:
 
-[Best-Hosting.cz](https://best-hosting.cz) is a Czech hosting provider with DNS management API.
+[Best-Hosting.cz](https://best-hosting.cz) is a Czech hosting provider with DNS management API. Full API documentation is available [here](https://best-hosting.cz/api/v1).
 
 To use the API, you need your **API User** and **API Key**. You can generate them after logging into the [client administration](https://best-hosting.cz) under **Profile / REST API**.
 
