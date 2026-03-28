@@ -3240,9 +3240,9 @@ Now issue a cert:
 acme.sh --issue --dns dns_cpanel_uapi -d example.com -d *.example.com
 ```
 
-The cPanel_Username, cPanel_Apitoken and cPanel_Hostname will be saved in ~/.acme.sh/account.conf and will be reused when needed.
+The `cPanel_Username`, `cPanel_Apitoken` and `cPanel_Hostname` will be saved in `~/.acme.sh/account.conf` and will be reused when needed.
 
-Report any bugs or issues https://github.com/acmesh-official/acme.sh/issues/6877.
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/6877).
 
 
 ## Use custom API
