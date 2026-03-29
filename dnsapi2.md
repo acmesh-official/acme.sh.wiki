@@ -3235,12 +3235,20 @@ export cPanel_Username="username"
 export cPanel_Apitoken="your_api_token"
 export cPanel_Hostname="https://your.cpanel.host:2083"
 ```
+
+Optionally, set a custom TTL for the TXT record (default is 120 seconds):
+
+```sh
+export cPanel_TTL=120
+```
+
 Now issue a cert:
+
 ```
 acme.sh --issue --dns dns_cpanel_uapi -d example.com -d *.example.com
 ```
 
-The `cPanel_Username`, `cPanel_Apitoken` and `cPanel_Hostname` will be saved in `~/.acme.sh/account.conf` and will be reused when needed.
+The `cPanel_Username`, `cPanel_Apitoken`, `cPanel_Hostname`, and `cPanel_TTL` will be saved in `~/.acme.sh/account.conf` and will be reused when needed.
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/6877).
 
