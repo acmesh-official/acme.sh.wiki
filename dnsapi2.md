@@ -131,6 +131,7 @@
 - [207. Use sitehost.nz DNS API](#dns_sitehost)
 - [208. Use EuroDNS DNS API](#dns_eurodns)
 - [209. Use DNScale DNS API](#dns_dnscale)
+- [210. Use Poweradmin DNS API](#dns_poweradmin)
 - [Use custom API](#dns_myapi)
 
 
@@ -3320,6 +3321,47 @@ use, so subsequent renewals don't need the env vars.
 
 Report any bugs or issues here: https://github.com/acmesh-official/acme.sh/issues/6909
 ```
+
+<a name="dns_poweradmin"/>
+
+## 210. Use Poweradmin DNS API
+
+[Poweradmin](https://www.poweradmin.org/) is a open-source and self-hosted web interface for managing PowerDNS.
+It allows you to manage DNS zones and records with ease. It also presents a REST API for managing records.
+This plugin lets acme.sh create and clean up DNS-01 challenge records via the Poweradmin API.
+
+##### Version compatibility
+API capabilities have largely been implemented in the newest versions of poweradmin, please check if your version is compatible before using this. Upgrading Poweradmin is fairly simple; see the [official Poweradmin upgrade documentation](https://docs.poweradmin.org/upgrading/).
+Tested and working with the following Poweradmin versions:
+- 4.2.1
+
+##### Poweradmin API versions
+Poweradmin API v1 is deprecated and may be removed in a future release. The newer v2 API has support for more actions, and better permission handling. If `POWERADMIN_API_VERSION` is not set, v2 is used by default. If you for some reason you want to use v1 you can set the env var as such `export POWERADMIN_API_VERSION=1`.
+
+##### Available options (env vars)
+These variables must be exported in the shell environment before running `acme.sh`. After the first successful use, they are persisted in `~/.acme.sh/account.conf` and automatically used for subsequent issuances and renewals.
+| Option                   | Description                                                                                      |
+| ------------------------ | ------------------------------------------------------------------------------------------------ |
+| `POWERADMIN_URL`         | Base URL to your Poweradmin installation (including scheme), e.g. https://poweradmin.example.org |
+| `POWERADMIN_API_KEY`     | The API key you crated in Poweradmin, e.g. `pwa_xxxxxxxxxx`                                      |
+| `POWERADMIN_API_VERSION` | The API version to use (1 = v1, 2 = v2; default 2).                                              |
+
+##### Acquire token
+In Poweradmin, go to Home -> API Keys to create an API key.
+The user creating the token must have the group or user permission `zone_content_edit_own`
+
+##### Usage:
+
+```sh
+export POWERADMIN_URL="https://poweradmin.example.org"
+export POWERADMIN_API_KEY="pwa_your_api_token_here"
+# Optionally override API version (default is 2: the newer v2 API)
+# export POWERADMIN_API_VERSION=1
+
+acme.sh --issue --dns dns_poweradmin -d example.com -d "*.example.com"
+```
+
+Report any bugs or issues here: https://github.com/acmesh-official/acme.sh/issues/6912
 
 ## Use custom API
 <a name="dns_myapi"/>
