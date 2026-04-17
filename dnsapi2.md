@@ -3296,21 +3296,6 @@ The `EURODNS_APP_ID` and `EURODNS_API_KEY` will be saved in `~/.acme.sh/account.
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/6904)
 
-## Use custom API
-<a name="dns_myapi"/>
-
-If your API is not supported yet, you can write your own DNS API.
-
-Let's assume you want to name it `myapi`:
-
-1. Create a bash script named `~/.acme.sh/dns_myapi.sh`,
-2. In the script you must have a function named `dns_myapi_add()` which will be called by acme.sh to add the DNS records.
-3. Then you can use your API to issue cert like this:
-
-```sh
-./acme.sh --issue --dns dns_myapi -d example.com -d *.example.com
-```
-
 <a name="dns_dnscale"/>
 
 ## 209. Use DNScale DNS API
@@ -3334,6 +3319,21 @@ The DNSCALE_Token (and DNSCALE_Api if set) is saved to ~/.acme.sh/account.conf o
 use, so subsequent renewals don't need the env vars.
 
 Report any bugs or issues here: https://github.com/acmesh-official/acme.sh/issues/6909
+```
+
+## Use custom API
+<a name="dns_myapi"/>
+
+If your API is not supported yet, you can write your own DNS API.
+
+Let's assume you want to name it `myapi`:
+
+1. Create a bash script named `~/.acme.sh/dns_myapi.sh`,
+2. In the script you must have a function named `dns_myapi_add()` which will be called by acme.sh to add the DNS records.
+3. Then you can use your API to issue cert like this:
+
+```sh
+./acme.sh --issue --dns dns_myapi -d example.com -d *.example.com
 ```
 
 ## Wiki documentation for dnsapi2
