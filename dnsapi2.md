@@ -1289,7 +1289,7 @@ Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issu
 <a name="dns_simply"/>
 
 ## 124. Use Simply.com API
-Export your credentials, you will find your API key by logging in to your Simply.com account [here](https://www.simply.com/controlpanel/account/):
+Export your credentials, you can generate an API-key by logging in to your Simply.com account [here](https://www.simply.com/controlpanel/):
 
 ```sh
 export SIMPLY_AccountName="<Your accountname>"
