@@ -47,7 +47,7 @@ Please be careful about the format,  there are only `+*d` (for days) and `+*h` (
   1. `--valid-to  +20d`(the cert will be renewed every 19 days).   If the lifetime is longer than one day, it will renew at one day before.
   2. `--valid-to  +11h`(the cert will be renewed every 10 hours).  If the lifttime is less than 24 hourst, it will renew at one hour before.
 
-## Of course, if you don't use `--valid-to` parameter at all, the cert will be renewed every `60 days` as before.
+## Of course, if you don't use `--valid-to` parameter at all, the cert will be renewed every `30 days` (or earlier if the CA's [ARI](https://github.com/acmesh-official/acme.sh/wiki/ARI) suggestedWindow says so).
 
 
 

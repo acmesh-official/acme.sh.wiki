@@ -23,6 +23,9 @@ Commands:
   --update-account         Update account info.
   --register-account       Register account key.
   --deactivate-account     Deactivate the account.
+  --make-dns-persist-value Print the DNS TXT record(s) to enable persistent DNS validation
+                           (draft-ietf-acme-dns-persist-01). Use with -d <domain>.
+                           See: https://github.com/acmesh-official/acme.sh/wiki/DNS-persist-mode
   --create-account-key     Create an account private key, professional use.
   --install-cronjob        Install the cron job to renew certs, you don't need to call this. The 'install' command can automatically install the cron job.
   --uninstall-cronjob      Uninstall the cron job. The 'uninstall' command can do this automatically.
@@ -60,6 +63,25 @@ Parameters:
   --dns [dns_hook]                  Use dns manual mode or dns api. Defaults to manual mode when argument is omitted.
                                     See: https://github.com/acmesh-official/acme.sh/wiki/dnsapi
 
+  --dns-persist                     Use dns-persist-01 validation (draft-ietf-acme-dns-persist-01).
+                                    Requires the persistent _validation-persist TXT record to already exist.
+                                    Use '--make-dns-persist-value' to print the value to add.
+                                    See: https://github.com/acmesh-official/acme.sh/wiki/DNS-persist-mode
+
+  --dns-persist-wildcard            Used with '--make-dns-persist-value'. Adds 'policy=wildcard' to the
+                                    generated TXT record so the issuer is also authorized for wildcards
+                                    and subdomains.
+
+  --dns-persist-ca-name <name>      Used with '--make-dns-persist-value'. Use the given CA identity domain
+                                    (e.g. 'ssl.com') as the issuer-domain-name in the TXT record. If
+                                    omitted, identities are read from the ACME directory's 'caaIdentities'
+                                    field and one record is printed per identity.
+
+  --dns-persist-days <N>            Used with '--make-dns-persist-value'. Add a 'persistUntil' field to
+                                    the TXT record so the record self-expires N days from now (the CA
+                                    will refuse new validations against the record after that time).
+                                    If omitted, the record has no expiry.
+
   --dnssleep <seconds>              The time in seconds to wait for all the txt records to propagate in dns api mode.
                                     It's not necessary to use this by default, acme.sh polls dns status by DOH automatically.
   -k, --keylength <bits>            Specifies the domain key length: 2048, 3072, 4096, 8192 or ec-256, ec-384, ec-521.
@@ -89,7 +111,7 @@ Parameters:
   --useragent <string>              Specifies the user agent string. it will be saved for future use too.
   -m, --email <email>               Specifies the account email, only valid for the '--install' and '--update-account' command.
   --accountkey <file>               Specifies the account key path, only valid for the '--install' command.
-  --days <ndays>                    Specifies the days to renew the cert when using '--issue' command. The default value is 60 days.
+  --days <ndays>                    Specifies the days to renew the cert when using '--issue' command. The default value is 30 days. Note: when the CA supports ARI (RFC 9773), the actual renewal time is picked from the CA's suggestedWindow and this fixed-day fallback is overridden. See the wiki page on ARI.
   --httpport <port>                 Specifies the standalone listening port. Only valid if the server is behind a reverse proxy or load balancer.
   --tlsport <port>                  Specifies the standalone tls listening port. Only valid if the server is behind a reverse proxy or load balancer.
   --local-address <ip>              Specifies the standalone/tls server listening address, in case you have multiple ip addresses.
@@ -137,3 +159,9 @@ Parameters:
 
 
 ```
+
+## Note on automatic renewal timing
+
+If your CA exposes the ACME Renewal Information (ARI, RFC 9773) endpoint in its directory, acme.sh automatically uses the CA's `suggestedWindow` to schedule renewals — no flag is required. The cert is renewed when **any one** of the following becomes true: `--force` is given, the ARI window has started, or the cached `Le_NextRenewTime` has passed.
+
+See: https://github.com/acmesh-official/acme.sh/wiki/ARI

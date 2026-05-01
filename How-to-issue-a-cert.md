@@ -60,7 +60,23 @@ See: https://github.com/acmesh-official/acme.sh/wiki/DNS-manual-mode
 
 See: https://github.com/acmesh-official/acme.sh/wiki/DNS-alias-mode
 
-#### 7) Apache mode:
+#### 7) DNS persist mode:
+
+If your DNS provider does **not** offer an API but you can edit your zone once, DNS persist mode lets you publish a single long-lived TXT record and renew automatically forever — no per-renewal DNS edits.
+
+```sh
+# Step 1: print the TXT record value
+acme.sh --make-dns-persist-value -d example.com
+
+# Step 2: add the printed _validation-persist.example.com TXT record at your DNS provider
+
+# Step 3: issue
+acme.sh --issue -d example.com --dns-persist
+```
+
+See: https://github.com/acmesh-official/acme.sh/wiki/DNS-persist-mode
+
+#### 8) Apache mode:
 
 If your website is running apache server, acme.sh can use apache server to issue cert. And acme.sh will restore your apache conf after the cert is issued,  don't worry.
 
@@ -68,7 +84,7 @@ If your website is running apache server, acme.sh can use apache server to issue
 acme.sh  --issue  -d example.com  --apache
 ```
 
-#### 8) Nginx mode:
+#### 9) Nginx mode:
 
 If your website is running nginx server, acme.sh can use nginx server to issue cert. And acme.sh will restore your nginx conf after the cert is issued,  don't worry.
 

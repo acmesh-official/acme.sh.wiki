@@ -9,6 +9,11 @@ https://wiki.acme.sh
 
 Here is the wiki page for acme.sh
 
+## What's new
+
+- 📡 **[ARI auto-renewal (RFC 9773)](https://github.com/acmesh-official/acme.sh/wiki/ARI)** — acme.sh now follows the CA's `renewalInfo` endpoint automatically. No flag, no opt-in. Lets the CA shift renewals forward in case of an incident.
+- 📌 **[DNS persist mode](https://github.com/acmesh-official/acme.sh/wiki/DNS-persist-mode)** — publish one TXT record once, renew forever without DNS API and without per-renewal manual edits. Implements draft-ietf-acme-dns-persist-01.
+
 ## 1. How to install
 
 https://github.com/acmesh-official/acme.sh/wiki/How-to-install
@@ -26,7 +31,7 @@ After installation,
 ```
 /root/.acme.sh/acme.sh  --issue  --standalone  -d <DOMAIN>
 ```
-After issuing, the cert will be automatically renewed every 60 days.
+After issuing, the cert will be automatically renewed (every ~30 days, or earlier if the CA's [ARI](https://github.com/acmesh-official/acme.sh/wiki/ARI) endpoint advises so).
 
 3) Install the cert to Proxmox:
 
