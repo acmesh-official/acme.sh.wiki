@@ -133,6 +133,7 @@
 - [209. Use DNScale DNS API](#dns_dnscale)
 - [210. Use Poweradmin DNS API](#dns_poweradmin)
 - [211. Use ServerCore DNS API](#dns_servercore)
+- [212. Use IP-Projects DNS API](#dns_ipprojects)
 - [Use custom API](#dns_myapi)
 
 
@@ -3381,6 +3382,15 @@ After that you can issue the certificate with acme.sh, for example:
 ```sh
 ./acme.sh --issue --dns dns_servercore -d example.net -d *.example.net
 ```
+
+## 212. Use IP-Projects DNS API
+First you have to generate an API-Key for your customer account. For that, log into the [Customer Portal](https://portal.ip-projects.de/) and navigate to `Domains / DNS`.
+Then, you need to define the following variable containing your API-Key:
+```bash
+export IPP_Apikey="your_api_key"
+acme.sh --issue -d example.com --dns dns_ipprojects
+```
+Report any bugs or issues here: https://github.com/acmesh-official/acme.sh/issues/6958
 
 ## Use custom API
 <a name="dns_myapi"/>
