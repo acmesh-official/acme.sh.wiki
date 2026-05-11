@@ -3383,6 +3383,8 @@ After that you can issue the certificate with acme.sh, for example:
 ./acme.sh --issue --dns dns_servercore -d example.net -d *.example.net
 ```
 
+<a name="dns_ipprojects"/>
+
 ## 212. Use IP-Projects DNS API
 First you have to generate an API-Key for your customer account. For that, log into the [Customer Portal](https://portal.ip-projects.de/) and navigate to `Domains / DNS`.
 Then, you need to define the following variable containing your API-Key:
