@@ -37,7 +37,6 @@ If the OCI CLI is not installed, the following environment variables must be set
 * `OCI_CLI_USER`: OCID of the user calling the API. Example: `ocid1.user.oc1..<unique_ID>`
 * `OCI_CLI_TENANCY`: OCID of your tenancy. Example: `ocid1.tenancy.oc1..<unique_ID>`
 * `OCI_CLI_REGION`: Your Oracle Cloud Infrastructure home region.
-* `OCI_COMPARTMENT_ID`: The compartment ID where the zone is located (if not in root).
 
 You also need to provide the API signing key using one of the
 following two variables:
