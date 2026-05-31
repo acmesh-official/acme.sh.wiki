@@ -134,6 +134,7 @@
 - [210. Use Poweradmin DNS API](#dns_poweradmin)
 - [211. Use ServerCore DNS API](#dns_servercore)
 - [212. Use IP-Projects DNS API](#dns_ipprojects)
+- [213. Use CDMon DNS API](#dns_cdmon)
 - [Use custom API](#dns_myapi)
 
 
@@ -3393,6 +3394,17 @@ export IPP_Apikey="your_api_key"
 acme.sh --issue -d example.com --dns dns_ipprojects
 ```
 Report any bugs or issues here: https://github.com/acmesh-official/acme.sh/issues/6958
+
+<a name="dns_cdmon"/>
+
+## 213. Use CDMON DNS API
+You have to generate an API-Key for your account. Log-in to CDMon's [Control panel](https://admin.cdmon.com/) and navigate to [User and security / Api Key management](https://admin.cdmon.com/es/usuario?activeTab=6).
+Then, you need to define the following variable containing your API-Key:
+```bash
+export CDMON_Key="your_api_key"
+acme.sh --issue -d example.com --dns dns_cdmon
+```
+Report any bugs or issues here: https://github.com/acmesh-official/acme.sh/issues/6995
 
 ## Use custom API
 <a name="dns_myapi"/>
