@@ -135,6 +135,7 @@
 - [211. Use ServerCore DNS API](#dns_servercore)
 - [212. Use IP-Projects DNS API](#dns_ipprojects)
 - [213. Use CDMon DNS API](#dns_cdmon)
+- [214. Use creoline DNS API](#dns_creoline)
 - [Use custom API](#dns_myapi)
 
 
@@ -3406,6 +3407,57 @@ export CDMON_Key="your_api_key"
 acme.sh --issue -d example.com --dns dns_cdmon
 ```
 Report any bugs or issues here: https://github.com/acmesh-official/acme.sh/issues/6995
+
+
+<a name="dns_creoline"/>
+
+## 214. creoline DNS API Option:
+
+First of all, thank you for choosing the creoline API Option for the acme.sh.
+
+As of June 2026, the creoline DNS API can be accessed using the API token and the API secret according your creoline Account.
+
+### creoline API Token
+
+It is recommended that you restrict the permissions of the API token as much as possible to minimise the consequences of a compromised token.
+
+At a minimum, a creoline API token used by acme.sh requires:
+
+- API token with a role that has permission for creating, updating and removing DNS zone records
+- permission for the specific zones within which you need to perform ACME DNS challenges;
+
+To create a creoline API token, go to [creoline Dashboard -> Manage Organisation -> API-Tokens](https://creol.ink/x6kme).
+
+Once you have the API token, you must provide it to acme.sh by setting the environment variable `creolineApiToken` to its value.
+The API token comes with an secret. This should be set via the environment variable `creolineApiSecret` to its value.
+
+```sh
+# For a single domain
+export creolineApiToken="0bbad2f9-a040-44b5-a80b-a80966f48a3c"
+export creolineApiSecret="763eac4f1bcebd8b5c95e9fc50d010b4"
+./acme.sh --issue --dns dns_creoline -d example.com -d '*.example.com'
+```
+
+or
+
+```sh
+# For multiple domains
+export creolineApiToken="0bbad2f9-a040-44b5-a80b-a80966f48a3c"
+export creolineApiSecret="763eac4f1bcebd8b5c95e9fc50d010b4"
+./acme.sh --issue --dns dns_creoline -d example-one.com -d '*.example-one.com' -d example-two.com -d '*.example-two.com'
+```
+### Obtaining a certificate
+
+Ok, let's obtain a cert now:
+
+```sh
+./acme.sh --issue --dns dns_creoline -d example.com -d '*.example.com'
+```
+
+Any environment variables that were set and used when issuing the certificate will be saved in `~/.acme.sh/account.conf` so that they can be automatically reused in the future when issuing new certificates or renewing existing certificates using `dns_creoline`.
+
+Report any bugs or issues here: https://github.com/acmesh-official/acme.sh/issues/7001
+
 
 ## Use custom API
 <a name="dns_myapi"/>
