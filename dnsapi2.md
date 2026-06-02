@@ -3064,8 +3064,9 @@ Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issu
 
 ## 198. Use bHosted API:
 
-First, log in to your bHosted account (https://www.bhosted.nl/login
-), Press your own name in the top right -> Then press "API access" -> Then press "DynDNS protocol" then press the "Token reset" button
+First, log in to your bHosted account (https://www.bhosted.nl/login)
+
+Press your own name in the top right -> Then press "API access" -> Then press "DynDNS protocol" then press the "Token reset" button
 
 This will provide you with a separate MD5 password that you can use for the example below.
 
