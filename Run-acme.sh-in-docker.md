@@ -4,7 +4,7 @@ As one of the big docker fans, I understand that we hate installing anything on 
 
 ### Automated nginx reverse proxy docker image with acme.sh for letsencrypt ssl cert: https://github.com/Neilpang/letsproxy
 
-### Deploy to a docker container and reload it: https://github.com/Neilpang/acme.sh/wiki/deploy-to-docker-containers
+### Deploy to a docker container and reload it: https://github.com/acmesh-official/acme.sh/wiki/deploy-to-docker-containers
 
 So, Here "acme.sh in docker" comes.
 
@@ -17,7 +17,7 @@ So, Here "acme.sh in docker" comes.
 # 1. Say "Hello World"
 
 ```sh
-docker run --rm neilpang/acme.sh
+docker run --rm  ghcr.io/acmesh-official/acme.sh
 ```
 
 # 2. Used as an executable:
@@ -26,7 +26,7 @@ docker run --rm neilpang/acme.sh
 docker run --rm  -it  \
   -v "$(pwd)/out":/acme.sh  \
   --net=host \
-  neilpang/acme.sh  --issue -d example.com  --standalone
+  ghcr.io/acmesh-official/acme.sh  --issue -d example.com  --standalone
 ```
 
 You can use **any commands** that **acme.sh** supports here, other examples:
@@ -37,14 +37,14 @@ You can use **any commands** that **acme.sh** supports here, other examples:
 docker run --rm  -it  \
   -v "$(pwd)/out":/acme.sh  \
   --net=host \
-  neilpang/acme.sh  --revoke -d example.com
+  ghcr.io/acmesh-official/acme.sh  --revoke -d example.com
 ```
 
 ```sh
 #use dns mode
 docker run --rm  -it  \
   -v "$(pwd)/out":/acme.sh  \
-  neilpang/acme.sh  --issue --dns -d example.com
+  ghcr.io/acmesh-official/acme.sh  --issue --dns -d example.com
 ```
 
 ```sh
@@ -52,10 +52,10 @@ docker run --rm  -it  \
 docker run --rm  -it  \
   -v "$(pwd)/out":/acme.sh  \
   --net=host \
-  neilpang/acme.sh  --cron
+  ghcr.io/acmesh-official/acme.sh  --cron
 ```
 
-Anyway, you can just invoke **neilpang/acme.sh** image as if it were a real shell script.
+Anyway, you can just invoke **ghcr.io/acmesh-official/acme.sh** image as if it were a real shell script.
 
 
 # 3. Run acme.sh as a docker daemon.
@@ -67,7 +67,7 @@ docker run --rm  -itd  \
   -v "$(pwd)/out":/acme.sh  \
   --net=host \
   --name=acme.sh \
-  neilpang/acme.sh daemon
+  ghcr.io/acmesh-official/acme.sh daemon
 ```
 
 Or run acme.sh by using `Docker Compose`.
@@ -77,7 +77,7 @@ Edit `docker-compose.yml`:
 ```yaml
 services:
   acme-sh:
-    image: neilpang/acme.sh
+    image: ghcr.io/acmesh-official/acme.sh
     container_name: acme.sh
     volumes:
       - ./out:/acme.sh
