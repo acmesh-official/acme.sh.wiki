@@ -853,28 +853,52 @@ The `JOKER_USERNAME` and `JOKER_PASSWORD` will be saved in `~/.acme.sh/account.c
 
 ## 104. Use 1984Hosting domain API
 
-https://1984.hosting/ does not provide an API to update DNS records
+https://1984.hosting/ does not provide a public API to update DNS records
 (other than IPv4 and IPv6 dynamic DNS addresses). The `acme.sh` plugin therefore
 retrieves and updates domain TXT records by logging into the 1984Hosting
-website to read the HTML and posting updates as HTTP. The plugin needs to
-know your username and password for the 1984Hosting website.
+website and posting updates over HTTP. The plugin needs your 1984Hosting
+username and password.
 
 ```sh
 export One984HOSTING_Username="<your_username>"
 export One984HOSTING_Password="<your_password>"
 ```
 
-You need only provide this the first time you run the `acme.sh` client with 1984Hosting
-validation and then again whenever you change your password at the 1984Hosting site.
-The `acme.sh` 1984Hosting plugin does not store your username or password,
-but rather saves an authentication token returned by 1984Hosting
-in `~/.acme.sh/account.conf` and reuses it when needed.
+The username, password, and the session/CSRF cookies returned by 1984Hosting
+on a successful login are saved to `~/.acme.sh/account.conf` and reused on
+later runs. Cron-driven unattended renewal works as long as the cookies are
+still valid or the username/password still work.
 
-Ok, let's issue a cert now:
+### 2FA accounts
+
+If your 1984Hosting account has two-factor authentication enabled, also export
+the base32 TOTP shared secret (the same value the authenticator app is set up
+with — typically shown together with the QR code during 2FA enrollment):
+
+```sh
+export One984HOSTING_TOTP_Secret="<base32_totp_secret>"
+```
+
+When set, the plugin uses [`oathtool`](https://www.nongnu.org/oath-toolkit/)
+to generate a fresh OTP code at each login and submits it together with the
+username and password. The secret is saved to `~/.acme.sh/account.conf` so
+cron-driven unattended renewal also works on 2FA accounts.
+
+`oathtool` is only required when `One984HOSTING_TOTP_Secret` is set:
+
+- Debian / Ubuntu: `apt-get install oathtool`
+- Fedora / RHEL: `dnf install oathtool`
+- Alpine: `apk add oath-toolkit-oathtool`
+- macOS (Homebrew): `brew install oath-toolkit`
+
+### Issue a cert
 
 ```sh
 ./acme.sh --issue --dns dns_1984hosting -d example.com -d *.example.com
 ```
+
+You only need to export the environment variables the first time, and again
+whenever the password (or TOTP secret) changes at 1984Hosting.
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/2851)
 
