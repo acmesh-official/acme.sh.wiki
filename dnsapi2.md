@@ -136,6 +136,7 @@
 - [212. Use IP-Projects DNS API](#dns_ipprojects)
 - [213. Use CDMon DNS API](#dns_cdmon)
 - [214. Use creoline DNS API](#dns_creoline)
+- [215. Use muumuu-domain.com DNS API](#dns_muumuu)
 - [Use custom API](#dns_myapi)
 
 
@@ -3481,6 +3482,28 @@ Ok, let's obtain a cert now:
 Any environment variables that were set and used when issuing the certificate will be saved in `~/.acme.sh/account.conf` so that they can be automatically reused in the future when issuing new certificates or renewing existing certificates using `dns_creoline`.
 
 Report any bugs or issues here: https://github.com/acmesh-official/acme.sh/issues/7001
+
+
+<a name="dns_muumuu"/>
+
+## 215. Use muumuu-domain.com DNS API
+
+[muumuu-domain.com](https://muumuu-domain.com) is a Japanese domain registrar that provides a REST API v2 ([API docs](https://muumuu-domain.com/developers/openapi-me.html)) for DNS management.
+
+### Create a Personal Access Token
+
+1. Log in to [muumuu-domain.com](https://muumuu-domain.com)
+2. Go to **Account Settings** → **Personal Access Tokens**
+3. Create a new token with the following scopes: `domains:read`, `dns:read`, `dns:write`
+
+### Usage
+
+```sh
+export MUUMUU_PAT="muu_pat_xxxxxxxxxxxx"
+acme.sh --issue --dns dns_muumuu -d example.com -d "*.example.com"
+```
+
+The `MUUMUU_PAT` will be saved and reused automatically on renewal.
 
 
 ## Use custom API
