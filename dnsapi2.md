@@ -32,7 +32,7 @@
 - [107. Use dyndnsfree.de API](#dns_df)
 - [108. Use Njalla API](#dns_njalla)
 - [109. Use Vercel API](#dns_vercel)
-- [110. Use Hetzner DNS API](#dns_hetzner)
+- [110. Use Hetzner DNS API (DEPRECATED)](#dns_hetzner)
 - [111. Use kapper.net DNS API](#dns_kappernet)
 - [112. -------](-------)
 - [113. Use Shellrent API](#dns_shellrent)
@@ -1015,7 +1015,7 @@ To issue a cert:
 
 <a name="dns_hetzner"/>
 
-## 110. Use Hetzner DNS API
+## 110. Use Hetzner DNS API (DEPRECATED)
 
 First you need to create/obtain API tokens on your [Hetzner DNS console](https://dns.hetzner.com/settings/api-token).
 
