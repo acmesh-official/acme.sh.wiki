@@ -3183,10 +3183,13 @@ Report any bugs or issues to the open github issue [here](https://github.com/acm
 
 [How to use lexicon DNS API](https://github.com/acmesh-official/acme.sh/wiki/How-to-use-lexicon-DNS-API)
 
-## 203. Use Baidu Cloud BCD DNS API:
+
+## 203. Use Baidu Cloud DNS API:
 <a name="dns_baidu"/>
 
-The Baidu Cloud BCD DNS API can be used to automatically issue certificates via DNS-01.
+The Baidu Cloud DNS API can be used to automatically issue certificates via DNS-01.
+
+This plugin supports both the new Baidu DNS API (`dns.baidubce.com`) and the legacy BCD API (`bcd.baidubce.com`). The new API is preferred by default, with automatic fallback to the legacy API if needed.
 
 You will need an Access Key ID and Secret Access Key from Baidu Cloud.
 
@@ -3209,17 +3212,26 @@ The `Baidu_AK` and `Baidu_SK` will be saved in `~/.acme.sh/account.conf` and reu
 Optional settings:
 
 ```sh
+# API preference: "new" uses dns.baidubce.com (default), "legacy" forces the BCD API
+export Baidu_API_Preference="new"
+
+# Override the new Baidu DNS API host (default: dns.baidubce.com)
+export Baidu_DNS_Host="dns.baidubce.com"
+
+# Override the legacy BCD API host (default: bcd.baidubce.com)
 export Baidu_BCD_Host="bcd.baidubce.com"
+
 export Baidu_BCD_Version=1
 export Baidu_BCD_Expire=3600
 export Baidu_View="DEFAULT"
 export Baidu_TTL=300
-export Baidu_RM_Max Max=20
+export Baidu_RM_Max=20
 ```
 
 Docs:
 - [AK/SK](https://cloud.baidu.com/doc/Reference/s/9jwvz2egb)
-- [BCD-API](https://cloud.baidu.com/doc/BCD/s/pjwvymihl)
+- [Baidu DNS API](https://cloud.baidu.com/doc/DNS/index.html)
+- [BCD API (legacy)](https://cloud.baidu.com/doc/BCD/s/pjwvymihl)
 
 <a name="dns_bh"/>
 
