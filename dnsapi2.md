@@ -137,6 +137,7 @@
 - [213. Use CDMon DNS API](#dns_cdmon)
 - [214. Use creoline DNS API](#dns_creoline)
 - [215. Use muumuu-domain.com DNS API](#dns_muumuu)
+- [216. Use Aruba Business DNS API](#dns_arubabusiness)
 - [Use custom API](#dns_myapi)
 
 
