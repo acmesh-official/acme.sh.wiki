@@ -3518,6 +3518,35 @@ acme.sh --issue --dns dns_muumuu -d example.com -d "*.example.com"
 The `MUUMUU_PAT` will be saved and reused automatically on renewal.
 
 
+<a name="dns_arubabusiness"/>
+
+## 216. Use Aruba Business DNS API
+
+[Aruba Business](https://business.aruba.it/) offers a [REST API](https://api.arubabusiness.it/docs/) that, as of this writing, only supports oauth authentication using the "password" grant type.
+
+To run this script, it is necessary to create a dedicated technical user without administrative privileges for which the 2FA has to be disabled, otherwise the otherwise the script won't be able to authenticate itself.
+
+The API requires an API key which can be retrieved from the [admin dashboard](https://admin.arubabusiness.it/DashBoard/WebApiGuide.aspx) after logging in with an admin user.
+
+Environment setup:
+
+```sh
+export AB_Key="<API key>"
+export AB_User="<Username>"
+export AB_Pass="<Password>"
+```
+
+To issue a cert:
+
+```sh
+./acme.sh --issue --dns dns_arubabusiness -d example.com -d *.example.com
+```
+
+The `AB_Key`, `AB_User` and `AB_Pass` will be saved in `~/.acme.sh/account.conf` so that they can be reused when issuing new certificates or renewing existing ones.
+
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7039)
+
+
 ## Use custom API
 <a name="dns_myapi"/>
 
