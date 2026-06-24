@@ -3557,17 +3557,23 @@ Level27 control panel under [My Profile → Security](https://app.level27.eu/acc
 
 Set your API key:
 
+```sh
   export LEVEL27_API_KEY="<your API key>"
+```
 
 To issue a cert:
 
+```sh
   ./acme.sh --issue --dns dns_level27 -d example.com -d *.example.com
+```
 
 The `LEVEL27_API_KEY` will be saved in `~/.acme.sh/account.conf` and will be reused when needed.
 
 Optionally, you can override the API endpoint (default `https://api.level27.eu/v1`):
 
+```sh
   export LEVEL27_API="https://api.level27.eu/v1"
+```
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7044).
 
