@@ -17,7 +17,7 @@
 - [92. Use Plesk XML API to automatically issue cert](#dns_pleskxml)
 - [93. Use PDNS Manager API](#dns_pdnsmanager)
 - [94. Use Misaka.io domain API](#dns_misaka)
-- [95. Use easyDNS.net API to automatically issue a cert](#dns_easydns)
+- [95. Use easyDNS.net API to automatically is sue a cert](#dns_easydns)
 - [96. Use CloudDNS API to automatically issue a cert](#dns_clouddns)
 - [97. Use dynv6 API to automatically issue a cert](#dns_dynv6)
 - [98. Use All-Inkl.com domain API to automatically issue cert](#dns_kas)
@@ -138,6 +138,7 @@
 - [214. Use creoline DNS API](#dns_creoline)
 - [215. Use muumuu-domain.com DNS API](#dns_muumuu)
 - [216. Use Aruba Business DNS API](#dns_arubabusiness)
+- [217. Use Level27 DNS API](#dns_level27)
 - [Use custom API](#dns_myapi)
 
 
@@ -3547,6 +3548,28 @@ The `AB_Key`, `AB_User` and `AB_Pass` will be saved in `~/.acme.sh/account.conf`
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7039)
 
+<a name="dns_level27"/>
+
+## 217. Use Level27 DNS API
+
+[Level27](https://www.level27.be/) is a Belgian managed hosting provider. Create an API key in the
+Level27 control panel under [My Profile → Security](https://app.level27.eu/account/profile/security).
+
+Set your API key:
+
+  export LEVEL27_API_KEY="<your API key>"
+
+To issue a cert:
+
+  ./acme.sh --issue --dns dns_level27 -d example.com -d *.example.com
+
+The `LEVEL27_API_KEY` will be saved in `~/.acme.sh/account.conf` and will be reused when needed.
+
+Optionally, you can override the API endpoint (default `https://api.level27.eu/v1`):
+
+  export LEVEL27_API="https://api.level27.eu/v1"
+
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7044).
 
 ## Use custom API
 <a name="dns_myapi"/>
