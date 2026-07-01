@@ -139,6 +139,7 @@
 - [215. Use muumuu-domain.com DNS API](#dns_muumuu)
 - [216. Use Aruba Business DNS API](#dns_arubabusiness)
 - [217. Use Level27 DNS API](#dns_level27)
+- [218. Use Glesys DNS API](#dns_glesys)
 - [Use custom API](#dns_myapi)
 
 
@@ -3576,6 +3577,50 @@ Optionally, you can override the API endpoint (default `https://api.level27.eu/v
 ```
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7044).
+
+<a name="dns_glesys"/>
+
+## 218. Use Glesys DNS API
+
+### API Key Setup
+
+1. [Create an API key](https://github.com/GleSYS/API-docs/wiki/Api-Introduction#permanent-api-key) in the project that has your domain name.
+
+2. In the "Access" settings for the API key, set the subnet of the IP addresses that are allowed to use the API key (0.0.0.0/0 for all).
+
+3. In the "Permissions" settings for the API key, enable the following toggles:
+- domain/addrecord
+- domain/deleterecord
+- domain/details
+
+### Request Certificate
+
+The provider needs the project ID and the API key to authenticate with the Glesys API. The project ID is the string that starts with "cl" and ends with digits. This can be found in the same page where you created the API key.
+
+Example:
+
+```sh
+export GLESYS_PROJECT_ID=cl12345
+export GLESYS_API_KEY=a1b2c3d4
+
+./acme.sh --issue \
+  -d example.com \
+  --dns dns_glesys \
+  -d '*.example.com'
+```
+
+The `GLESYS_PROJECT_ID` and `GLESYS_API_KEY` variables will be persisted in the account config file, and re-read from there on subsequent calls. This means you don't need to set these variables after the first run.
+
+### Advanced
+
+The following environment variables exist for overriding options if needed:
+
+- `GLESYS_API` - The API URL to send requests to (defaults to "https://api.glesys.com/").
+- `GLESYS_TTL` - The TTL used for the created TXT record(s) (defaults to 120).
+
+These settings are not persisted in the account config.
+
+Report bugs with the provider [here](https://github.com/acmesh-official/acme.sh/issues/7057).
 
 ## Use custom API
 <a name="dns_myapi"/>
