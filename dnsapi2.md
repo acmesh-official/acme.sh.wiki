@@ -3591,7 +3591,7 @@ Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issu
 3. In the "Permissions" settings for the API key, enable the following toggles:
 - domain/addrecord
 - domain/deleterecord
-- domain/details
+- domain/listrecords
 
 ### Request Certificate
 
