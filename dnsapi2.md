@@ -141,6 +141,7 @@
 - [217. Use Level27 DNS API](#dns_level27)
 - [218. Use Glesys DNS API](#dns_glesys)
 - [219. Use LaoDC DNS API](#dns_laodc)
+- [220. Use Volcengine DNS API](#dns_volcengine)
 - [Use custom API](#dns_myapi)
 
 
@@ -3639,6 +3640,30 @@ To issue a cert:
 ```
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/6973)
+
+## 220. Use Volcengine DNS API
+
+<a name="dns_volcengine"/>
+
+[Volcano Engine DNS](https://www.volcengine.com/docs/6758/109943) is a DNS provider by Volcano Engine.
+
+API docs: https://www.volcengine.com/docs/6758/155086
+
+Obtain your Access Key ID and Secret Access Key follow with the doc [here](https://www.volcengine.com/docs/6291/65568)
+
+```sh
+export Volcengine_ACCESS_KEY_ID="your_access_key_id"
+export Volcengine_SECRET_ACCESS_KEY="your_secret_access_key"
+export Volcengine_SESSION_TOKEN="your_session_token" # Optional, ref: https://www.volcengine.com/docs/6257/86374
+```
+
+To issue a cert, run command:
+
+```sh
+acme.sh --issue --dns dns_volcengine -d example.com -d *.example.com
+```
+
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7064)
 
 ## Use custom API
 <a name="dns_myapi"/>
