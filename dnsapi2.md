@@ -1194,26 +1194,26 @@ Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issu
 <a name="dns_wedos"/>
 
 ## 117. Use WEDOS DNS API
-WEDOS DNS provider from the Czech Republic.
-DNS API implementation for WEDOS require your WEDOS's account to allow WAPI interface.
-You have to login to WEDOS administration, in setting allow WAPI interface (in days when this manual were written it was for free completely).
-Configure WAPI interface to XML interface and register the IP addresses (IPv4 and IPv6) of the server where you plan to use acme.sh.
-That is from the manual side.
+WEDOS is a DNS provider from the Czech Republic.
+First activate the WAPI interface in [WEDOS administration](https://client.wedos.com/) and set the WAPI password. Set the protocol to **
+JSON** and add the public IP addresses of the server where acme.sh runs to the allowed IP addresses. Note that requests from any other IP are rejected, so whitelist the address the server actually uses for outgoing connections — on dual-stack servers this is usually the IPv6 address.
 
-By doing this setting you should have WEDOS web account username and configured WAPI password.
-This must be configured to your acme.sh account in the first execution of acme.sh script.
-To save it to `~/.acme.sh/account.conf` (and for subsequent acme.sh executions) just execute following before first execution of acme.sh script.
+Then export your WEDOS login and WAPI password:
 ```sh
-export WEDOS_Username="<your user name to login to wedos web account>"
-export WEDOS_Wapipass="<your WAPI passwords you setup using wedos web pages>"
+export WEDOS_Username="you@example.com"
+export WEDOS_Wapipass="<your WAPI password>"
 ```
 
-Then you can issue a certificates:
+Then you can issue a cert:
 ```sh
-./acme.sh --issue --dns dns_wedos -d example.com -d *.examle.com
+./acme.sh --issue --dns dns_wedos --dnssleep 480 -d example.com -d *.example.com
 ```
 
-Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/3166).
+The `WEDOS_Username` and `WEDOS_Wapipass` will be saved in `~/.acme.sh/account.conf` and will be reused when needed.
+
+`--dnssleep 480` is needed because WEDOS nameservers take 4-8 minutes to propagate new records and the default DoH polling can pass before all of them are updated, which fails the validation.
+
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7071).
 
 But before reporting run the acme.sh with `--debug 2` switch and append full acme.sh output to the issue report.
 
