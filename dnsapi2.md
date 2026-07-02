@@ -1069,8 +1069,6 @@ After the test you can replace your `kapper.net` DNS Panel API Key and Secret, i
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/2977)
 
 
-<a name="dns_wedos"/>
-
 ## 112. -------
 
 ---------
@@ -1195,8 +1193,7 @@ Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issu
 
 ## 117. Use WEDOS DNS API
 WEDOS is a DNS provider from the Czech Republic.
-First activate the WAPI interface in [WEDOS administration](https://client.wedos.com/) and set the WAPI password. Set the protocol to **
-JSON** and add the public IP addresses of the server where acme.sh runs to the allowed IP addresses. Note that requests from any other IP are rejected, so whitelist the address the server actually uses for outgoing connections — on dual-stack servers this is usually the IPv6 address.
+First activate the WAPI interface in [WEDOS administration](https://client.wedos.com/) and set the WAPI password. Set the protocol to **JSON** and add the public IP addresses of the server where acme.sh runs to the allowed IP addresses. Note that requests from any other IP are rejected, so whitelist the address the server actually uses for outgoing connections — on dual-stack servers this is usually the IPv6 address.
 
 Then export your WEDOS login and WAPI password:
 ```sh
