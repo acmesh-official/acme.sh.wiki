@@ -140,6 +140,7 @@
 - [216. Use Aruba Business DNS API](#dns_arubabusiness)
 - [217. Use Level27 DNS API](#dns_level27)
 - [218. Use Glesys DNS API](#dns_glesys)
+- [219. Use LaoDC DNS API](#dns_laodc)
 - [Use custom API](#dns_myapi)
 
 
@@ -3621,6 +3622,23 @@ The following environment variables exist for overriding options if needed:
 These settings are not persisted in the account config.
 
 Report bugs with the provider [here](https://github.com/acmesh-official/acme.sh/issues/7057).
+
+<a name="dns_laodc"/>
+
+## 219. Use LaoDC DNS API
+
+Obtain your API Key Token by contacting LaoDC (https://laodc.com)
+
+```sh
+export LaoDC_Key="API-KEY-TOKEN"
+```
+
+To issue a cert:
+```sh
+./acme.sh --issue --dns dns_laodc -d example.la -d *.example.la --dnssleep 120
+```
+
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/6973)
 
 ## Use custom API
 <a name="dns_myapi"/>
