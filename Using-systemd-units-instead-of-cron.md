@@ -32,11 +32,12 @@ journalctl -u acme_letsencrypt.service
 `/etc/systemd/system/acme_letsencrypt.timer`
 ```
 [Unit]
-Description=Daily renewal of Let's Encrypt's certificates
+Description=Renewal of Let's Encrypt's certificates
 
 [Timer]
-OnCalendar=daily
-RandomizedDelaySec=1h
+OnCalendar=0/6:00:00
+RandomizedOffsetSec=6h
+FixedRandomDelay=true
 Persistent=true
 
 [Install]
