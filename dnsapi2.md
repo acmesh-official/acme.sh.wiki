@@ -141,7 +141,7 @@
 - [217. Use Level27 DNS API](#dns_level27)
 - [218. Use Glesys DNS API](#dns_glesys)
 - [219. Use LaoDC DNS API](#dns_laodc)
-- [220. Use Volcengine DNS API](#dns_volcengine)
+- [220. Use Volcano Engine DNS API](#dns_volcengine)
 - [Use custom API](#dns_myapi)
 
 
@@ -3638,7 +3638,7 @@ To issue a cert:
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/6973)
 
-## 220. Use Volcengine DNS API
+## 220. Use Volcano Engine DNS API
 
 <a name="dns_volcengine"/>
 
