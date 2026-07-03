@@ -8,16 +8,17 @@ If your CA exposes a `renewalInfo` endpoint in its ACME directory (Let's Encrypt
 |------|------|-----|
 | 🔍 **Polls `suggestedWindow`** | Every cron run, before deciding to skip | Lets the CA shift renewal forward in case of an incident (key compromise, mass revocation) |
 | 🎯 **Picks a random renewal time** inside the window | Right after a successful issuance/renewal | Disperses renewals across the network so all clients don't hit the CA at the same instant |
+| 🔄 **Updates the renewal time** | Every cron run, if renewal time is outside the CA's `suggestedWindow` | Adapt to CA requirements |
 | 🔗 **Sends `replaces=<certID>`** in newOrder | On `--renew` | Lets the CA correlate the new order with the certificate it supersedes (RFC 9773 §5) |
 | ↩️ **Retries without `replaces`** | If the CA returns `alreadyReplaced` or an ARI validation error | Robust against edge cases (switching CAs, retired issuers, parallel renewal) |
+| 📢 **Display `explanationURL` in log and notify** | If the CA gives an explanation about the renew | Stay informed about renewals |
 
 ## When does the cert renew?
 
 acme.sh renews when **any one** of these is true:
 
 1. `--force` is given
-2. The CA's **ARI `suggestedWindow.start` has passed** (so the CA is asking you to renew now)
-3. The cached `Le_NextRenewTime` has passed (the classic 30-day fallback, also used when no ARI)
+2. The cached `Le_NextRenewTime` has passed (the classic 30-day fallback, also used when no ARI)
 
 This means a CA can effectively command an early renewal across the entire `acme.sh` user base by shrinking the suggested window — useful for emergency incident response.
 
@@ -80,7 +81,7 @@ Full normative reference: [RFC 9773 — Automated Certificate Management Environ
 
 Key sections:
 - §4.1 — certID computation
-- §4.2 — `suggestedWindow` shape
+- §4.2 — `suggestedWindow` shape and `explanationURL`
 - §4.3 — polling and `Retry-After`
 - §5 — newOrder `replaces` field
 - §7.4 — `alreadyReplaced` error code
