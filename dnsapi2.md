@@ -1307,6 +1307,7 @@ About `DomainName` parameters see: https://support.huaweicloud.com/api-iam/iam_0
 export HUAWEICLOUD_Username="<Your IAM Username>"
 export HUAWEICLOUD_Password="<Your Password>"
 export HUAWEICLOUD_DomainName="<Your DomainName>"
+export HUAWEICLOUD_Region="cn-north-4" # Optional, defaults to "ap-southeast-1". Use a region enabled for your account.
 ```
 
 To issue a cert:
