@@ -31,12 +31,26 @@ export DEPLOY_DOCKER_CONTAINER_CERT_FILE="/etc/nginx/ssl/example.com/cert.pem"
 export DEPLOY_DOCKER_CONTAINER_CA_FILE="/etc/nginx/ssl/example.com/ca.pem"
 export DEPLOY_DOCKER_CONTAINER_FULLCHAIN_FILE="/etc/nginx/ssl/example.com/full.pem"
 
+# Optional: adjust the key file mode/owner inside the container after it is
+# copied. The key is copied with the source permissions (root:root 0600), so a
+# service running as a non-root user cannot read it by default. Set either or
+# both of these to fix that.
+export DEPLOY_DOCKER_CONTAINER_KEY_MODE="0640"
+export DEPLOY_DOCKER_CONTAINER_KEY_OWNER="1000:1000"
+
 # The command to reload the service in the container.
 export DEPLOY_DOCKER_CONTAINER_RELOAD_CMD="service nginx force-reload"
 
 acme.sh --deploy --deploy-hook docker -d example.com
 
 ```
+
+`DEPLOY_DOCKER_CONTAINER_KEY_MODE` runs `chmod` and
+`DEPLOY_DOCKER_CONTAINER_KEY_OWNER` runs `chown` on the deployed key file
+inside the container (before the reload command). `KEY_OWNER` accepts anything
+`chown` accepts, e.g. `user`, `user:group`, or `uid:gid`. Both are optional and
+apply only to the key file; the cert/ca/fullchain files are copied world
+readable already.
 
  
 ## 2. Deploy certs from a container to another container
