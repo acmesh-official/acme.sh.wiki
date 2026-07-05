@@ -11,6 +11,7 @@ Here is the wiki page for acme.sh
 
 ## What's new
 
+- ⌨️ **[Shell completion](https://github.com/acmesh-official/acme.sh/wiki/Shell-completion)** — tab-complete commands, parameters, your cert domains, DNS API and hook names in bash (zsh via bashcompinit). Installed automatically by `acme.sh --install`.
 - 📡 **[ARI auto-renewal (RFC 9773)](https://github.com/acmesh-official/acme.sh/wiki/ARI)** — acme.sh now follows the CA's `renewalInfo` endpoint automatically. No flag, no opt-in. Lets the CA shift renewals forward in case of an incident.
 - 📌 **[DNS persist mode](https://github.com/acmesh-official/acme.sh/wiki/DNS-persist-mode)** — publish one TXT record once, renew forever without DNS API and without per-renewal manual edits. Implements draft-ietf-acme-dns-persist-01.
 
