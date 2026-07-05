@@ -621,6 +621,8 @@ As pointed out [inside the deploy script file](https://github.com/acmesh-officia
      1. Execute `export SYNO_USERNAME="adminUser"` where `adminUser` is any user with sufficient administrative rights, e. g. `admin`.
      2. Execute `export SYNO_PASSWORD="adminPassword"` where `adminPassword` is the chosen user's password.
 
+     Tip: to limit exposure, you can create a dedicated user that is a member of the `administrators` group but has every other permission/application set to "Deny" -- certificate deployment still works, while the user cannot log in to DSM apps.
+
      Script will load previous saved conf for subsequent deployments, so if you used to use temp admin method and want to change to deploy with existing admin user, you need to execute `export CLEAR_SYNO_USE_TEMP_ADMIN=1` first.
 
 2. Set optional environment variables, if you won't need to change the defaults, then just skip this step, all optional exports are as the following (shown values are the examples):
