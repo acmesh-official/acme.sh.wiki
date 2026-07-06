@@ -1903,6 +1903,11 @@ export SELFHOSTDNS_MAP="_acme-challenge.example.com:12345:98765 alias.example.co
 acme.sh --issue --dns dns_selfhost -d example.com -d *.example.com
 ```
 
+Optional parameters:
+```sh
+export SELFHOSTDNS_UPDATE_URL="https://account.selfhost.de/cgi-bin/api.pl"
+```
+
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/4291)
 
 
