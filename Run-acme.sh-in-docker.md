@@ -8,7 +8,7 @@ As one of the big docker fans, I understand that we hate installing anything on 
 
 So, Here "acme.sh in docker" comes.
 
-1. Based on **alpine**, only 5MB size. 
+1. Based on **alpine**, ~60MB size. 
 1. Either run as executable or run as daemon
 1. Support all the command line parameters.
 
