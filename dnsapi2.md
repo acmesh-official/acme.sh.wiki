@@ -3502,7 +3502,7 @@ Ok, let's obtain a cert now:
 
 Any environment variables that were set and used when issuing the certificate will be saved in `~/.acme.sh/account.conf` so that they can be automatically reused in the future when issuing new certificates or renewing existing certificates using `dns_creoline`.
 
-Report any bugs or issues here: https://github.com/acmesh-official/acme.sh/issues/7001
+Report any bugs or issues here: https://github.com/acmesh-official/acme.sh/issues/7103
 
 
 <a name="dns_muumuu"/>
