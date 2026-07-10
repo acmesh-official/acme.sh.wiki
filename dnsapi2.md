@@ -142,6 +142,7 @@
 - [218. Use Glesys DNS API](#dns_glesys)
 - [219. Use LaoDC DNS API](#dns_laodc)
 - [220. Use Volcano Engine DNS API](#dns_volcengine)
+- [221. Use DNS Comlaude Registrar DNS API](#dns_comlaude)
 - [Use custom API](#dns_myapi)
 
 
@@ -3667,6 +3668,31 @@ acme.sh --issue --dns dns_volcengine -d example.com -d *.example.com
 ```
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7064)
+
+## 221. Use Comlaude Registrar DNS API
+
+<a name="dns_comlaude"/>
+
+First you need an account at comlaude to manage your domains.
+
+API key is creating automatically and can be renewed.
+
+You need to store credentials in account.conf:
+
+```
+SAVED_COMLAUDE _GROUP_ID=" " 
+SAVED_COMLAUDE _USERNAME=" " 
+SAVED_COMLAUDE _PASSWORD="" 
+SAVED_COMLAUDE _API_KEY=" "
+```
+
+To issue a cert:
+
+```sh
+./acme.sh --issue --dns dns_comlaude -d example.com -d *.example.com
+```
+
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7112)
 
 ## Use custom API
 <a name="dns_myapi"/>
