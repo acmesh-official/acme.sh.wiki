@@ -782,3 +782,27 @@ acme.sh --set-notify --notify-hook matrix
 ```
 
 The `MATRIX_SERVER_URL`, `MATRIX_API_TOKEN` and `MATRIX_ROOM_ID` will be saved in ~/.acme.sh/account.conf and will be reused when needed.
+
+## 28. Set notification for WAHA
+
+Send notification via [WAHA (WhatsApp HTTP API)](https://github.com/devlikeapro/waha), a free, self-hosted REST API for WhatsApp. WAHA runs as a Docker container and provides HTTP endpoints to send/receive WhatsApp messages.
+
+Make sure your WAHA instance is running and a WhatsApp session is active (QR code scanned) before setting up the hook.
+
+```sh
+#Required, WAHA server base URL.
+export WAHA_URL="http://localhost:3000"
+
+#Required, WhatsApp chat ID in phone@c.us format.
+export WAHA_CHAT_ID="6281234567890@c.us"
+
+#Optional, API key if WAHA security is enabled.
+export WAHA_API_KEY="your-api-key"
+
+#Optional, WAHA session name. Default is "default".
+export WAHA_SESSION="default"
+
+acme.sh --set-notify --notify-hook waha
+```
+
+The `WAHA_URL`, `WAHA_CHAT_ID`, `WAHA_API_KEY` and `WAHA_SESSION` will be saved in ~/.acme.sh/account.conf and will be reused when needed.
