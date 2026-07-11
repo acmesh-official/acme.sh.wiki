@@ -1312,3 +1312,25 @@ Available variables:
 **DEPLOY_WIN_RDP_LISTENER**: RDP listener name, default RDP-Tcp\
 **DEPLOY_WIN_RDP_RESTART**: "1" to restart TermService after install. Active RDP sessions will drop!
 
+## 42. Deploy the cert to Baidu Cloud CDN
+
+Declare these env first:
+
+```sh
+# These two credentials are shared with Baidu Cloud dns api (dnsapi/dns_baidu.sh)
+export Baidu_AK="your-access-key-id"
+export Baidu_SK="your-secret-access-key"
+# To deploy a certificate to a different domain (commonly used with wildcard certificates)
+export DEPLOY_BAIDU_CDN_DOMAIN="cdn.example.com"
+# To deploy a certificate to multiple domains
+export DEPLOY_BAIDU_CDN_DOMAIN="cdn1.example.com cdn2.example.com"
+```
+
+Both main account AccessKey and sub account AccessKey are fine. However, if you use a sub account AccessKey, make sure the sub account has `CDNFullControlAccessPolicy` permission policy.
+
+Then call the deploy command with `baidu_cdn` deploy hook specified:
+
+```sh
+acme.sh --deploy -d cdn.example.com --deploy-hook baidu_cdn
+```
+
