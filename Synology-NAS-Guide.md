@@ -48,7 +48,7 @@ Note: Since `v3`, `acme.sh` uses Zerossl as the default Certificate Authority (C
 ```sh
 # These commands assume you are still working in the same terminal and have ran necessary commands described above.
 
-cd /usr/local/share/acme.sh
+cd /usr/local/share/.acme.sh
 export CERT_DOMAIN="your-domain.tld"
 export CERT_DNS="dns_cf"
 ./acme.sh --issue --server letsencrypt --home . -d "$CERT_DOMAIN" --dns "$CERT_DNS" --keylength ec-384
