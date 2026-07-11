@@ -18,7 +18,7 @@ cd ~
 wget https://github.com/acmesh-official/acme.sh/archive/master.tar.gz
 tar xvf master.tar.gz
 cd acme.sh-master/
-./acme.sh --install --nocron --home /usr/local/share/acme.sh --accountemail "email@gmail.com"
+./acme.sh --install --nocron --home /usr/local/share/.acme.sh --accountemail "email@gmail.com"
 source ~/.profile
 ```
 
