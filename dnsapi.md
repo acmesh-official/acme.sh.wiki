@@ -692,11 +692,11 @@ zone:
     acl: acme_acl
 ```
 
-Finally, make the DNS server and TSIG Key available to `acme.sh`
+Finally, make the DNS server and TSIG key available to `acme.sh`. `KNOT_KEY` takes the key data itself in the knsupdate `key` statement format `[alg:]name secret` -- not the key file path. Copy the algorithm, id and secret from the generated key file:
 
 ```sh
 export KNOT_SERVER='dns.example.com'
-export KNOT_KEY='/etc/knot/acme.key'
+export KNOT_KEY='hmac-sha512:acme_key BASE64SECRETFROMKEYFILE=='
 ```
 
 Ok, let's issue a cert now:
