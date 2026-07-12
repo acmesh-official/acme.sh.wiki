@@ -704,7 +704,13 @@ Ok, let's issue a cert now:
 ./acme.sh --issue --dns dns_knot -d example.com -d *.example.com
 ```
 
-The `KNOT_SERVER` and `KNOT_KEY` settings will be saved in `~/.acme.sh/account.conf` and will be reused when needed.
+By default the zone name is derived from the parent domain of the challenge record (`_acme-challenge.www.example.com` -> zone `example.com`). If your Knot server is only authoritative for a delegated subdomain zone (e.g. zone `www.example.com`), set the zone explicitly:
+
+```sh
+export KNOT_ZONE='www.example.com'
+```
+
+The `KNOT_SERVER`, `KNOT_KEY` and `KNOT_ZONE` settings will be saved in `~/.acme.sh/account.conf` and will be reused when needed.
 
 
 <a name="dns_dgon" />
