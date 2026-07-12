@@ -24,6 +24,12 @@ If you are using a non-standard `80` port behind a reverse proxy or load balance
 acme.sh  --issue  -d example.com  --standalone --httpport 88
 ```
 
+When running acme.sh as a non-root user, binding port 80 (or any port below 1024) is not permitted, and the validation fails with `Connection refused`. Grant socat the capability once:
+
+```sh
+sudo setcap 'cap_net_bind_service=+ep' "$(command -v socat)"
+```
+
 
 #### 3) Standalone tls alpn mode:
 
