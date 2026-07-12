@@ -1179,6 +1179,18 @@ Ok, let's issue a cert now:
 
 The `ZM_Key` will be saved in `~/.acme.sh/account.conf` and will be reused when needed.
 
+### RimuHosting
+
+RimuHosting (which owns zonomi) exposes the identical API at a different endpoint. Point `ZM_Api` at it and use the same `dns_zonomi` hook:
+
+```sh
+export ZM_Api="https://rimuhosting.com/dns/dyndns.jsp"
+export ZM_Key="<key>"
+./acme.sh --issue --dns dns_zonomi -d example.com -d '*.example.com'
+```
+
+`ZM_Api` is only saved to `~/.acme.sh/account.conf` when it differs from the default zonomi endpoint.
+
 
 <a name="dns_dreamhost" />
 
