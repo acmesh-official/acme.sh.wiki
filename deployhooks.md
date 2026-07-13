@@ -1334,3 +1334,38 @@ Then call the deploy command with `baidu_cdn` deploy hook specified:
 acme.sh --deploy -d cdn.example.com --deploy-hook baidu_cdn
 ```
 
+## 43. Deploy the certificate to a FortiGate firewall
+
+Create a REST API administrator with the following permissions:
+
+- System → Configuration: Read/Write
+- VPN: Read/Write
+
+When using VDOMs, set the administrator scope to `global`.
+
+Set the required variables:
+
+```sh
+export FGT_HOST="fortigate.example.com"
+export FGT_TOKEN="your_api_token"
+```
+
+Optionally specify a custom HTTPS management port:
+
+```sh
+export FGT_PORT="10443"
+```
+
+Deploy the certificate:
+
+```sh
+acme.sh --deploy -d example.com --deploy-hook fortigate
+```
+
+Use `--insecure` for the initial deployment if the FortiGate currently has an invalid or self-signed certificate:
+
+```sh
+acme.sh --deploy -d example.com --deploy-hook fortigate --insecure
+```
+
+The hook uploads the certificate and CA certificate, sets it as the active web GUI certificate, and removes the previously deployed server certificate. CA certificates are not removed.
