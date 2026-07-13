@@ -32,3 +32,4 @@ pardon: nxyystore
 - kishor-rajbanshi
 - kishorrajbanshi00@gmail.com
 - sunnyzt3526
+- diganta-18
