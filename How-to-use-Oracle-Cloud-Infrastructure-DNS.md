@@ -45,8 +45,11 @@ following two variables:
   in PEM format; or
 * `OCI_CLI_KEY`: the private API signing key in PEM format
 
-> **Tip:** The variables above can also be used to override the values stored in the 
+> **Tip:** OCI credentials are resolved `OCI_CLI_*` env var > `~/.oci/config` > cached `account.conf`, 
+> so renewals automatically pick up edits to `~/.oci/config` like a rotated signing key. 
+> The variables above can also be used to override the values stored in the 
 > OCI SDK and CLI configuration file.
+
 
 ### Issuing a certificate
 
