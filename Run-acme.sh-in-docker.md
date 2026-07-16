@@ -96,6 +96,23 @@ docker compose up -d
 
 By default, acme.sh runs as root. The provided Docker image creates a user named `acme` with UID/GID 1000. Users who want to run as a non-root user can add `--user 1000:1000` to the above `docker run` command line, or `user: '1000:1000'` to the above `docker-compose.yml`.
 
+Docker Compose secrets are supported through the conventional `_FILE` environment variable pattern. For example:
+
+```yaml
+services:
+  acme-sh:
+    image: ghcr.io/acmesh-official/acme.sh
+    environment:
+      CF_Token_FILE: /run/secrets/cf_token
+    secrets:
+      - cf_token
+secrets:
+  cf_token:
+    file: ./cf_token
+```
+
+See the [Docker Compose secrets documentation](https://docs.docker.com/compose/how-tos/use-secrets/).
+
 ### Additional considerations for non-root
 
 * If you are using the `docker` deploy-hook and therefore mounting `/var/run/docker.sock`, you must ensure your non-root user has permission to read/write to `/var/run/docker.sock` by adding the user to the host's Docker GID (e.g. `--group-add 999` on the command line or `group_add: 999` in your `docker-compose.yml`
