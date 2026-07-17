@@ -70,4 +70,8 @@ Explanations :
 If already using certbot, then there is the possibility to convert its LE account data to acme.sh format.
 See https://github.com/maddes-b/linux-stuff/tree/main/acme.sh .
 
+## 6. For distro packagers
+
+If you ship acme.sh as a system package (deb, rpm, port, etc.), see the [Packager guide](https://github.com/acmesh-official/acme.sh/wiki/Packager-guide) for the `ACME_PACKAGED` mode, which disables the self-copy and the self-upgrade.
+
 If re-using the LE account created from certbot, then it is recommended **not** to specify `-m/--email` during installation.
