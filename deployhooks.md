@@ -1369,3 +1369,27 @@ acme.sh --deploy -d example.com --deploy-hook fortigate --insecure
 ```
 
 The hook uploads the certificate and CA certificate, sets it as the active web GUI certificate, and removes the previously deployed server certificate. CA certificates are not removed.
+
+## 44. Deploy the certificate to a Shelly smart home device
+
+Deploy HTTPS server certificates to [Shelly](https://www.shelly.com) Gen3+ smart
+home devices (firmware 2.0+).
+
+Uses the device's JSON-RPC API over HTTP with optional RFC 7616 SHA-256 Digest
+authentication.
+
+### Usage
+
+```sh
+export SHELLY_HOST=192.168.1.100
+export SHELLY_PASSWORD=mysecret    # only if auth is enabled on the deviceacmesh --deploy -d shelly.example.com --deploy-hook shelly
+```
+
+### Environment variables
+
+| Variable | Required | Default | Description |
+|----------|----------|---------|-------------|
+| `SHELLY_HOST` | Yes | — | IP or hostname of the Shelly device |
+| `SHELLY_PASSWORD` | No | — | Admin password for digest authetication |
+| `SHELLY_USER` | No | `admin` | Username for digest authetication |
+| `SHELLY_REBOOT` | No | `1` | Set to `0` to skip auto-reboot after upload|
