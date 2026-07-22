@@ -1372,11 +1372,9 @@ The hook uploads the certificate and CA certificate, sets it as the active web G
 
 ## 44. Deploy the certificate to a Shelly smart home device
 
-Deploy HTTPS server certificates to [Shelly](https://www.shelly.com) Gen3+ smart
-home devices (firmware 2.0+).
+Deploy HTTPS server certificates to [Shelly](https://www.shelly.com) smart home devices (firmware 2.0.0+).
 
-Uses the device's JSON-RPC API over HTTP with optional RFC 7616 SHA-256 Digest
-authentication.
+Uses the device's JSON-RPC API over HTTP with optional RFC 7616 SHA-256 Digest authentication.
 
 ### Usage
 
