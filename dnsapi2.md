@@ -143,6 +143,7 @@
 - [219. Use LaoDC DNS API](#dns_laodc)
 - [220. Use Volcano Engine DNS API](#dns_volcengine)
 - [221. Use DNS Comlaude Registrar DNS API](#dns_comlaude)
+- [222. Use Realtoxmedia Cloudpanel DNS API](#dns_rltx)
 - [Use custom API](#dns_myapi)
 
 
@@ -3693,6 +3694,25 @@ To issue a cert:
 ```
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7112)
+
+## 222. Use Realtoxmedia Cloudpanel DNS API
+<a name="dns_rltx"/>
+
+Create an API Key with DNS permissions on the selected domain [in the Settings](https://ccp.realtoxmedia.de/profile?tg_profile=apiKeys).  
+In Addition, the UUID of the organization the domain belongs to is required. It can be found in the [Organization Management](https://ccp.realtoxmedia.de/organisations/manage).  
+
+```sh
+export RLTX_Api="your-api-key"
+export RLTX_Org="your-organization-uuid"
+```
+
+To issue a cert:
+
+```sh
+./acme.sh --issue --dns dns_rltx -d example.com -d *.example.com
+```
+
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7152)
 
 ## Use custom API
 <a name="dns_myapi"/>
