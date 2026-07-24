@@ -3702,8 +3702,8 @@ Create an API Key with DNS permissions on the selected domain [in the Settings](
 In Addition, the UUID of the organization the domain belongs to is required. It can be found in the [Organization Management](https://ccp.realtoxmedia.de/organisations/manage).  
 
 ```sh
-export RLTX_Api="your-api-key"
-export RLTX_Org="your-organization-uuid"
+export RLTX_Key="your-api-key"
+export RLTX_OrganizationID="your-organization-uuid"
 ```
 
 To issue a cert:
