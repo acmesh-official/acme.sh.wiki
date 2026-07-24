@@ -2226,17 +2226,16 @@ Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issu
 
 ## 166. Use myLoc.de / webtropia.com DNS API
 
-First, you need a domain hosted at myLoc.de or webtropia.com. A Webtropia also allows to use the myloc.de API.
+Use this plugin for domains registered at myLoc.de or webtropia.com.
+A Webtropia account can also use the myloc.de API.
 You need to register a token via the [myLoc.de website](https://zkm.myloc.de/s/api/token) or the [Webtropia.com website](https://zkm.webtropia.com/s/api/token).
+Set the token as an environment variable:
 
-As the API does not allow to match domain names to zones yet, the zone has to be set manually if you plan to use subdomains.
-You can set the zone as well as the token using environment variables:
 ```sh
 export MYLOC_token=aabbccddeeffgghhiijjkkllmmnnjjkkllmmnnooppqqrrsstt
-export MYLOC_zone=example.com
 ```
-If `MYLOC_zone` is not set, it will be guessed by stripping the `_acme-challenge.` prefix from the domains being processed.
-This may not match the zone, for example for issueing certificates for `sub1.example.com`, the zone probably is `example.com`.
+
+As the API does not allow to query the zone of a domain yet, the supplied domain name is walked up until a matching zone is found, i.e. for domain `foo.sub.example.com`, zone `sub.example.com` is tried first, then `example.com`.
 
 Now, use the dns_myloc backend to issue and renew certificates using DNS-01:
 ```sh
