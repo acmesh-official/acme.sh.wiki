@@ -1031,6 +1031,12 @@ export DEPLOY_KEYHELP_API_KEY="your_api_key_here"
 If you want to deploy to multiple KeyHelp servers, you can specify multiple hosts and API keys, separated by either commas or spaces.
 The order matters: the first API key corresponds to the first host, the second key to the second host, and so on.
 
+Optionally, you can set the certificate name used in KeyHelp:
+```sh
+export DEPLOY_KEYHELP_NAME="my-cert-name"
+```
+If not set, the domain name is used as the certificate name.
+
 Once the environment variables are set, you can deploy the certificate to your KeyHelp server(s):
 ```sh
 acme.sh --deploy -d example.com --deploy-hook keyhelp_api
