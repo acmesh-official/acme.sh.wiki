@@ -33,3 +33,5 @@ pardon: nxyystore
 - kishorrajbanshi00@gmail.com
 - sunnyzt3526
 - diganta-18
+- anupamme
+- mediratta@gmail.com
