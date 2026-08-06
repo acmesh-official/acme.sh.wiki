@@ -3713,6 +3713,27 @@ To issue a cert:
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7152)
 
+## 223. Use NexDNS API
+<a name="dns_nexdns"/>
+
+Create an API token in [account settings](https://nexdns.tech/settings/api-keys) with the `zones.read`, `records.read` and `records.write` permissions, on a plan that includes API access.
+
+```sh
+export NEXDNS_Token="your-api-token"
+```
+
+`NEXDNS_Api` is optional and overrides the API base url, which defaults to `https://api.nexdns.tech/v1`.
+
+To issue a cert:
+
+```sh
+./acme.sh --issue --dns dns_nexdns -d example.com -d *.example.com
+```
+
+Both values are saved on the first issue and reused on renewal, so an unattended renewal needs nothing in its environment.
+
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7179)
+
 ## Use custom API
 <a name="dns_myapi"/>
 
