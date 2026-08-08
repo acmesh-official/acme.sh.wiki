@@ -1397,3 +1397,29 @@ export SHELLY_PASSWORD=mysecret    # only if auth is enabled on the deviceacmesh
 | `SHELLY_PASSWORD` | No | — | Admin password for digest authetication |
 | `SHELLY_USER` | No | `admin` | Username for digest authetication |
 | `SHELLY_REBOOT` | No | `1` | Set to `0` to skip auto-reboot after upload|
+
+## 45. Deploy the certificate to UniFi OS Server (self-hosted)
+
+Deploy to a self-hosted [UniFi OS Server](https://help.ui.com/hc/en-us/articles/34210126298775-Self-Hosting-UniFi) instance (macOS, Linux, or Windows/WSL2) -- Ubiquiti's self-hosted UniFi OS platform, distinct from the Cloud Key/UDM hardware covered by the [`unifi`](#23-deploy-the-cert-on-a-unifi-controller-or-cloud-key) deploy hook above.
+
+Uses UniFi OS Server's REST API (the same one its own web UI uses) to log in, upload the new certificate, activate it, then remove any superseded entry for the domain -- in that order, so a failure partway through never leaves the server without a valid active certificate.
+
+Report any issues to https://github.com/acmesh-official/acme.sh/issues/7182
+
+### Usage
+
+```sh
+export DEPLOY_UNIFIOS_USERNAME="acmeuser"
+export DEPLOY_UNIFIOS_PASSWORD="xxxxx"
+acme.sh --deploy -d example.com --deploy-hook unifios
+```
+
+`DEPLOY_UNIFIOS_HOST` defaults to `https://localhost:11443`, for the common case where acme.sh and UniFi OS Server run on the same machine. Point it at a different host's URL if deploying remotely.
+
+### Environment variables
+
+| Variable | Required | Default | Description |
+|----------|----------|---------|-------------|
+| `DEPLOY_UNIFIOS_HOST` | No | `https://localhost:11443` | Base URL of the management API |
+| `DEPLOY_UNIFIOS_USERNAME` | Yes | — | UniFi OS Server admin username |
+| `DEPLOY_UNIFIOS_PASSWORD` | Yes | — | UniFi OS Server admin password |
