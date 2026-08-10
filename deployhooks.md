@@ -1423,3 +1423,29 @@ acme.sh --deploy -d example.com --deploy-hook unifios
 | `DEPLOY_UNIFIOS_HOST` | No | `https://localhost:11443` | Base URL of the management API |
 | `DEPLOY_UNIFIOS_USERNAME` | Yes | — | UniFi OS Server admin username |
 | `DEPLOY_UNIFIOS_PASSWORD` | Yes | — | UniFi OS Server admin password |
+
+
+## 46. Deploy the certificate to IKuai router
+
+This deploy script is tested on 3.x.x and 4.x.x 
+
+### Usage
+
+```sh
+export IKUAI_HOSTNAME="192.168.9.1"
+export IKUAI_USERNAME="admin"
+export IKUAI_PASSWORD="xxxxx"
+acme.sh --deploy -d example.com --deploy-hook ikuai
+```
+
+### Environment variables
+
+| Variable | Required | Default | Description |
+|----------|----------|---------|-------------|
+| `IKUAI_SCHEME`   | No  | `http`         | http or https , defaults to "http" |
+| `IKUAI_HOSTNAME` | No  | `192.168.9.1`  | host , defaults to "192.168.9.1"   |
+| `IKUAI_PORT`     | No  | `80`           | port , defaults to "80"            |
+| `IKUAI_USERNAME` | No  | `admin`        | username , defaults to "admin"     |
+| `IKUAI_PASSWORD` | Yes | -              | password                           |
+| `IKUAI_CERT_ID`  | No  | `1`            | ikuai cert id ,default is 1, only 1 is support!!! |
+
