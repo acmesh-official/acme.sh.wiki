@@ -1447,5 +1447,5 @@ acme.sh --deploy -d example.com --deploy-hook ikuai
 | `IKUAI_PORT`     | No  | `80`           | port , defaults to "80"            |
 | `IKUAI_USERNAME` | No  | `admin`        | username , defaults to "admin"     |
 | `IKUAI_PASSWORD` | Yes | -              | password                           |
-| `IKUAI_CERT_ID`  | No  | `1`            | ikuai cert id ,default is 1, only 1 is support!!! |
+| `IKUAI_CERT_ID`  | No  | `1`            | ikuai cert id, only 1 is supported for now |
 
