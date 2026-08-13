@@ -1402,7 +1402,7 @@ export SHELLY_PASSWORD=mysecret    # only if auth is enabled on the deviceacmesh
 
 Deploy to a self-hosted [UniFi OS Server](https://help.ui.com/hc/en-us/articles/34210126298775-Self-Hosting-UniFi) instance (macOS, Linux, or Windows/WSL2) -- Ubiquiti's self-hosted UniFi OS platform, distinct from the Cloud Key/UDM hardware covered by the [`unifi`](#23-deploy-the-cert-on-a-unifi-controller-or-cloud-key) deploy hook above.
 
-Uses UniFi OS Server's REST API (the same one its own web UI uses) to log in, upload the new certificate, activate it, then remove any superseded entry for the domain -- in that order, so a failure partway through never leaves the server without a valid active certificate.
+This hook uses UniFi OS Server's REST API. This is the same API that its own web UI uses. The hook logs in, uploads the new certificate with a unique name, and activates it. The hook removes old entries only after it activates the new certificate. It only removes entries that it created for this domain. As a result, a failure during this process never leaves the server without a valid active certificate.
 
 Report any issues to https://github.com/acmesh-official/acme.sh/issues/7182
 
