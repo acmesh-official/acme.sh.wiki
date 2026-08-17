@@ -768,6 +768,10 @@ These instructions are for running acme.sh locally on the Unifi Controller
 machine or on a Unifi Cloud Key device. If you run acme.sh on a remote machine, 
 follow the Unifi examples under [ssh deploy](#examples-using-ssh-deploy) instead.
 
+On UnifiOS devices there is a second option that needs no access to the device
+at all: [`unifios`](#45-deploy-the-certificate-to-unifi-os-certificate-rest-api)
+drives the certificate REST API that the web UI itself uses, over the network.
+
 Report any issues to https://github.com/acmesh-official/acme.sh/issues/3359
 
 To deploy the cert run:
@@ -1398,11 +1402,18 @@ export SHELLY_PASSWORD=mysecret    # only if auth is enabled on the deviceacmesh
 | `SHELLY_USER` | No | `admin` | Username for digest authetication |
 | `SHELLY_REBOOT` | No | `1` | Set to `0` to skip auto-reboot after upload|
 
-## 45. Deploy the certificate to UniFi OS Server (self-hosted)
+## 45. Deploy the certificate to UniFi OS (certificate REST API)
 
-Deploy to a self-hosted [UniFi OS Server](https://help.ui.com/hc/en-us/articles/34210126298775-Self-Hosting-UniFi) instance (macOS, Linux, or Windows/WSL2) -- Ubiquiti's self-hosted UniFi OS platform, distinct from the Cloud Key/UDM hardware covered by the [`unifi`](#23-deploy-the-cert-on-a-unifi-controller-or-cloud-key) deploy hook above.
+Deploy to any UniFi OS whose management UI exposes the certificate API (`/api/userCertificates`). Confirmed on:
 
-This hook uses UniFi OS Server's REST API. This is the same API that its own web UI uses. The hook logs in, uploads the new certificate with a unique name, and activates it. The hook removes old entries only after it activates the new certificate. It only removes entries that it created for this domain. As a result, a failure during this process never leaves the server without a valid active certificate.
+- [UniFi OS Server](https://help.ui.com/hc/en-us/articles/34210126298775-Self-Hosting-UniFi), Ubiquiti's separately-installed, self-hosted application (macOS, Linux, or Windows/WSL2)
+- UniFi OS hardware: UDM Pro on UniFi OS 5.1.26, UCG Fiber on UniFi OS 5.0.16 (user reports, see [#7184](https://github.com/acmesh-official/acme.sh/pull/7184) and [#6916](https://github.com/acmesh-official/acme.sh/issues/6916))
+
+No lower version bound is claimed -- if the UI has a certificate manager, this hook should work.
+
+**`unifios` or [`unifi`](#23-deploy-the-cert-on-a-unifi-controller-or-cloud-key)?** The split is the access method, not the product line. `unifi` writes files / a Java keystore and needs local or SSH access on the device. `unifios` drives the same REST API the web UI uses and works remotely. Use `unifi` where acme.sh runs on the device itself, `unifios` where it does not.
+
+This hook logs in, uploads the new certificate with a unique name, and activates it. It removes old entries only after activating the new certificate, and only entries it created for this domain. As a result, a failure partway through never leaves the device without a valid active certificate.
 
 Report any issues to https://github.com/acmesh-official/acme.sh/issues/7182
 
@@ -1414,15 +1425,19 @@ export DEPLOY_UNIFIOS_PASSWORD="xxxxx"
 acme.sh --deploy -d example.com --deploy-hook unifios
 ```
 
-`DEPLOY_UNIFIOS_HOST` defaults to `https://localhost:11443`, for the common case where acme.sh and UniFi OS Server run on the same machine. Point it at a different host's URL if deploying remotely.
+`DEPLOY_UNIFIOS_HOST` defaults to `https://localhost:11443`, for the common case where acme.sh and UniFi OS Server run on the same machine. The management port differs per install: UniFi OS Server listens on 11443, UniFi OS hardware serves the API on 443. For hardware, or for any remote target, set it explicitly:
+
+```sh
+export DEPLOY_UNIFIOS_HOST="https://192.168.1.1"
+```
 
 ### Environment variables
 
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
-| `DEPLOY_UNIFIOS_HOST` | No | `https://localhost:11443` | Base URL of the management API |
-| `DEPLOY_UNIFIOS_USERNAME` | Yes | — | UniFi OS Server admin username |
-| `DEPLOY_UNIFIOS_PASSWORD` | Yes | — | UniFi OS Server admin password |
+| `DEPLOY_UNIFIOS_HOST` | No | `https://localhost:11443` | Base URL of the management API. Use `https://<host>` (port 443) for UniFi OS hardware |
+| `DEPLOY_UNIFIOS_USERNAME` | Yes | — | UniFi OS admin username |
+| `DEPLOY_UNIFIOS_PASSWORD` | Yes | — | UniFi OS admin password |
 
 
 ## 46. Deploy the certificate to IKuai router
