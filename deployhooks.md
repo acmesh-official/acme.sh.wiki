@@ -1464,3 +1464,38 @@ acme.sh --deploy -d example.com --deploy-hook ikuai
 | `IKUAI_PASSWORD` | Yes | -              | password                           |
 | `IKUAI_CERT_ID`  | No  | `1`            | ikuai cert id, only 1 is supported for now |
 
+
+## 47. Deploy the certificate to an HP printer (EWS)
+
+Deploys the certificate through the Embedded Web Server (EWS) of a modern HP printer.
+The hook builds a password-protected PKCS#12 bundle from the certificate, its key and the
+CA chain, and uploads it to the EWS "Install Certificate" endpoint.
+
+Tested on an HP Color LaserJet Pro MFP M479fdw (firmware `CLRWTRXXXN002.2539E.00`). It
+should work on any HP printer that exposes
+`/Security/DeviceCertificates/NewCertWithPassword/Upload`.
+
+### Usage
+
+```sh
+export HP_EWS_PASSWORD="xxxxx"
+export HP_EWS_INSECURE=1
+acme.sh --deploy -d printer.example.com --deploy-hook hp_ews
+```
+
+`HP_EWS_INSECURE` is needed on the first deploy: until the hook has run once, the printer
+is still serving its own self-signed certificate, so TLS verification against it fails.
+Once a real certificate is installed the printer presents a full chain and you can drop
+the variable.
+
+### Environment variables
+
+| Variable | Required | Default | Description |
+|----------|----------|---------|-------------|
+| `HP_EWS_PASSWORD`     | Yes | -              | EWS administrator password |
+| `HP_EWS_HOST`         | No  | the cert domain | IP or hostname of the printer |
+| `HP_EWS_USERNAME`     | No  | `admin`        | EWS administrator user |
+| `HP_EWS_PFX_PASSWORD` | No  | random per run | Password for the generated PKCS#12 bundle. Set it only if you want the bundle to be reproducible |
+| `HP_EWS_INSECURE`     | No  | -              | Set to a non-empty value to skip TLS verification when talking to the printer. acme.sh's global `HTTPS_INSECURE` is honoured as well |
+
+
