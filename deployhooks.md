@@ -1499,3 +1499,29 @@ the variable.
 | `HP_EWS_INSECURE`     | No  | -              | Set to a non-empty value to skip TLS verification when talking to the printer. acme.sh's global `HTTPS_INSECURE` is honoured as well |
 
 
+
+## 48. Deploy the cert on TrueNAS Scale Server without Python midclt command (with websocat binary)
+
+The deploy script supports TrueNAS Scale 25.04 or higher.
+
+The generally recommended deployment method is to run acme.sh on the TrueNAS server itself via the built-in midlct command, using the DNS API mode to authenticate to LetsEncrypt. Almost all TrueNAS servers are not (and should not be) exposed directly to the Internet, so authenticating to LetsEncrypt via the HTTP-01 challenge type is usually not feasible. 
+
+(The locked-down nature of the TrueNAS web interface also makes it difficult. While it is possible to set a non-standard HTTP port for the web interface, you would still need to set up an additional HTTP server daemon (preferably in a jail) and redirect port 80 to your new HTTP daemon. You will also need to add the non-standard port number to the end of the DEPLOY_TRUENAS_HOSTNAME value. Since most DNS providers now have APIs this is a lot of unnecessary custom work that can be avoided by just using the DNS API approach.) 
+
+Before doing the deployment, you will need to generate an API Key for the server. In the TrueNAS web interface you can click on the gear wheel in the top right corner, then select API Keys from the menu. Carefully record the API Key since it will only be shown once. 
+
+The script uses the following environment variables, which only need to be set during the initial run. (The acme.sh deployment framework will store their values automatically for subsequent runs.) 
+
+```
+DEPLOY_TRUENAS_APIKEY="<API_KEY_GENERATED_IN_THE_WEB_UI>"       # required
+DEPLOY_TRUENAS_PROTOCOL="ws"					# ws or wss	(default: ws)
+DEPLOY_TRUENAS_PORT="80"					# 80, 443, 8443	(default: 80)
+DEPLOY_TRUENAS_UPDATE_FTP="no"					# yes or no 	(default: no) also updates the FTP certificate
+DEPLOY_TRUENAS_UPDATE_APPS="no"					# yes or no	(default: no) also updates the certificate for any
+```
+
+If you run acme.sh on a system other than the TrueNAS server then you will need to set the DEPLOY_TRUENAS_HOSTNAME to the IP or Hostname of the TrueNAS server.
+
+```
+acme.sh --insecure --deploy -d truenas.example.com --deploy-hook truenas_websocat
+```
