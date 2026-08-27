@@ -1450,6 +1450,17 @@ The `CONOHA_Username`, `CONOHA_Password`, `CONOHA_TenantId` and `CONOHA_Identity
 
 ## 51. Use netcup DNS API to automatically issue cert
 
+netcup has two APIs. acme.sh detects which one to use by the length of `NC_Apikey`: new netcup REST API keys are 64 characters long, legacy CCP API keys are 50.
+
+**New netcup REST API** (api.netcup.com, 64 character API key)
+
+Create an API key for the new netcup REST API in your netcup account. Only the key is needed:
+```sh
+export NC_Apikey="<64CharacterApikey>"
+```
+
+**Legacy CCP API** (50 character API key)
+
 First you need to login in your CCP account to get your API Key and API Password.
 ```sh
 export NC_Apikey="<Apikey>"
@@ -1462,7 +1473,15 @@ Now, let's issue a cert:
 ./acme.sh --issue --dns dns_netcup -d example.com -d *.example.com
 ```
 
-The `NC_Apikey`,`NC_Apipw` and `NC_CID` will be saved in `~/.acme.sh/account.conf` and will be reused when needed.
+**Mixed accounts**: when `NC_Apikey` holds a new REST API key, domains whose DNS cannot be managed via the REST API yet automatically fall back to the legacy CCP API if the legacy credentials are also provided:
+```sh
+export NC_Apikey="<64CharacterApikey>"
+export NC_Apikey_Legacy="<LegacyApikey>"
+export NC_Apipw="<Apipassword>"
+export NC_CID="<Customernumber>"
+```
+
+All `NC_*` settings will be saved in `~/.acme.sh/account.conf` and will be reused when needed.
 
 
 ## 52. Use GratisDNS.dk
