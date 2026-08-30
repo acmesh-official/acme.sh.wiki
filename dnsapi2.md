@@ -3736,8 +3736,8 @@ Both values are saved on the first issue and reused on renewal, so an unattended
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7179)
 
-## 224. Use HuaweiCloud Access Key Based DNS API
 <a name="dns_hw"/>
+## 224. Use HuaweiCloud Access Key Based DNS API
 
 Use `dns_hw` to complete DNS-01 validation with Huawei Cloud DNS. This hook
 uses an IAM Access Key (AK) and Secret Access Key (SK); it does not use [the
