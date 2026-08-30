@@ -144,6 +144,8 @@
 - [220. Use Volcano Engine DNS API](#dns_volcengine)
 - [221. Use DNS Comlaude Registrar DNS API](#dns_comlaude)
 - [222. Use Realtoxmedia Cloudpanel DNS API](#dns_rltx)
+- [223. Use NexDNS API](#dns_nexdns)
+- [224. Use HuaweiCloud Access Key Based DNS API](#dns_hw)
 - [Use custom API](#dns_myapi)
 
 
@@ -3733,6 +3735,53 @@ To issue a cert:
 Both values are saved on the first issue and reused on renewal, so an unattended renewal needs nothing in its environment.
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7179)
+
+## 224. Use HuaweiCloud Access Key Based DNS API
+<a name="dns_hw"/>
+
+Use `dns_hw` to complete DNS-01 validation with Huawei Cloud DNS. This hook
+uses an IAM Access Key (AK) and Secret Access Key (SK); it does not use [the
+legacy username, password, or domain name settings](#dns_huaweicloud).
+
+### Prerequisites
+
+1. Create or select an IAM user that has access to the Huawei Cloud DNS zone.
+2. Create an [access key](https://support.huaweicloud.com/intl/en-us/usermanual-ca/ca_01_0003.html)
+  for that IAM user in the Huawei Cloud console and keep its AK and SK secure.
+3. Grant the IAM user permission to list DNS zones and create, update, and
+   delete DNS record sets. Scope the permission to only the required zone when
+   possible.
+4. Ensure the zone already exists in Huawei Cloud DNS and its authoritative
+   name servers are active for the domain.
+
+### Configure Credentials
+
+Export the credentials before the first issuance. Use the DNS service region
+that contains the zone; `HW_Region` is optional and defaults to
+`cn-north-4`.
+
+```sh
+export HW_AK="your_access_key"
+export HW_SK="your_secret_access_key"
+export HW_Region="cn-north-4"
+```
+
+### Issue a Certificate
+
+```sh
+./acme.sh --issue --dns dns_hw -d example.com -d '*.example.com'
+```
+
+`HW_AK`, `HW_SK`, and, when set, `HW_Region` are saved in
+`~/.acme.sh/account.conf` after a successful issuance and reused during
+renewals. Do not place these credentials in shell history or source control.
+
+### Notes
+
+- [`dns_huaweicloud`](#dns_huaweicloud) remains available for existing users and uses the separate
+  `HUAWEICLOUD_Username`, `HUAWEICLOUD_Password`, and
+  `HUAWEICLOUD_DomainName` credentials. These credentials are not used by
+  `dns_hw`.
 
 ## Use custom API
 <a name="dns_myapi"/>
