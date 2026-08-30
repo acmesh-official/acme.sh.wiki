@@ -1321,6 +1321,8 @@ To issue a cert:
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/3265)
 
+Don't want to use password-based authentication? You can use an access key instead. Refer to [224. Use HuaweiCloud Access Key Based DNS API](#dns_hw) for details.
+
 
 <a name="dns_simply"/>
 
@@ -3783,6 +3785,7 @@ renewals. Do not place these credentials in shell history or source control.
   `HUAWEICLOUD_Username`, `HUAWEICLOUD_Password`, and
   `HUAWEICLOUD_DomainName` credentials. These credentials are not used by
   `dns_hw`.
+- Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7221)
 
 ## Use custom API
 <a name="dns_myapi"/>
