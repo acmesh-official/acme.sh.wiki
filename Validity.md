@@ -43,11 +43,16 @@ Please be careful about the format,  there are only `+*d` (for days) and `+*h` (
 
 ## If you use the absolute format for `--valid-to  "2022-04-01T08:10:33Z"`,   the cert will NOT be renewed automatically when it expires.  
 
+Such a cert also opts out of [ARI](https://github.com/acmesh-official/acme.sh/wiki/ARI) entirely: the CA's suggestedWindow is never allowed to pull it back into automatic renewal.
+
+
 ## If you want the cert to be renewed automatically, please use the relative format:
   1. `--valid-to  +20d`(the cert will be renewed every 19 days).   If the lifetime is longer than one day, it will renew at one day before.
   2. `--valid-to  +11h`(the cert will be renewed every 10 hours).  If the lifetime is less than 24 hours, it will renew at one hour before.
 
-## Of course, if you don't use `--valid-to` parameter at all, the cert will be renewed every `30 days` (or earlier if the CA's [ARI](https://github.com/acmesh-official/acme.sh/wiki/ARI) suggestedWindow says so).
+## Of course, if you don't use `--valid-to` parameter at all, the cert will be renewed every `30 days` — or whenever the CA's [ARI](https://github.com/acmesh-official/acme.sh/wiki/ARI) suggestedWindow says, which may be later than 30 days as well as earlier.
+
+A relative `--valid-to`, with or without a negative `--days`, pins the schedule: ARI can still pull the renewal forward for an emergency, but it will never push it back past the date you asked for.
 
 
 ### Control the renewal margin with a negative `--days`

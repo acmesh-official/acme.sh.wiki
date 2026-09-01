@@ -111,7 +111,7 @@ Parameters:
   --useragent <string>              Specifies the user agent string. it will be saved for future use too.
   -m, --email <email>               Specifies the account email, only valid for the '--install' and '--update-account' command.
   --accountkey <file>               Specifies the account key path, only valid for the '--install' command.
-  --days <ndays>                    Specifies the days to renew the cert when using '--issue' command. The default value is 30 days. Note: when the CA supports ARI (RFC 9773), the actual renewal time is picked from the CA's suggestedWindow and this fixed-day fallback is overridden. See the wiki page on ARI.
+  --days <ndays>                    Specifies the days to renew the cert when using '--issue' command. The default value is 30 days. Note: passing --days pins the schedule, so the CA's ARI (RFC 9773) suggestedWindow can only move the renewal earlier than you asked, never later. Without --days the window decides on its own. See the wiki page on ARI.
   --httpport <port>                 Specifies the standalone listening port. Only valid if the server is behind a reverse proxy or load balancer.
   --tlsport <port>                  Specifies the standalone tls listening port. Only valid if the server is behind a reverse proxy or load balancer.
   --local-address <ip>              Specifies the standalone/tls server listening address, in case you have multiple ip addresses.
@@ -164,5 +164,7 @@ Parameters:
 ## Note on automatic renewal timing
 
 If your CA exposes the ACME Renewal Information (ARI, RFC 9773) endpoint in its directory, acme.sh automatically uses the CA's `suggestedWindow` to schedule renewals — no flag is required. The cert is renewed when **any one** of the following becomes true: `--force` is given, the ARI window has started, or the cached `Le_NextRenewTime` has passed.
+
+If you passed `--days` or `--valid-to`, that schedule is pinned: the ARI window can only move the renewal *earlier* than you asked, never later, so an emergency renewal still gets through. A fixed-date `--valid-to` opts out of ARI entirely. To disable ARI completely, set `NO_ARI=1` in `~/.acme.sh/account.conf`, in the environment, or in the CA's `ca.conf`.
 
 See: https://github.com/acmesh-official/acme.sh/wiki/ARI

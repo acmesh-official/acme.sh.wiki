@@ -32,7 +32,7 @@ After installation,
 ```
 /root/.acme.sh/acme.sh  --issue  --standalone  -d <DOMAIN>
 ```
-After issuing, the cert will be automatically renewed (every ~30 days, or earlier if the CA's [ARI](https://github.com/acmesh-official/acme.sh/wiki/ARI) endpoint advises so).
+After issuing, the cert will be automatically renewed (every ~30 days, or whenever the CA's [ARI](https://github.com/acmesh-official/acme.sh/wiki/ARI) endpoint advises — which can be later as well as earlier).
 
 3) Install the cert to Proxmox:
 
