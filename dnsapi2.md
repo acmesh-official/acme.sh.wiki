@@ -146,6 +146,7 @@
 - [222. Use Realtoxmedia Cloudpanel DNS API](#dns_rltx)
 - [223. Use NexDNS API](#dns_nexdns)
 - [224. Use HuaweiCloud Access Key Based DNS API](#dns_hw)
+- [225. Use Optidata Cloud DNS API](#dns_optidata)
 - [Use custom API](#dns_myapi)
 
 
@@ -3786,6 +3787,33 @@ renewals. Do not place these credentials in shell history or source control.
   `HUAWEICLOUD_DomainName` credentials. These credentials are not used by
   `dns_hw`.
 - Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7221)
+
+## 225. Use Optidata Cloud DNS API
+<a name="dns_optidata"/>
+
+Create an API key of kind **DNS** in the [Optidata Console](https://console.optidata.com) under *API Keys*. The key starts with `ocs_` and needs the `dns_zones` scope with the `zones_read`, `records_create`, `records_update` and `records_delete` permissions, plus access to the zone you are validating.
+
+```sh
+export OPTIDATA_Token="ocs_xxxxxxxxxxxxxxxx"
+```
+
+Optional settings:
+
+- `OPTIDATA_Api` overrides the API base url, which defaults to `https://console.optidata.com`.
+- `OPTIDATA_Location` is the location code or UUID of the zone. Only needed when the zone lives outside the account default location and the zone lookup cannot tell.
+- `OPTIDATA_Zone_ID` pins the zone and skips the zone lookup, so a zone-restricted key can be used for a single certificate.
+
+To issue a cert:
+
+```sh
+./acme.sh --issue --dns dns_optidata -d example.com -d '*.example.com'
+```
+
+The settings are saved on the first issuance and reused on renewal, so an unattended renewal needs nothing in its environment.
+
+The zone must already be delegated to the Optidata name servers and be `ACTIVE`; otherwise the API rejects the challenge record with HTTP 409 instead of queueing a record the ACME server would never see.
+
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7241)
 
 ## Use custom API
 <a name="dns_myapi"/>
