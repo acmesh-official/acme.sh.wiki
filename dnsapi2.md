@@ -147,6 +147,7 @@
 - [223. Use NexDNS API](#dns_nexdns)
 - [224. Use HuaweiCloud Access Key Based DNS API](#dns_hw)
 - [225. Use Optidata Cloud DNS API](#dns_optidata)
+- [226. Use Opteamax DNS API](#dns_opteamax)
 - [Use custom API](#dns_myapi)
 
 
@@ -3814,6 +3815,31 @@ The settings are saved on the first issuance and reused on renewal, so an unatte
 The zone must already be delegated to the Optidata name servers and be `ACTIVE`; otherwise the API rejects the challenge record with HTTP 409 instead of queueing a record the ACME server would never see.
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7241)
+
+## 226. Use Opteamax DNS API
+<a name="dns_opteamax"/>
+
+Create an API token in the [Opteamax panel](https://panel.opteam.ax) under *API-Tokens*. The token starts with `oxt_`, and the user it belongs to needs DNS access to the zone you are validating. A token can be restricted to individual zones, which is enough for issuing a certificate.
+
+```sh
+export OPTEAMAX_Token="oxt_xxxxxxxxxxxxxxxxxxxxxxxx"
+```
+
+Optional settings:
+
+- `OPTEAMAX_Api` overrides the API base url, which defaults to `https://api.opteam.ax/api/v2`.
+
+To issue a cert:
+
+```sh
+./acme.sh --issue --dns dns_opteamax -d example.com -d '*.example.com'
+```
+
+The settings are saved on the first issuance and reused on renewal, so an unattended renewal needs nothing in its environment.
+
+The zone is detected from the account's own zone list, so a delegated subzone is used in preference to its parent, and DNS alias mode works as well.
+
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7245)
 
 ## Use custom API
 <a name="dns_myapi"/>
