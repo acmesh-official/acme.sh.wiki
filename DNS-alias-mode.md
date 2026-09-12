@@ -149,7 +149,7 @@ We have another parameter: `--domain-alias`, it has the same meaning with `--cha
 
 But with `--domain-alias` you don't need to add `_acme-challenge.` prefix.
 
-For example, if you use `--challenge-alias`, you must set CNAME like bellow:
+For example, if you use `--challenge-alias`, you must set CNAME like below:
 
 ```sh
 CNAME:
