@@ -148,6 +148,7 @@
 - [224. Use HuaweiCloud Access Key Based DNS API](#dns_hw)
 - [225. Use Optidata Cloud DNS API](#dns_optidata)
 - [226. Use Opteamax DNS API](#dns_opteamax)
+- [227. Use DNSMint API](#dns_dnsmint)
 - [Use custom API](#dns_myapi)
 
 
@@ -3840,6 +3841,29 @@ The settings are saved on the first issuance and reused on renewal, so an unatte
 The zone is detected from the account's own zone list, so a delegated subzone is used in preference to its parent, and DNS alias mode works as well.
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7245)
+
+## 227. Use DNSMint API
+<a name="dns_dnsmint"/>
+
+[DNSMint](https://dnsmint.com) issues hostnames on domains it operates, for machines that need a name and a certificate. Create an API key in the dashboard. The `dns01:write` scope is enough to issue certificates, and it can be narrowed to a single hostname, so a key on a web server cannot reach the rest of the account.
+
+```sh
+export DNSMINT_API_KEY="your-api-key"
+```
+
+Optional settings:
+
+- `DNSMint_Api` overrides the API base url, which defaults to `https://dnsmint.com/api`.
+
+To issue a cert:
+
+```sh
+./acme.sh --issue --dns dns_dnsmint -d api.a3f9c1-d4e7b8.dev
+```
+
+The key is saved on the first issuance and reused on renewal, so an unattended renewal needs nothing in its environment.
+
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7251)
 
 ## Use custom API
 <a name="dns_myapi"/>
