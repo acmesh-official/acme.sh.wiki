@@ -1525,3 +1525,34 @@ If you run acme.sh on a system other than the TrueNAS server then you will need 
 ```
 acme.sh --insecure --deploy -d truenas.example.com --deploy-hook truenas_websocat
 ```
+## 49. Deploy the cert to a JetKVM KVM-over-IP device
+
+This hook uploads a certificate and private key to a [JetKVM](https://jetkvm.com)
+KVM-over-IP device over plain SSH.
+
+**Prerequisites:**
+1. On the JetKVM device's web UI, under **Settings > Advanced**, enable
+   **Developer Mode** and paste the SSH public key of the account that
+   will run acme.sh 
+2. On the JetKVM device's web UI, under **Settings > Network**, set
+   **HTTPS Mode** to **Custom**. This hook only writes the certificate
+   and key files (and, by default, reboots the device to apply them)
+
+JetKVM does not hot-reload a new "Custom" certificate -- the device
+needs a reboot to pick one up. This hook's restart command defaults to
+`reboot` for that reason, since it's meant to run unattended from
+cron-driven renewals; set it to the literal value `none` to skip the
+restart.
+                                                                    
+Usage:                                                                                                                
+
+```sh
+export DEPLOY_JETKVM_HOST="jetkvm.example.com"           # required (defaults to the cert's domain if unset)
+export DEPLOY_JETKVM_USER="root"                         # optional, default "root"
+export DEPLOY_JETKVM_PORT="22"                           # optional, default 22
+export DEPLOY_JETKVM_SSH_CMD="ssh -T"                    # optional, default "ssh -T"
+export DEPLOY_JETKVM_RESTART_CMD="reboot"                # optional, default "reboot"; set to "none" to skip it
+export DEPLOY_JETKVM_REQUIRE_CUSTOM_MODE="yes"           # optional, default "yes"; set to "no" to skip the HTTPS-Mode precondition check
+
+acme.sh --deploy -d jetkvm.example.com --deploy-hook jetkvm
+```
