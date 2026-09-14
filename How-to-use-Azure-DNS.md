@@ -221,6 +221,28 @@ export AZUREDNS_CLIENTSECRET="e.L8Q~4jGhWHheCKjdRzw3gyBBwOmrTyYF9NYbxs"   # pass
 acme.sh --issue --dns dns_azure -d example.com -d www.example.com
 ```
 
+#### Using Azure Private DNS Zones
+
+If your domain is hosted within an **Azure Private DNS Zone** rather than a public one, you can instruct acme.sh to target the Private DNS API by exporting `AZUREDNS_PRIVATEZONE="true"`. 
+
+When this variable is set to `"true"`, acme.sh automatically switches to the Private DNS endpoints (`privateDnsZones`), utilizes the correct API version, and saves this configuration to your local `account.conf` so that subsequent cron renewals continue to target the private zone without requiring the environment variables to be active.
+
+```bash
+export AZUREDNS_SUBSCRIPTIONID="12345678-9abc-def0-1234-567890abcdef"
+export AZUREDNS_TENANTID="11111111-2222-3333-4444-555555555555"
+export AZUREDNS_APPID="3b5033b5-7a66-43a5-b3b9-a36b9e7c25ed"
+export AZUREDNS_CLIENTSECRET="e.L8Q~4jGhWHheCKjdRzw3gyBBwOmrTyYF9NYbxs"
+
+# Enable Azure Private DNS Zone mode
+export AZUREDNS_PRIVATEZONE=true
+
+acme.sh --issue --dns dns_azure -d example.com
+```
+
+##### Note on RBAC Permissions for Private Zones
+Please ensure that your Service Principal has the **Private DNS Zone Contributor** role assigned instead of the standard public "DNS Zone Contributor" role if you restrict permissions to a specific scope.
+
+
 #### Update service principal password
 
 The service principal credentials may eventually expire.
