@@ -149,6 +149,7 @@
 - [225. Use Optidata Cloud DNS API](#dns_optidata)
 - [226. Use Opteamax DNS API](#dns_opteamax)
 - [227. Use DNSMint API](#dns_dnsmint)
+- [228. Use bergdns API](#dns_bergdns)
 - [Use custom API](#dns_myapi)
 
 
@@ -3864,6 +3865,34 @@ To issue a cert:
 The key is saved on the first issuance and reused on renewal, so an unattended renewal needs nothing in its environment.
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7251)
+
+## 228. Use bergdns API
+<a name="dns_bergdns"/>
+
+[bergdns](https://bergdns.at) is authoritative DNS hosting. Create an API key in the account UI. For certificates, pick "Challenges only": it can write `TXT` records under `_acme-challenge.*` and nothing else, and it can be scoped to the zones you issue for, so a key left on a server cannot reach the rest of the account.
+
+```sh
+export BERGDNS_API_KEY="bgd_..."
+```
+Optional settings:
+
+- `BERGDNS_API_URL` overrides the API base url, which defaults to `https://bergdns.at/v1`. Set it for a self-hosted deployment.
+- `BERGDNS_TTL` is the TTL of the challenge record, default `60`.
+- `BERGDNS_PROPAGATION_TIMEOUT` is how many seconds to wait for every bergdns nameserver to serve the record, default `120`. `0` does not wait.
+
+To issue a cert:
+
+```sh
+./acme.sh --issue --dns dns_bergdns -d example.com -d '*.example.com'
+```
+
+The plugin adds challenge values without replacing what is already there, so an apex and its wildcard can be issued together. It also waits until bergdns's own nameservers serve the record before it returns.
+
+The settings are saved on the first issuance and reused on renewal.
+
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7261)
+
+
 
 ## Use custom API
 <a name="dns_myapi"/>
