@@ -1556,3 +1556,16 @@ export DEPLOY_JETKVM_REQUIRE_CUSTOM_MODE="yes"           # optional, default "ye
 
 acme.sh --deploy -d jetkvm.example.com --deploy-hook jetkvm
 ```
+
+## 50. Deploy to nginx proxy manager / NPMplus
+
+Deploy a fullchain and certificate key to nginx proxy manager or NPM plus as a custom certificate. The custom certificate must already exist in NPM and the deploy hook will overwrite it with the new fullchain and certificate key. Access to the API is done with user/password authentication with a temporary access token being generated. Because of this, it is STRONGLY recommended that the connection to the NPM admin interface itself also be HTTPS to prevent user/pass being transmitted over cleartext. There are guides on the Internet on how to do this properly.
+
+```sh
+export DEPLOY_NPM_HOST="npm.example.com" # host/IP address of NPM admin panel 
+export DEPLOY_NPM_PORT="443" # port number of NPM admin panel (80, 443, 8443, etc.)
+export DEPLOY_NPM_PROTOCOL="https" # protocol to connect to NPM admin panel (http/https) - https is STRONGLY recommended
+export DEPLOY_NPM_CERTNUM="1" # custom certificate number to overwrite (look it up in NPM admin panel, must already exist)
+export DEPLOY_NPM_USER="admin_username" # authorized user for NPM
+export DEPLOY_NPM_PASSWORD="MySecurePassword" # authorized user's password for NPM
+```
