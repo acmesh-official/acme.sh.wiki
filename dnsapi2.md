@@ -3878,7 +3878,7 @@ Optional settings:
 
 - `BERGDNS_API_URL` overrides the API base url, which defaults to `https://bergdns.at/v1`. Set it for a self-hosted deployment.
 - `BERGDNS_TTL` is the TTL of the challenge record, default `60`.
-- `BERGDNS_PROPAGATION_TIMEOUT` is how many seconds to wait for every bergdns nameserver to serve the record, default `120`. `0` does not wait.
+- `BERGDNS_PROPAGATION_TIMEOUT` is how many seconds to wait for every bergdns nameserver to serve the record, default `60`. `0` does not wait.
 
 To issue a cert:
 
