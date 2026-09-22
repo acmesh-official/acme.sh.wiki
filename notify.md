@@ -806,3 +806,18 @@ acme.sh --set-notify --notify-hook waha
 ```
 
 The `WAHA_URL`, `WAHA_CHAT_ID`, `WAHA_API_KEY` and `WAHA_SESSION` will be saved in ~/.acme.sh/account.conf and will be reused when needed.
+
+## 29. Set notification for Healthchecks.io
+
+Report each cron run to a [Healthchecks.io](https://healthchecks.io) check (hosted or self-hosted). Errors mark the check as down, and Healthchecks alerts you if a run is missed.
+
+```sh
+#Required, the full ping URL of your check.
+export HEALTHCHECKS_URL="https://hc-ping.com/your-uuid"
+
+acme.sh --set-notify --notify-hook healthchecks --notify-level 3
+```
+
+`--notify-level 3` is required so a ping is sent even when all certs are skipped. Use the default notify mode (bulk, `--notify-mode 0`): it sends one ping per run with the worst result.
+
+The `HEALTHCHECKS_URL` will be saved in ~/.acme.sh/account.conf and will be reused when needed.
