@@ -1212,9 +1212,7 @@ services:
       ENV_TO_EXPORT: "YOUR_CONTENT"
 ```
 
-</details>
-
-### Example `multideploy.yaml` for five various deployments:
+### Example version 1.0 `multideploy.yaml` for five various deployments:
 ```yaml
 # check your acme.sh version in wiki!
 version: "1.0"
@@ -1254,6 +1252,50 @@ services:
       SYNO_CREATE: "1"
       SYNO_CERTIFICATE: "PROD-$_cdomain"
 ```
+</details>
+
+<details>
+  <summary>Version 2.0
+ </summary>
+
+### Example version 2.0 `multideploy.yaml` for five various deployments and mutliple domains:
+```yaml
+# check your acme.sh version in wiki!
+version: "2.0"
+
+"*.example.com":
+  services:
+    - name: "traefik"
+      # docker hook configuration, check https://github.com/acmesh-official/acme.sh/wiki/deploy-to-docker-containers
+      hook: "docker"
+      environment:
+        DEPLOY_DOCKER_CONTAINER_LABEL: "sh.acme.autoload.service=traefik"
+        DEPLOY_DOCKER_CONTAINER_KEY_FILE: "/certs/example.com/key.pem"
+        DEPLOY_DOCKER_CONTAINER_CERT_FILE: "/certs/example.com/cert.pem"
+        DEPLOY_DOCKER_CONTAINER_CA_FILE: "/certs/example.com/ca.pem"
+        DEPLOY_DOCKER_CONTAINER_FULLCHAIN_FILE: "/certs/example.com/fullchain.pem"
+        DEPLOY_DOCKER_CONTAINER_RELOAD_CMD: "nginx -s reload"
+    - name: "router01"
+      hook: "routeros"
+      environment:
+        ROUTER_OS_USERNAME: "certuser"
+        ROUTER_OS_HOST: "router.example.com"
+        ROUTER_OS_PORT: "22"
+"*.domain2.com":
+  services:
+    - name: "nas01"
+      hook: "synology_dsm"
+      environment:
+        SYNO_SCHEME: "http"
+        SYNO_HOSTNAME: "localhost"
+        SYNO_PORT: "5000"
+        SYNO_CREATE: "1"
+        SYNO_CERTIFICATE: "PROD-$_cdomain"
+"api.domain3.com":
+  ......
+```
+</details>
+
 If you want to use a filename other than `multideploy.yml`, you can specify it with `MULTIDEPLOY_FILENAME`.
 ```sh
 export MULTIDEPLOY_FILENAME="deploy.yaml"
