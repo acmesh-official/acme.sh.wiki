@@ -1603,9 +1603,6 @@ acme.sh --deploy -d jetkvm.example.com --deploy-hook jetkvm
 
 Deploy hook to deploy certificate and key to nginx proxy manager/NPMPlus using REST API. Separately uploading the intermediate for nginx proxy manager is not necessary as the "fullchain" is always used for the certificate.
 
-Prerequisites:
-  - "jq" is required to process JSON output
-
 Environment variables:
 ```
 export DEPLOY_NPM_HOST="npm.example.com"        # (required) Host/IP address of NPM admin panel
