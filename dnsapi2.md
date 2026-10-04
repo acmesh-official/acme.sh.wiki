@@ -150,6 +150,7 @@
 - [226. Use Opteamax DNS API](#dns_opteamax)
 - [227. Use DNSMint API](#dns_dnsmint)
 - [228. Use bergdns API](#dns_bergdns)
+- [229. Use MVMNET API](#dns_mvmnet)
 - [Use custom API](#dns_myapi)
 
 
@@ -3891,6 +3892,33 @@ The plugin adds challenge values without replacing what is already there, so an 
 The settings are saved on the first issuance and reused on renewal.
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7261)
+
+<a name="dns_mvmnet"/>
+
+[MVMNET](https://mvmnet.com) is authoritative DNS hosting. You have to request API keys on the ticket system or contacting assistance.
+You should get these values:
+
+```sh
+# ref. as application_id
+export MVMNET_ID="..."
+# ref. as application_key
+export MVMNET_KEY="..."
+# ref. as application_seed
+export MVMNET_SEED="..."
+```
+Optional settings:
+
+- `MVMNET_API_URL` overrides the API base url, which defaults to `https://api.mvmnet.com/api/1.0`.
+
+To issue a cert:
+
+```sh
+./acme.sh --issue --dns dns_mvmnet -d example.com -d '*.example.com'
+```
+
+The settings are saved on the first issuance and reused on renewal.
+
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7297)
 
 
 
