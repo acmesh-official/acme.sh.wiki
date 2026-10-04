@@ -2550,7 +2550,7 @@ Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issu
 This uses [Beget.com](https://beget.com/) DNS API.
 
 1. First you need to login to your beget.com acount and enable the API.
-Go to [this page](https://cp.beget.com/settings/access/api) ("Account settings" -> "Access restriction" -> "Beget API") and turn on "Allow API authentication" switch.
+Go to [this page](https://cp.beget.com/settings/security/api) ("Account settings" -> "Security" -> "Beget API") and turn on "Allow API authentication" switch.
 
 2. Set separate API password. Push `Set a new password for the API` button for that.
 
