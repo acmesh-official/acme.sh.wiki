@@ -1896,27 +1896,27 @@ Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issu
 
 ## 151. Use Selfhost DNS API
 
-- create a new TXT record for a subdomainname with the needed prefix e.g. "_acme-challenge.example.com" (default) or "alias.example.com" (dns alias mode)
+More Instructions: https://github.com/acmesh-official/acme.sh/issues/4291#issuecomment-6077130573
+
+- create a DNS-01 API KEY in the SelfHost portal ( https://my.selfhost.de/ ) under menu "Entwickler"
+- create a new TXT record for a subdomainname with the needed prefix e.g. "_acme-challenge.example.com" (default)
     - for wildcard subdomains add a second TXT record for the identical subdomainname
-- edit the TXT record and note the ID in (...) behind the subdomainname
+- note the Record-ID before the _acme-challenge.example.com TXT-Record
 - export each subdomainname (including the prefix) and the corresponding record IDs in SELFHOSTDNS_MAP like "subdomainname:RID1:RID2"
     - at least one RID must be set, up to two are supported for wildcard subdomains
     - each entry must be seperated by a space
-- export username and password in SELFHOSTDNS_USERNAME and SELFHOSTDNS_PASSWORD
-
-_Note: For `username` you have to use your account / customer number. You can find them in any invoice or on the right top of the selfhost dashboard._
+- export DNS-01 API KEY in SELFHOSTDNS_APIKEY
 
 ```sh
-export SELFHOSTDNS_USERNAME="myname"
-export SELFHOSTDNS_PASSWORD="mypass"
-export SELFHOSTDNS_MAP="_acme-challenge.example.com:12345:98765 alias.example.com:11111"
+export SELFHOSTDNS_APIKEY="XX.Wooslfhrvu9e1147uyv9dg2gasxynb300pbkfdi0snffy4esy11ezj984mmtihx3"
+export SELFHOSTDNS_MAP="_acme-challenge.example.com:0012345:0098765"
 
 acme.sh --issue --dns dns_selfhost -d example.com -d *.example.com
 ```
 
 Optional parameters:
 ```sh
-export SELFHOSTDNS_UPDATE_URL="https://account.selfhost.de/cgi-bin/api.pl"
+export SELFHOSTDNS_UPDATE_URL="https://my.selfhost.de/cgi-bin/dns-api.pl"
 ```
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/4291)
