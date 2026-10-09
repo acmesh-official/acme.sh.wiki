@@ -1612,6 +1612,8 @@ export DEPLOY_NPM_CERTNUM="1"                   # (optional) the ID number of th
 export DEPLOY_NPM_USER="npmuser"                # (required) Authorized user for NPM. 
 export DEPLOY_NPM_PASSWORD="mysecurepassword"   # (required) Authorized user's password for NPM
 export DEPLOY_NPM_CERTNAME="Cool Cert Name"     # (optional) Name of custom certificate to create
+
+acme.sh --deploy -d example.com --deploy-hook nginx_proxy_manager
 ```
 
 * Authentication with 2FA enabled is not possible since Nginx Proxy Manager and NPMplus both cannot generate permanent API tokens. Therefore, 2FA must be disabled for the account you are using. Because of this, it is recommended to create a new and separate user for this purpose and restrict permissions for managing certificates. 
