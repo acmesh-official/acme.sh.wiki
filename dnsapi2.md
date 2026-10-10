@@ -1898,7 +1898,7 @@ Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issu
 
 More Instructions: https://github.com/acmesh-official/acme.sh/issues/4291#issuecomment-6077130573
 
-- create a DNS-01 API KEY in the SelfHost portal ( https://my.selfhost.de/ ) under menu "Entwickler"
+- login and create a DNS-01 API KEY in the SelfHost portal ( https://www.selfhost.de/portal/ ) under menu "Entwickler"
 - create a new TXT record for a subdomainname with the needed prefix e.g. "_acme-challenge.example.com" (default)
     - for wildcard subdomains add a second TXT record for the identical subdomainname
 - note the Record-ID before the _acme-challenge.example.com TXT-Record
