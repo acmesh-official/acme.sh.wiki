@@ -1619,3 +1619,158 @@ acme.sh --deploy -d example.com --deploy-hook nginx_proxy_manager
 * Authentication with 2FA enabled is not possible since Nginx Proxy Manager and NPMplus both cannot generate permanent API tokens. Therefore, 2FA must be disabled for the account you are using. Because of this, it is recommended to create a new and separate user for this purpose and restrict permissions for managing certificates. 
 
 * If you provide a certificate number, it must already exist in nginx proxy manager/NPMplus. Otherwise, leave it blank/unset and a new certificate entry will be created and saved using the name you provide. If you don't provide a name, a timestamped generic one will be used.
+
+## 51. Deploy to a Redfish server
+
+The `redfish` deploy hook deploys certificates to compatible BMCs (baseboard management controllers) using the [Redfish API](https://www.dmtf.org/standards/redfish).
+
+Compatible with any IPMI/BMC solution supporting Redfish v1.6.1 or newer (or Redfish Schema Bundle 2018.3). See the deploy hook itself for a detailed vendor support table.
+
+### Usage
+
+```sh
+export DEPLOY_REDFISH_HOST="ipmi.example.com"  # Required
+export DEPLOY_REDFISH_USERNAME="Administrator" # Required
+export DEPLOY_REDFISH_PASSWORD="superuser"     # Required
+export DEPLOY_REDFISH_USE_BASIC_AUTH=0         # Optional (set to "1" to enable)
+export DEPLOY_REDFISH_RESTART=0                # Optional (set to "1" to enable)
+export DEPLOY_REDFISH_MANAGER=                 # Optional (e.g. "/redfish/v1/Managers/Self")
+export DEPLOY_REDFISH_CERTIFICATE=             # Optional (e.g. "/redfish/v1/CertificateService/Certificates/1")
+
+acme.sh --deploy -d '*.example.com' --deploy-hook redfish
+```
+
+### Generate CSR on server (optional)
+
+Some older Redfish server implementations don't support uploading full certificate chains. In that case, the usual `acme.sh` workflow (i.e. generate a private key, create a [CSR](https://en.wikipedia.org/wiki/Certificate_signing_request), then deploy the key _and_ certificate to the device) is not possible. Instead, use the `generate-csr.sh` script below to generate a private key on the device itself, pass the resulting CSR into `acme.sh --sign-csr --csr <key.pem>`, and then try the deploy hook again.
+
+
+<details><summary><code>generate-csr.sh</code></summary>
+
+```sh
+#!/usr/bin/env sh
+
+# CSR generation script for Redfish servers (companion to `acme.sh`).
+#
+# Example usage:
+#
+# ```sh
+# DEPLOY_REDFISH_HOST="ipmi.server.example.com"
+# DEPLOY_REDFISH_USERNAME="Administrator"
+# DEPLOY_REDFISH_PASSWORD="superuser"
+# DEPLOY_REDFISH_MANAGER="/redfish/v1/Managers/Self"
+# CSR_COUNTRY="US"
+# CSR_STATE="California"
+# CSR_CITY="San Jose"
+# CSR_ORGANIZATION="Supermicro Computer"
+# CSR_ORGANIZATIONAL_UNIT="PM"
+#
+# ./generate-csr.sh '*.server.example.com' > ./csr.pem
+# acme.sh --sign-csr --csr ./csr.pem --dns cf_dns
+# ```
+#
+# Compatibility:
+#
+# Compatible with any IPMI/BMC solution supporting Redfish v1.6.1 or newer (or
+# Redfish Schema Bundle 2018.3), as defined in the following documents:
+#
+# <https://www.dmtf.org/sites/default/files/standards/documents/DSP0266_1.6.1.pdf>
+# <https://www.dmtf.org/sites/default/files/standards/documents/DSP2046_2018.3.pdf>
+# <https://www.dmtf.org/sites/default/files/standards/documents/DSP2059_1.0.0.pdf>
+#
+# This script is confirmed to work on the following systems:
+#
+# | IPMI Solution    | BMC Chipset    | Firmware Family  | Redfish Version |
+# |------------------|----------------|------------------|-----------------|
+# | ASUS ASMB12-iKVM | ASPEED AST2600 | AMI MegaRAC SP-X | 1.15.1          |
+#
+# However, this should also work with HPE iLO 5 v2.42 (or newer), Dell iDRAC9
+# v5.0 (or newer), or any ASUS/Lenovo/Supermicro IPMI solution based on AMI
+# MegaRAC SP-X v12.x (or newer).
+
+# Pass the domain name (common name) as an argument to the script
+readonly FQDN="$1"
+
+CSR_COUNTRY="${CSR_COUNTRY:-US}"
+CSR_STATE="${CSR_STATE:-California}"
+CSR_CITY="${CSR_CITY:-San Jose}"
+CSR_ORGANIZATION="${CSR_ORGANIZATION:-Supermicro Computer}"
+CSR_ORGANIZATIONAL_UNIT="${CSR_ORGANIZATIONAL_UNIT:-PM}"
+
+if [ -z "${FQDN}" ]; then
+  echo >&2 './redfish-generate-csr.sh <common-name>'
+  echo >&2 'See source for required environment variables and intended usage.'
+  exit 1
+fi
+
+if [ -z "${DEPLOY_REDFISH_HOST}" ]; then
+  DEPLOY_REDFISH_HOST="${FQDN}"
+fi
+
+if [ -z "${DEPLOY_REDFISH_USERNAME}" ] || [ -z "${DEPLOY_REDFISH_PASSWORD}" ]; then
+  echo >&2 'DEPLOY_REDFISH_USERNAME and DEPLOY_REDFISH_PASSWORD must be set.'
+  exit 1
+fi
+
+if [ -z "${DEPLOY_REDFISH_MANAGER}" ]; then
+  echo >&2 'DEPLOY_REDFISH_MANAGER must be set, e.g: /redfish/v1/Managers/Self'
+  exit 1
+fi
+
+echo >&2 "Asking Redfish server '${DEPLOY_REDFISH_HOST}' to generate a new CSR with the following info:"
+echo >&2
+echo >&2 "Common Name: ${FQDN}"
+echo >&2 "    Country: ${CSR_COUNTRY}"
+echo >&2 "      State: ${CSR_STATE}"
+echo >&2 "       City: ${CSR_CITY}"
+echo >&2 "        Org: ${CSR_ORGANIZATION}"
+echo >&2 "   Org Unit: ${CSR_ORGANIZATIONAL_UNIT}"
+echo >&2
+
+RESPONSE="$(curl -sfku "${DEPLOY_REDFISH_USERNAME}:${DEPLOY_REDFISH_PASSWORD}" \
+  -X POST -H 'Content-Type: application/json' -d @- \
+  "https://${DEPLOY_REDFISH_HOST}/redfish/v1/CertificateService/Actions/CertificateService.GenerateCSR" <<EOF
+{
+  "CommonName":"${FQDN}",
+  "Country":"${CSR_COUNTRY}",
+  "State":"${CSR_STATE}",
+  "City":"${CSR_CITY}",
+  "Organization":"${CSR_ORGANIZATION}",
+  "OrganizationalUnit":"${CSR_ORGANIZATIONAL_UNIT}",
+  "CertificateCollection":{"@odata.id":"${DEPLOY_REDFISH_MANAGER}/NetworkProtocol/HTTPS/Certificates"}
+}
+EOF
+)"
+
+# shellcheck disable=SC2181
+if [ "$?" = '0' ]; then
+  echo >&2 "Successfully generated CSR for certificate collection: ${DEPLOY_REDFISH_MANAGER}/NetworkProtocol/HTTPS/Certificates"
+  echo >&2 "Deploy new certificate to the Redfish server with: acme.sh --deploy -d '${FQDN}' --deploy-hook redfish"
+  printf '%s' "${RESPONSE}" | sed -n 's/.*"CSRString":"\([^"]*\)".*/\1/p' | sed 's/\\n/\n/g'
+else
+  echo >&2 "Failed to generate CSR for certificate collection: ${DEPLOY_REDFISH_MANAGER}/NetworkProtocol/HTTPS/Certificates"
+  echo >&2 "Response: ${RESPONSE}"
+  return 1
+fi
+```
+
+</details>
+
+For example:
+
+```sh
+export DEPLOY_REDFISH_HOST="ipmi.example.com"
+export DEPLOY_REDFISH_USERNAME="Administrator"
+export DEPLOY_REDFISH_PASSWORD="superuser"
+export DEPLOY_REDFISH_MANAGER="/redfish/v1/Managers/Self"
+export CSR_COUNTRY="US"
+export CSR_STATE="California"
+export CSR_CITY="San Jose"
+export CSR_ORGANIZATION="Supermicro Computer"
+export CSR_ORGANIZATIONAL_UNIT="PM"
+
+./generate-csr.sh '*.example.com' > ./csr.pem
+acme.sh --sign-csr --csr ./csr.pem --dns cf_dns
+```
+
+After this point, [normal deployment](#usage-4) should work as intended.
