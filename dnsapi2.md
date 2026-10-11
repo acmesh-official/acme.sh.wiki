@@ -152,6 +152,7 @@
 - [228. Use bergdns API](#dns_bergdns)
 - [229. Use MVMNET API](#dns_mvmnet)
 - [230. Use Abion API](#dns_abion)
+- [231. Use Public Internet DNS API](#dns_pblin)
 - [Use custom API](#dns_myapi)
 
 
@@ -3946,6 +3947,26 @@ Changes made through the API are published right away. Abion allows a zone to be
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/<PR number>)
 
+## 231. Use Public Internet DNS API
+<a name="dns_pblin"/>
+
+Create an API key in the [Public Internet Customer Portal](https://portal.publicinternet.com). Each key is scoped to a single domain.
+
+```sh
+export PBLIN_API_KEY="your-api-key"
+```
+
+To issue a cert:
+
+```sh
+./acme.sh --issue --dns dns_pblin -d example.com -d '*.example.com'
+```
+
+Because each key is scoped to a single domain, the key is saved in the certificate's domain conf, not in `account.conf`.
+
+All the challenge records for one certificate must be in the domain the key covers. For names in several domains, use [DNS alias mode](https://github.com/acmesh-official/acme.sh/wiki/DNS-alias-mode) (`--challenge-alias`) to put every challenge record in one domain and export that domain's key, or issue a separate certificate for each domain.
+
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7314)
 
 ## Use custom API
 <a name="dns_myapi"/>
