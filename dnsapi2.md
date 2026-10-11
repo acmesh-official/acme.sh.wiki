@@ -3922,6 +3922,29 @@ The settings are saved on the first issuance and reused on renewal.
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7297)
 
 
+## 230. Use Abion API
+<a name="dns_abion"/>
+
+[Abion](https://abion.com) provides DNS hosting through Abion Core. To get API access, contact your Abion representative. You then retrieve the API key from the Abion Core web interface, and it is shown only once. A key can be read-only or read-write and can be limited to specific zones. Issuing certificates needs read-write access to the zones you issue for. Requests are only accepted from IP addresses on Abion's allow list, so send Abion the IP addresses of the servers that run acme.sh.
+
+```sh
+export ABION_API_KEY="..."
+```
+
+To issue a cert:
+
+```sh
+./acme.sh --issue --dns dns_abion -d example.com -d '*.example.com'
+```
+
+The key is saved on the first issuance and reused on renewal, so an unattended renewal needs nothing in its environment.
+
+The plugin adds challenge values without replacing what is already there, so an apex and its wildcard can be issued together, and on removal it deletes only its own value. The zone is detected by asking the API for each parent domain, so a delegated subzone is used in preference to its parent, and DNS alias mode works as well.
+
+Changes made through the API are published right away. Abion allows a zone to be published at most 100 times per day, and every challenge record added or removed counts as one publish. The API also rejects changes to a zone that has unpublished changes from the web interface.
+
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/<PR number>)
+
 
 ## Use custom API
 <a name="dns_myapi"/>
