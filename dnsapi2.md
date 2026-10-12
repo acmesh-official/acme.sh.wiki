@@ -3983,12 +3983,6 @@ Let's assume you want to name it `myapi`:
 ./acme.sh --issue --dns dns_myapi -d example.com -d *.example.com
 ```
 
-## Wiki documentation for dnsapi2
-Please add the following to the [dnsapi2 wiki page](https://github.com/acmesh-official/acme.sh/wiki/dnsapi2):
-
----
-
-
 For more details, please check our sample script: [dns_myapi.sh](https://github.com/acmesh-official/acme.sh/blob/master/dnsapi/dns_myapi.sh)
 
 See: [DNS API Dev Guide](https://github.com/acmesh-official/acme.sh/wiki/DNS-API-Dev-Guide)
