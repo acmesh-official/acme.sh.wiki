@@ -3945,7 +3945,7 @@ The plugin adds challenge values without replacing what is already there, so an 
 
 Changes made through the API are published right away. Abion allows a zone to be published at most 100 times per day, and every challenge record added or removed counts as one publish. The API also rejects changes to a zone that has unpublished changes from the web interface.
 
-Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/<PR number>)
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7325)
 
 ## 231. Use Public Internet DNS API
 <a name="dns_pblin"/>
