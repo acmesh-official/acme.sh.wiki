@@ -3968,6 +3968,28 @@ All the challenge records for one certificate must be in the domain the key cove
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7314)
 
+## 232. Use PrimeDNS API
+<a name="dns_primedns"/>
+
+Create an API key in the PrimeDNS panel (Account, API Keys); see [Using PrimeDNS with acme.sh](https://primedns.net/guides/acme-sh) and the [API reference](https://api.primedns.net/v1/docs). For DNS-01 only, give the key the scope `acme:write:<hostname>` for each name you issue, for example `acme:write:example.com`; a key with `dns:write` also works. A key can additionally be limited to zones and to source IP addresses. IDN names are converted to punycode (needs the `idn` command).
+
+```sh
+export PRIMEDNS_API_KEY="pdns_xxxxxxxx"
+```
+
+To issue a certificate, execute:
+
+```sh
+acme.sh --issue --dns dns_primedns -d example.com -d '*.example.com'
+```
+
+The `PRIMEDNS_API_KEY` is saved in `~/.acme.sh/account.conf` and reused for renewals.
+
+Optional: `PRIMEDNS_API_URL` overrides the API base URL (default `https://api.primedns.net/v1`).
+
+Bugs are reported in: https://github.com/acmesh-official/acme.sh/issues/7330
+
+
 ## Use custom API
 <a name="dns_myapi"/>
 
