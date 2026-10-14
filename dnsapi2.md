@@ -153,6 +153,7 @@
 - [229. Use MVMNET API](#dns_mvmnet)
 - [230. Use Abion API](#dns_abion)
 - [231. Use Public Internet DNS API](#dns_pblin)
+- [232. Use PrimeDNS API](#dns_primedns)
 - [Use custom API](#dns_myapi)
 
 
