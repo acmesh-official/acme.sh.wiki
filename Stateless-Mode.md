@@ -75,6 +75,80 @@ Configure your webserver to respond statelessly to challenges for a given accoun
         bind :443 ssl crt /etc/haproxy/certs/
         http-request return status 200 content-type text/plain lf-string "%[path,field(-1,/)].${ACCOUNT_THUMBPRINT}\n" if { path_reg '^/.well-known/acme-challenge/[-_a-zA-Z0-9]+$' }
     ```
+
+    ### IIS
+    The solution for the IIS (Microsoft) is a bit more difficult as it does not support returning a custom body directly in a web.config. So we need two parts, first the `web.config` file in the .well-known/acme-challenge/ folder:
+    ```iis
+    <?xml version="1.0" encoding="utf-8"?>
+    <configuration>
+      <system.webServer>
+        <httpRedirect enabled="false" />
+        <validation validateIntegratedModeConfiguration="false" />
+        <staticContent>
+          <clear />
+          <mimeMap fileExtension="." mimeType="text/json" />
+          <mimeMap fileExtension=".*" mimeType="text/json" />
+        </staticContent>	
+    	<rewrite>
+    	    <rules>
+              <rule name="ACME Stateless Mode" stopProcessing="true">
+                <match url="^([A-Za-z0-9_-]+)$" />
+                <action type="Rewrite" url="acme-challenge.ashx?token={R:1}" appendQueryString="false" />
+              </rule>
+            </rules>
+    	</rewrite>
+      </system.webServer>
+      <system.web>
+        <authorization>
+          <allow users="*" />
+        </authorization>
+      </system.web>
+    </configuration>
+    ```
+    The config above also includes some useful configuration entries for IIS when using it for the ACME challenge.
+    As second part we use a ASP.NET handler to return the correct content, store this as `acme-challenge.ashx` in the same folder, do not forget to adjust the thumbprint:
+    ```ashx
+    <%@ WebHandler Language="C#" Class="AcmeChallengeHandler" %>
+
+    using System;
+    using System.Text.RegularExpressions;
+    using System.Web;
+
+    public class AcmeChallengeHandler : IHttpHandler
+    {
+        // Your ACME account thumbprint (e.g. from `acme.sh --register-account`).
+        private const string AccountThumbprint = "YOUR_THUMBPRINT_HERE";
+
+        // ACME tokens are base64url: letters, digits, '-' and '_'.
+        private static readonly Regex TokenPattern =
+            new Regex("^[A-Za-z0-9_-]{1,256}$", RegexOptions.Compiled);
+
+        public bool IsReusable
+        {
+            get { return true; }
+        }
+
+        public void ProcessRequest(HttpContext context)
+        {
+            HttpResponse response = context.Response;
+            response.Clear();
+            response.ContentType = "text/plain";
+            response.Cache.SetCacheability(HttpCacheability.NoCache);
+
+            string token = context.Request.QueryString["token"] ?? string.Empty;
+
+            if (!TokenPattern.IsMatch(token))
+            {
+                response.StatusCode = 404;
+                response.Write("Not found");
+                return;
+            }
+
+            response.StatusCode = 200;
+            response.Write(token + "." + AccountThumbprint);
+        }
+    }
+    ```
 3. Ok, you can issue cert now.
   ```
 acme.sh --issue -d example.com  --stateless
