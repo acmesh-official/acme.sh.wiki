@@ -3972,7 +3972,9 @@ Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issu
 ## 232. Use PrimeDNS API
 <a name="dns_primedns"/>
 
-Create an API key in the PrimeDNS panel (Account, API Keys); see [Using PrimeDNS with acme.sh](https://primedns.net/guides/acme-sh) and the [API reference](https://api.primedns.net/v1/docs). For DNS-01 only, give the key the scope `acme:write:<hostname>` for each name you issue, for example `acme:write:example.com`; a key with `dns:write` also works. A key can additionally be limited to zones and to source IP addresses. IDN names are converted to punycode (needs the `idn` command).
+Create an API key in the PrimeDNS panel (Account, API Keys); see [Using PrimeDNS with acme.sh](https://primedns.net/guides/acme-sh) and the [API reference](https://api.primedns.net/v1/docs). For DNS-01 only, 
+give the key the scope `acme:name:_acme-challenge.<hostname>` for each name you issue, for example `acme:name:_acme-challenge.example.com`;
+a key with `dns:write` also works. A key can additionally be limited to zones and to source IP addresses. IDN names are converted to punycode (needs the `idn` command).
 
 ```sh
 export PRIMEDNS_API_KEY="pdns_xxxxxxxx"
