@@ -830,14 +830,26 @@ Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issu
 
 ## 102. Use ArvanCloud domain API
 
-Get your API token at https://panel.arvancloud.ir/profile/iam/machine-users
+Create an API key in the [ArvanCloud panel](https://panel.arvancloud.ir/profile/iam/machine-users). The key needs access to list the account's domains and to list, create and delete DNS records in the certificate's zone.
 
-export Arvan_Token="<token>"To issue a cert:
-./acme.sh --issue --dns dns_arvan -d example.com -d *.example.comThe `Arvan_Token` will be saved in `~/.acme.sh/account.conf` and will be reused when needed.
+```sh
+export Arvan_Token="Apikey YOUR_UUID_API_KEY"
 
-**Note:** This API supports wildcard certificates and uses ArvanCloud API v4.0.
+./acme.sh --issue --dns dns_arvan -d example.com -d '*.example.com'
+```
 
-Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/6788)
+The `Arvan_Token` setting is saved in `~/.acme.sh/account.conf` and reused for automatic renewal. The updated hook in [PR #6789](https://github.com/acmesh-official/acme.sh/pull/6789) also accepts a bare UUID key and adds the `Apikey ` prefix automatically.
+
+For an initial test, use Let's Encrypt staging:
+
+```sh
+./acme.sh --issue --server letsencrypt_test --dns dns_arvan \
+  -d ci.example.com -d '*.ci.example.com' --dnssleep 120
+```
+
+Allow enough time for DNS propagation; increase `--dnssleep` if needed. The updated hook supports multiple TXT values at the same challenge name and removes only the matching challenge value, so an apex domain and its wildcard can be issued together.
+
+Report bugs to the [Arvan DNS API tracking issue](https://github.com/acmesh-official/acme.sh/issues/2796).
 
 <a name="dns_joker"/>
 
