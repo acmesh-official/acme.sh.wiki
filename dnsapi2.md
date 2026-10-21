@@ -154,6 +154,7 @@
 - [230. Use Abion API](#dns_abion)
 - [231. Use Public Internet DNS API](#dns_pblin)
 - [232. Use PrimeDNS API](#dns_primedns)
+- [233. Use ConnByte DNS API](#dns_connbyte)
 - [Use custom API](#dns_myapi)
 
 
@@ -4003,6 +4004,30 @@ The `PRIMEDNS_API_KEY` is saved in `~/.acme.sh/account.conf` and reused for rene
 Optional: `PRIMEDNS_API_URL` overrides the API base URL (default `https://api.primedns.net/v1`).
 
 Bugs are reported in: https://github.com/acmesh-official/acme.sh/issues/7330
+
+
+## 233. Use ConnByte DNS API
+<a name="dns_connbyte"/>
+
+[ConnByte](https://connbyte.com/) provides DNS hosting for domains. Create an API token in the ConnByte customer panel. The token needs access to the DNS zones you issue certificates for.
+
+```sh
+export CONNBYTE_Token="your-api-token"
+```
+
+To issue a cert:
+
+```sh
+./acme.sh --issue --dns dns_connbyte -d example.com -d '*.example.com'
+```
+
+The `CONNBYTE_Token` is saved in `~/.acme.sh/account.conf` and reused for renewals.
+
+Optional: `CONNBYTE_TTL` sets the TTL of the TXT record in seconds (default `120`, allowed `60` to `86400`).
+
+The zone is detected from the zone list of the account, so a subzone is used in preference to its parent. The plugin adds challenge values without replacing existing ones, so an apex and its wildcard can be issued together, and on removal it deletes only its own value.
+
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7342)
 
 
 ## Use custom API
