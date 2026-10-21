@@ -112,7 +112,7 @@ cafile) then it is appended to the same file.
 
 **DEPLOY_SSH_PFXFILE**
 Target path and filename _on the remote server_ for the PKCS12/PFX file. 
-Requires that `--to-pkcs12` was used during certificate issuance.
+Requires `--to-pkcs12` to have been used first.
 
 **DEPLOY_SSH_REMOTE_CMD**
 Command to execute on the remote server after copying any certificates.  This
