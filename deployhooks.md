@@ -63,6 +63,7 @@ export DEPLOY_SSH_KEYFILE=filename for private key
 export DEPLOY_SSH_CERTFILE=filename for certificate file
 export DEPLOY_SSH_CAFILE=filename for intermediate CA file
 export DEPLOY_SSH_FULLCHAIN=filename for fullchain file
+export DEPLOY_SSH_PFXFILE=filename for pkcs12/pfx file
 export DEPLOY_SSH_REMOTE_CMD=command to execute on remote host
 export DEPLOY_SSH_BACKUP=yes or no
 export DEPLOY_SSH_BACKUP_PATH=path on remote server to backup certificates
@@ -108,6 +109,10 @@ it is appended to the same file.
 Target path and filename _on the remote server_ for the fullchain certificate issued by LetsEncrypt.
 If this is the same as a previous filename (for keyfile, certfile or
 cafile) then it is appended to the same file.
+
+**DEPLOY_SSH_PFXFILE**
+Target path and filename _on the remote server_ for the PKCS12/PFX file. 
+Requires that `--to-pkcs12` was used during certificate issuance.
 
 **DEPLOY_SSH_REMOTE_CMD**
 Command to execute on the remote server after copying any certificates.  This
