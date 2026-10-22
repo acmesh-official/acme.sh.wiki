@@ -839,7 +839,7 @@ export Arvan_Token="Apikey YOUR_UUID_API_KEY"
 ./acme.sh --issue --dns dns_arvan -d example.com -d '*.example.com'
 ```
 
-The `Arvan_Token` setting is saved in `~/.acme.sh/account.conf` and reused for automatic renewal. The updated hook in [PR #6789](https://github.com/acmesh-official/acme.sh/pull/6789) also accepts a bare UUID key and adds the `Apikey ` prefix automatically.
+The `Arvan_Token` setting is saved in `~/.acme.sh/account.conf` and reused for automatic renewal. The hook also accepts a bare UUID key and adds the `Apikey ` prefix automatically.
 
 For an initial test, use Let's Encrypt staging:
 
@@ -848,7 +848,7 @@ For an initial test, use Let's Encrypt staging:
   -d ci.example.com -d '*.ci.example.com' --dnssleep 120
 ```
 
-Allow enough time for DNS propagation; increase `--dnssleep` if needed. The updated hook supports multiple TXT values at the same challenge name and removes only the matching challenge value, so an apex domain and its wildcard can be issued together.
+Allow enough time for DNS propagation; increase `--dnssleep` if needed. The hook supports multiple TXT values at the same challenge name and removes only the matching challenge value, so an apex domain and its wildcard can be issued together.
 
 Report bugs to the [Arvan DNS API tracking issue](https://github.com/acmesh-official/acme.sh/issues/2796).
 
