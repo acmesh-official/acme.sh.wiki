@@ -1332,8 +1332,9 @@ export DEPLOY_LOCALCOPY_CERTKEY="/path/to/target/cert.key"
 export DEPLOY_LOCALCOPY_CERTIFICATE="/path/to/target/cert.cer"
 export DEPLOY_LOCALCOPY_FULLCHAIN="/path/to/target/fullchain.cer"
 export DEPLOY_LOCALCOPY_CA="/path/to/target/ca.cer"
-export DEPLOY_LOCALCOPY_PFX="/path/to/target/cert.pfx"
+export DEPLOY_LOCALCOPY_PFX="/path/to/target/cert.pfx" # requires `--to-pkcs12` to have been used first.
 export DEPLOY_LOCALCOPY_RELOADCMD="/path/to/reloadcmd.sh"
+export DEPLOY_LOCALCOPY_PEM_KEYFIRST="yes" # place private key first instead of last for combined PEM
 acme.sh --deploy -d example.com --deploy-hook localcopy
 ```
 
