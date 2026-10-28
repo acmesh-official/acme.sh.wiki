@@ -155,6 +155,7 @@
 - [231. Use Public Internet DNS API](#dns_pblin)
 - [232. Use PrimeDNS API](#dns_primedns)
 - [233. Use ConnByte DNS API](#dns_connbyte)
+- [234. Use Alibaba Cloud ESA DNS API](#dns_aliesa)
 - [Use custom API](#dns_myapi)
 
 
@@ -4029,6 +4030,31 @@ The zone is detected from the zone list of the account, so a subzone is used in 
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7342)
 
+## 234. Use Alibaba Cloud ESA DNS API
+<a name="dns_aliesa"/>
+
+[Alibaba Cloud ESA](https://www.alibabacloud.com/product/esa) (Edge Security Acceleration) can host the DNS records of a site. Create an AccessKey that is allowed to call `esa:ListSites`, `esa:ListRecords`, `esa:CreateRecord` and `esa:DeleteRecord`.
+
+```sh
+export AliESA_Key="<key>"
+export AliESA_Secret="<secret>"
+```
+
+If the ESA sites are in the China site, point the plugin at the China endpoint:
+
+```sh
+export AliESA_Endpoint="https://esa.cn-hangzhou.aliyuncs.com/"
+```
+
+To issue a cert:
+
+```sh
+./acme.sh --issue --dns dns_aliesa -d example.com -d '*.example.com'
+```
+
+The `AliESA_Key`, `AliESA_Secret` and `AliESA_Endpoint` are saved in `~/.acme.sh/account.conf` and reused for renewals.
+
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7357)
 
 ## Use custom API
 <a name="dns_myapi"/>
