@@ -3820,7 +3820,7 @@ export OPTIDATA_Token="ocs_xxxxxxxxxxxxxxxx"
 
 Optional settings:
 
-- `OPTIDATA_Api` overrides the API base url, which defaults to `https://cloud.optidata.com`.
+- `OPTIDATA_Api` overrides the API base url, which defaults to `https://api.ocs.odhserver.com`.
 - `OPTIDATA_Location` is the location code or UUID of the zone. Only needed when the zone lives outside the account default location and the zone lookup cannot tell.
 - `OPTIDATA_Zone_ID` pins the zone and skips the zone lookup, so a zone-restricted key can be used for a single certificate.
 
