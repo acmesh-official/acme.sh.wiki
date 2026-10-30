@@ -3812,7 +3812,7 @@ renewals. Do not place these credentials in shell history or source control.
 ## 225. Use Optidata Cloud DNS API
 <a name="dns_optidata"/>
 
-Create an API key of kind **DNS** in the [Optidata Console](https://console.optidata.com) under *API Keys*. The key starts with `ocs_` and needs the `dns_zones` scope with the `zones_read`, `records_create`, `records_update` and `records_delete` permissions, plus access to the zone you are validating.
+Create an API key of kind **DNS** in the [Optidata Console](https://cloud.optidata.com) under *API Keys*. The key starts with `ocs_` and needs the `dns_zones` scope with the `zones_read`, `records_create`, `records_update` and `records_delete` permissions, plus access to the zone you are validating.
 
 ```sh
 export OPTIDATA_Token="ocs_xxxxxxxxxxxxxxxx"
@@ -3820,7 +3820,7 @@ export OPTIDATA_Token="ocs_xxxxxxxxxxxxxxxx"
 
 Optional settings:
 
-- `OPTIDATA_Api` overrides the API base url, which defaults to `https://console.optidata.com`.
+- `OPTIDATA_Api` overrides the API base url, which defaults to `https://cloud.optidata.com`.
 - `OPTIDATA_Location` is the location code or UUID of the zone. Only needed when the zone lives outside the account default location and the zone lookup cannot tell.
 - `OPTIDATA_Zone_ID` pins the zone and skips the zone lookup, so a zone-restricted key can be used for a single certificate.
 
