@@ -821,20 +821,3 @@ acme.sh --set-notify --notify-hook healthchecks --notify-level 3
 `--notify-level 3` is required so a ping is sent even when all certs are skipped. Use the default notify mode (bulk, `--notify-mode 0`): it sends one ping per run with the worst result.
 
 The `HEALTHCHECKS_URL` will be saved in ~/.acme.sh/account.conf and will be reused when needed.
-
-## 30. Set notification for Watchgoose
-
-Report each cron run to a [Watchgoose](https://watchgoose.com) check. Errors mark the check as down, and Watchgoose alerts you if a run is missed.
-
-```sh
-#Required, the full ping URL of your check.
-export WATCHGOOSE_URL="https://watchgoose.com/ping/your-uuid"
-
-acme.sh --set-notify --notify-hook watchgoose --notify-level 3 --notify-mode 0
-```
-
-`--notify-level 3` is required so a ping is sent even when all certs are skipped. `--notify-mode 0` (bulk) sends one ping per run with the worst result; in per-cert mode a later successful cert would hide an earlier failure.
-
-`--set-notify` sends a test ping, so the check shows as up right away. A new check only starts watching for missed runs after its first success ping.
-
-The `WATCHGOOSE_URL` will be saved in ~/.acme.sh/account.conf and will be reused when needed.
