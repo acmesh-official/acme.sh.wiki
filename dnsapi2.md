@@ -157,6 +157,7 @@
 - [233. Use ConnByte DNS API](#dns_connbyte)
 - [234. Use Alibaba Cloud ESA DNS API](#dns_aliesa)
 - [235. Use MatchDNS API](#dns_matchdns)
+- [236. Use Domain Chief API](#dns_domainchief)
 - [Use custom API](#dns_myapi)
 
 
@@ -4081,6 +4082,31 @@ To issue a cert (wildcard supported via DNS-01):
 `MATCHDNS_KEY` and `MATCHDNS_API` are saved in `~/.acme.sh/account.conf` and reused for renewals. Challenge TXT records are added and removed through the MatchDNS REST API; propagation usually completes within a minute.
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7373)
+
+## 236. Use Domain Chief API
+<a name="dns_domainchief"/>
+
+[Domain Chief](https://domain.chief.app/) provides hosted DNS for domains. [Create a team access token](https://account.chief.app/team/select/token/create?scopes=domainchief:acme:write) for the team that owns your domains, with the `domainchief:acme:write` scope. The domains must use Domain Chief hosted DNS.
+
+```sh
+export DOMAINCHIEF_API_TOKEN="your-api-token"
+```
+
+To issue a cert:
+
+```sh
+./acme.sh --issue --dns dns_domainchief -d example.com -d '*.example.com'
+```
+
+The `DOMAINCHIEF_API_TOKEN` is saved in `~/.acme.sh/account.conf` and reused for renewals.
+
+The `domainchief:acme:write` scope only allows publishing and deleting TXT records on `_acme-challenge` names. In DNS alias mode with a `--domain-alias` that does not start with `_acme-challenge.`, the token also needs the `domainchief:dns:write` scope.
+
+Optional: `DOMAINCHIEF_API_URL` overrides the API base URL (default `https://domain.chief.app/api/v1`).
+
+The plugin adds challenge values without replacing existing ones, so an apex and its wildcard can be issued together, and on removal it deletes only its own value.
+
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7379)
 
 ## Use custom API
 <a name="dns_myapi"/>
