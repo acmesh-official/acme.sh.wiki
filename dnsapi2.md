@@ -156,6 +156,7 @@
 - [232. Use PrimeDNS API](#dns_primedns)
 - [233. Use ConnByte DNS API](#dns_connbyte)
 - [234. Use Alibaba Cloud ESA DNS API](#dns_aliesa)
+- [235. Use MatchDNS API](#dns_matchdns)
 - [Use custom API](#dns_myapi)
 
 
@@ -4055,6 +4056,31 @@ To issue a cert:
 The `AliESA_Key`, `AliESA_Secret` and `AliESA_Endpoint` are saved in `~/.acme.sh/account.conf` and reused for renewals.
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7357)
+
+## 235. Use MatchDNS API
+<a name="dns_matchdns"/>
+
+[MatchDNS](https://www.matchdns.com) is a managed DNS service. Create an API Key in the dashboard (**API Keys** page) with the `read` and `records:write` scopes.
+
+```sh
+export MATCHDNS_KEY="sdns-ak-xxxxxxxxxxxx"
+```
+
+Optional: custom API endpoint (defaults to `https://www.matchdns.com`):
+
+```sh
+export MATCHDNS_API="https://www.matchdns.com"
+```
+
+To issue a cert (wildcard supported via DNS-01):
+
+```sh
+./acme.sh --issue --dns dns_matchdns -d example.com -d '*.example.com'
+```
+
+`MATCHDNS_KEY` and `MATCHDNS_API` are saved in `~/.acme.sh/account.conf` and reused for renewals. Challenge TXT records are added and removed through the MatchDNS REST API; propagation usually completes within a minute.
+
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7373)
 
 ## Use custom API
 <a name="dns_myapi"/>
