@@ -158,6 +158,7 @@
 - [234. Use Alibaba Cloud ESA DNS API](#dns_aliesa)
 - [235. Use MatchDNS API](#dns_matchdns)
 - [236. Use Domain Chief API](#dns_domainchief)
+- [237. Use MizbanCloud DNS API](#dns_mizban)
 - [Use custom API](#dns_myapi)
 
 
@@ -4107,6 +4108,23 @@ Optional: `DOMAINCHIEF_API_URL` overrides the API base URL (default `https://dom
 The plugin adds challenge values without replacing existing ones, so an apex and its wildcard can be issued together, and on removal it deletes only its own value.
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7379)
+
+## 237. Use MizbanCloud DNS API
+<a name="dns_mizban"/>
+
+[MizbanCloud](https://mizbancloud.com/) hosts DNS for domains on its CDN. Create an API token in the MizbanCloud panel. The domain must already be in that account.
+
+```sh
+export Mizban_Token="your-api-token"
+
+./acme.sh --issue --dns dns_mizban -d example.com -d '*.example.com'
+```
+
+`Mizban_Token` is saved in `~/.acme.sh/account.conf` and reused for renewals.
+
+The hook adds each challenge value without replacing the existing ones, so an apex name and its wildcard can be issued together. On removal, it deletes only its own value.
+
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7391)
 
 ## Use custom API
 <a name="dns_myapi"/>
