@@ -36,3 +36,4 @@ pardon: nxyystore
 - anupamme
 - mediratta@gmail.com
 - otter827877
+- arnik@arnik.ru
