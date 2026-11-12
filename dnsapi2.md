@@ -159,6 +159,7 @@
 - [235. Use MatchDNS API](#dns_matchdns)
 - [236. Use Domain Chief API](#dns_domainchief)
 - [237. Use MizbanCloud DNS API](#dns_mizban)
+- [238. Use NameOcean DNS API](#dns_nameocean)
 - [Use custom API](#dns_myapi)
 
 
@@ -4125,6 +4126,23 @@ export Mizban_Token="your-api-token"
 The hook adds each challenge value without replacing the existing ones, so an apex name and its wildcard can be issued together. On removal, it deletes only its own value.
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7391)
+
+## 238. Use NameOcean DNS API
+<a name="dns_nameocean"/>
+
+[NameOcean](https://nameocean.net/) is a domain registrar with its own DNS (ns1–ns4.nameocean.net). Create an API key with the `dns:read` and `dns:write` scopes at https://nameocean.net/dashboard/api/. The domain's zone must be on NameOcean DNS in the same account.
+
+```sh
+export NAMEOCEAN_API_KEY="no_live_..."
+
+./acme.sh --issue --dns dns_nameocean -d example.com -d '*.example.com'
+```
+
+`NAMEOCEAN_API_KEY` is saved in `~/.acme.sh/account.conf` and reused for renewals.
+
+The plugin finds the zone among the account's zones, so subdomains (`-d app.example.com`) work too. It adds each challenge value as its own TXT record (5 minute TTL) without replacing existing ones, so an apex name and its wildcard can be issued together; on removal it deletes only its own value.
+
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7410)
 
 ## Use custom API
 <a name="dns_myapi"/>
