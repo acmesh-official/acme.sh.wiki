@@ -4108,6 +4108,8 @@ Optional: `DOMAINCHIEF_API_URL` overrides the API base URL (default `https://dom
 
 The plugin adds challenge values without replacing existing ones, so an apex and its wildcard can be issued together, and on removal it deletes only its own value.
 
+Before acme.sh asks the CA to validate, the plugin waits until every Domain Chief nameserver serves the challenge value. This usually takes 1 to 3 minutes per domain, so you don't need `--dnssleep`.
+
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7379)
 
 ## 237. Use MizbanCloud DNS API
