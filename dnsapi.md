@@ -1074,6 +1074,15 @@ Then you can issue your certificates with:
 
 `AZUREDNS_SUBSCRIPTIONID`, `AZUREDNS_TENANTID`,`AZUREDNS_APPID` and `AZUREDNS_CLIENTSECRET` settings will be saved in `~/.acme.sh/account.conf` and will be reused when needed.
 
+If the service principal only has rights on the `_acme-challenge` record set (no rights to list zones), also set the resource group and the zone, so acme.sh skips the zone listing (needs a version that includes [#7397](https://github.com/acmesh-official/acme.sh/pull/7397)):
+
+```sh
+export AZUREDNS_RESOURCEGROUP="<resource group of the DNS zone>"
+export AZUREDNS_ZONE="<zone name, e.g. example.com>"
+```
+
+Both are required together; with only one of them set, acme.sh stops with an error. They are saved in the domain's config. Without them, the old behaviour (list all zones in the subscription) is unchanged.
+
 ### Use Managed Identity
 You have to assign a managed identity to your resource, usually a VM, as described [here](https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/overview).
 This identity requires [DNS Zone Contributor role](https://docs.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#dns-zone-contributor).
