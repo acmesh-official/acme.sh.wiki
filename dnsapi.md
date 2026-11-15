@@ -1081,7 +1081,7 @@ export AZUREDNS_RESOURCEGROUP="<resource group of the DNS zone>"
 export AZUREDNS_ZONE="<zone name, e.g. example.com>"
 ```
 
-Both are required together; with only one of them set, acme.sh stops with an error. They are saved in the domain's config. Without them, the old behaviour (list all zones in the subscription) is unchanged.
+Both are required together; with only one of them set, acme.sh stops with an error. With them set, every name in one certificate must be in that zone, otherwise dns_azure stops with "... is not in the zone"; issue one certificate per zone. They are saved in the domain's config. Without them, the old behaviour (list all zones in the subscription) is unchanged.
 
 ### Use Managed Identity
 You have to assign a managed identity to your resource, usually a VM, as described [here](https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/overview).
