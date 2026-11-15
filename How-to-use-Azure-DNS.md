@@ -122,6 +122,15 @@ az ad sp create-for-rbac --name  "AcmeDnsValidator" --role "DNS Zone Contributor
     /subscriptions/12345678-9abc-def0-1234-567890abcdef/resourceGroups/exampledns_rg/providers/Microsoft.Network/dnszones/example.com/TXT/_acme-challenge.subdomain
 ```
 
+With a role scoped to the `_acme-challenge` record set only, the service principal cannot list the zones, so acme.sh also needs the resource group and the zone (needs a version that includes [#7397](https://github.com/acmesh-official/acme.sh/pull/7397)):
+
+```sh
+export AZUREDNS_RESOURCEGROUP="exampledns_rg"
+export AZUREDNS_ZONE="example.com"
+```
+
+Both are required together; with only one of them set, acme.sh stops with an error. Without them, acme.sh lists all zones in the subscription as before, which needs read access to the zones.
+
 ```json
 {
   "appId": "3b5033b5-7a66-43a5-b3b9-a36b9e7c25ed",
