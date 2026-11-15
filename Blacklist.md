@@ -9,6 +9,7 @@ automatically.
 
 
 pardon: nxyystore
+pardon: arnik@arnik.ru
 
 - quadfa
 - wawmart@kingofthearmy.com
@@ -36,4 +37,3 @@ pardon: nxyystore
 - anupamme
 - mediratta@gmail.com
 - otter827877
-- arnik@arnik.ru
