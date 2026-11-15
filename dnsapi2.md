@@ -1356,7 +1356,6 @@ Don't want to use password-based authentication? You can use an access key inste
 Export your credentials, you can generate an API-key by logging in to your Simply.com account [here](https://www.simply.com/controlpanel/):
 
 ```sh
-export SIMPLY_AccountName="<Your accountname>"
 export SIMPLY_ApiKey="<Your API-key>"
 ```
 
