@@ -160,6 +160,7 @@
 - [236. Use Domain Chief API](#dns_domainchief)
 - [237. Use MizbanCloud DNS API](#dns_mizban)
 - [238. Use NameOcean DNS API](#dns_nameocean)
+- [239. Use N24DNS DNS API](#dns_n24dns)
 - [Use custom API](#dns_myapi)
 
 
@@ -4164,6 +4165,24 @@ export NAMEOCEAN_API_KEY="no_live_..."
 The plugin finds the zone among the account's zones, so subdomains (`-d app.example.com`) work too. It adds each challenge value as its own TXT record (5 minute TTL) without replacing existing ones, so an apex name and its wildcard can be issued together; on removal it deletes only its own value.
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7410)
+
+<a name="dns_n24dns"/>
+
+## 239. Use N24DNS DNS API
+
+[N24DNS](https://n24dns.de/) is a DNS hosting and DynDNS service. Create an API token in the customer portal under "API-Tokens" (available from the Home plan). The domain must be an active zone in the same account: either your own domain or a name under `n24dns.de`.
+
+  ```sh
+  export N24DNS_Token="n24_..."
+
+  ./acme.sh --issue --dns dns_n24dns -d example.com -d '*.example.com'
+  ```
+
+  `N24DNS_Token` will be saved in `~/.acme.sh/account.conf` and reused when needed.
+
+The zone is looked up among the zones of the account, so names below it (`-d app.example.com`) work as well. Every challenge value becomes its own TXT record with a TTL of 300 seconds; a domain and its wildcard can be issued in one run, and only the record with the matching value is removed afterwards.
+
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7429)
 
 <a name="dns_myapi"/>
 
