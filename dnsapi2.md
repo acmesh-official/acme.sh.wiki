@@ -161,6 +161,7 @@
 - [237. Use MizbanCloud DNS API](#dns_mizban)
 - [238. Use NameOcean DNS API](#dns_nameocean)
 - [239. Use N24DNS DNS API](#dns_n24dns)
+- [240. Use Timeweb Host DNS API](#dns_timeweb_host)
 - [Use custom API](#dns_myapi)
 
 
@@ -4183,6 +4184,46 @@ Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issu
 The zone is looked up among the zones of the account, so names below it (`-d app.example.com`) work as well. Every challenge value becomes its own TXT record with a TTL of 300 seconds; a domain and its wildcard can be issued in one run, and only the record with the matching value is removed afterwards.
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7429)
+
+<a name="dns_timeweb_host"/>
+
+## 240. Use Timeweb Host DNS API
+
+[timeweb.com](https://timeweb.com) / [hosting.timeweb.ru](https://hosting.timeweb.ru) (Not Timeweb Cloud)
+
+This uses [Timeweb virtual hosting](https://hosting.timeweb.ru) API (`api.timeweb.ru`). It is not the same as [Timeweb Cloud](#dns_timeweb) — the endpoints, credentials and hook name differ.
+
+- Ask [Timeweb support](https://timeweb.com/ru/services/support/) for an **API key (appkey)**. The public API of the virtual hosting is enabled on request, the key cannot be generated in the panel.
+
+- Turn off two-factor authentication. In the hosting panel open "Settings" -> "Access settings" and disable "SMS confirmation", otherwise the API authorization is rejected.
+
+Before running acme.sh script you need to provide your login, password and appkey:
+
+```sh
+export TWH_Login="your account login"
+export TWH_Password="account password"
+export TWH_AppKey="appkey from Timeweb support"
+```
+
+To issue your certificate run:
+
+```sh
+./acme.sh --issue --server letsencrypt --dns dns_timeweb_host --dnssleep 300 -d example.com
+```
+
+For wildcard certificate use:
+
+```sh
+./acme.sh --issue --server letsencrypt --dns dns_timeweb_host --dnssleep 300 -d example.com -d '*.example.com'
+```
+
+*Note: "ZeroSSL" does not work in some countries, so use "Let's Encrypt" instead.*
+
+*Note: Timeweb nameservers update the zone asynchronously, so the CA may still resolve the old record when local script resolves the new one. `--dnssleep` gives them time to update. Increase it if the validation fails.*
+
+The `TWH_Login`, `TWH_Password` and `TWH_AppKey` will be saved in `~/.acme.sh/account.conf` and will be reused when needed. An API token is requested on every run, so it is never stored.
+
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7400).
 
 <a name="dns_myapi"/>
 
