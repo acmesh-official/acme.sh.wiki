@@ -923,6 +923,21 @@ export DEPLOY_PROXMOXBS_API_TOKEN_KEY=<token_secret>
 acme.sh --deploy -d pbs.home.wesitcllc.com --deploy-hook proxmoxbs
 ```
 
+## 27.2. Deploy the cert to Proxmox Mail Gateway (PMG)
+
+Administrator role is required to deploy certificate.
+
+```sh
+export DEPLOY_PROXMOXMG_SERVER="pmg.example.com"   # optional, defaults to the cert domain
+export DEPLOY_PROXMOXMG_SERVER_PORT="8006"         # optional, defaults to 8006
+export DEPLOY_PROXMOXMG_USER="root"                # optional, defaults to root
+export DEPLOY_PROXMOXMG_USER_REALM="pam"           # optional, defaults to pam
+export DEPLOY_PROXMOXMG_PASSWORD="..."             # required
+export DEPLOY_PROXMOXMG_CERTIFICATE_TYPE="api smtp" # optional: 'api', 'smtp' or 'api smtp' (default)
+
+acme.sh --deploy -d pmg.example.com --deploy-hook proxmoxmg
+```
+
 ## 28. Deploy cert on MuleSoft CloudHub 2.0
 
 Before you can deploy your cert, you must [issue the cert first](https://github.com/Neilpang/acme.sh/wiki/How-to-issue-a-cert).
