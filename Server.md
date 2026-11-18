@@ -2,15 +2,16 @@ For the `--server` parameter, you can specify an ACME server directory URL,  and
 
 The supported short names are:
 
-|    Short Name      |       ACME server URL | Usage Wiki |
-|--------------------|    -------------------|------|
-| letsencrypt       |  https://acme-v02.api.letsencrypt.org/directory |  N/A |
-| letsencrypt_test   | https://acme-staging-v02.api.letsencrypt.org/directory |  N/A |
-| zerossl | https://acme.zerossl.com/v2/DV90  | [ZeroSSL.com CA](https://github.com/acmesh-official/acme.sh/wiki/ZeroSSL.com-CA) |
-| sslcom | https://acme.ssl.com/sslcom-dv-rsa, https://acme.ssl.com/sslcom-dv-ecc  | [SSL.com CA](https://github.com/acmesh-official/acme.sh/wiki/SSL.com-CA) |
-| google | https://dv.acme-v02.api.pki.goog/directory |  [Google Public CA](https://github.com/acmesh-official/acme.sh/wiki/Google-Trust-Services-CA) |
-| googletest |  https://dv.acme-v02.test-api.pki.goog/directory | [Google Public CA](https://github.com/acmesh-official/acme.sh/wiki/Google-Trust-Services-CA) | 
-| actalis  | https://acme-api.actalis.com/acme/directory  | [Actalis.com CA](https://github.com/acmesh-official/acme.sh/wiki/Actalis.com-CA) |
+| Short Name         | ACME server URL                                        | Usage Wiki |
+|--------------------|--------------------------------------------------------|------------|
+| letsencrypt        | https://acme-v02.api.letsencrypt.org/directory         |  N/A       |
+| letsencrypt_test   | https://acme-staging-v02.api.letsencrypt.org/directory |  N/A       |
+| zerossl            | https://acme.zerossl.com/v2/DV90                       | [ZeroSSL.com CA](https://github.com/acmesh-official/acme.sh/wiki/ZeroSSL.com-CA) |
+| sslcom             | https://acme.ssl.com/sslcom-dv-rsa                     | [SSL.com CA](https://github.com/acmesh-official/acme.sh/wiki/SSL.com-CA) |
+| sslcom             | https://acme.ssl.com/sslcom-dv-ecc                     | [SSL.com CA](https://github.com/acmesh-official/acme.sh/wiki/SSL.com-CA) |
+| google             | https://dv.acme-v02.api.pki.goog/directory             | [Google Public CA](https://github.com/acmesh-official/acme.sh/wiki/Google-Trust-Services-CA) |
+| googletest         | https://dv.acme-v02.test-api.pki.goog/directory        | [Google Public CA](https://github.com/acmesh-official/acme.sh/wiki/Google-Trust-Services-CA) | 
+| actalis            | https://acme-api.actalis.com/acme/directory            | [Actalis.com CA](https://github.com/acmesh-official/acme.sh/wiki/Actalis.com-CA) |
 
 
 The short name will be treated as the same as the URL:
