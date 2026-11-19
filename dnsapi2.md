@@ -4181,7 +4181,7 @@ Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issu
 
   `N24DNS_Token` will be saved in `~/.acme.sh/account.conf` and reused when needed.
 
-The zone is looked up among the zones of the account, so names below it (`-d app.example.com`) work as well. Every challenge value becomes its own TXT record with a TTL of 300 seconds; a domain and its wildcard can be issued in one run, and only the record with the matching value is removed afterwards.
+The zone is looked up among the zones of the account, so names below it (`-d app.example.com`) work as well. Every challenge value becomes its own TXT record with a TTL of 60 seconds; a domain and its wildcard can be issued in one run, and only the record with the matching value is removed afterwards.
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7429)
 
