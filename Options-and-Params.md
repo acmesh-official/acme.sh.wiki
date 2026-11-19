@@ -117,7 +117,7 @@ Parameters:
   --local-address <ip>              Specifies the standalone/tls server listening address, in case you have multiple ip addresses.
   --listraw                         Only used for '--list' command, list the certs in raw format.
   -se, --stop-renew-on-error        Only valid for '--renew-all' command. Stop if one cert has error in renewal.
-  --insecure                        Do not check the server certificate, in some devices, the api server's certificate may not be trusted.
+  --insecure                        Do not check the server certificate, in some devices, the api server's certificate may not be trusted. Applies to the current run only, it is not saved.
   --ca-bundle <file>                Specifies the path to the CA certificate bundle to verify api server's certificate.
   --ca-path <directory>             Specifies directory containing CA certificates in PEM format, used by wget or curl.
   --no-cron                         Only valid for '--install' command, which means: do not install the default cron job.
@@ -168,3 +168,11 @@ If your CA exposes the ACME Renewal Information (ARI, RFC 9773) endpoint in its 
 If you passed `--days` or `--valid-to`, that schedule is pinned: the ARI window can only move the renewal *earlier* than you asked, never later, so an emergency renewal still gets through. A fixed-date `--valid-to` opts out of ARI entirely. To disable ARI completely, set `NO_ARI=1` in `~/.acme.sh/account.conf`, in the environment, or in the CA's `ca.conf`.
 
 See: https://github.com/acmesh-official/acme.sh/wiki/ARI
+
+## Note on --insecure
+
+`--insecure` applies to the run it is given to only, it is not saved. A scheduled `--cron` renewal therefore checks every server certificate again. Versions before 3.1.7 saved it to `account.conf` after a successful issue; that saved value is now ignored, acme.sh warns about it, and the next issue or renewal removes it.
+
+`--insecure` turns off the certificate check for every connection of that run, the ACME CA included, not only for a DNS API or deploy target. If your CA uses a private root, use `--ca-bundle <file>` instead (it is saved); the file replaces the default bundle, so it must also hold any public roots you still need.
+
+If a scheduled renewal has to reach a server with an untrusted certificate, e.g. a deploy target that still has its self-signed certificate, prefer the hook's own option for that (several hooks have one, see the hook's page) or a trusted certificate on that server. As a last resort, add `--insecure` to the cron command, which turns off the check for the CA as well.
