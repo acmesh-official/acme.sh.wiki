@@ -4171,7 +4171,7 @@ Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issu
 
 ## 239. Use N24DNS DNS API
 
-[N24DNS](https://n24dns.de/) is a DNS hosting and DynDNS service. Create an API token in the customer portal under "API-Tokens" (available from the Home plan). The domain must be an active zone in the same account: either your own domain or a name under `n24dns.de`.
+[N24DNS](https://n24dns.de/) is a DNS hosting and DynDNS service. Create an API token in the customer portal under "API-Tokens" (every plan includes API access; the Free plan includes one API token, which can be used with a subdomain of `n24dns.de`). The domain must be an active zone in the same account: either your own domain or a name under `n24dns.de`.
 
   ```sh
   export N24DNS_Token="n24_..."
