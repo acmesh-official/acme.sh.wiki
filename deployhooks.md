@@ -1833,7 +1833,9 @@ To deploy to Nginx:
 ```
 
 To do both in one run:
-```/root/.acme.sh/acme.sh --issue -d kvm.exmaple.com --webroot /run/kvmd-certbot/webroot/ --key-file /etc/kvmd/user/ssl/server.key --fullchain-file /etc/kvmd/user/ssl/server.crt --reloadcmd '/etc/init.d/S99kvmd-nginx restart' --home /root/.acme.sh/```
+```
+/root/.acme.sh/acme.sh --issue -d kvm.exmaple.com --webroot /run/kvmd-certbot/webroot/ --key-file /etc/kvmd/user/ssl/server.key --fullchain-file /etc/kvmd/user/ssl/server.crt --reloadcmd '/etc/init.d/S99kvmd-nginx restart' --home /root/.acme.sh/
+```
 
 Note 1: Parameters to use DNS-01 can be used instead, but this setup assumes you are using a local private CA to issue certificates, as KVM devices are best not exposed to the wide internet, at least not without a VPN.
 Note 2: acme.sh is called with a direct path and the `--home` parameter due to no usable profile on install.
