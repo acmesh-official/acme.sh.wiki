@@ -1803,3 +1803,33 @@ acme.sh --sign-csr --csr ./csr.pem --dns cf_dns
 ```
 
 After this point, [normal deployment](#usage-4) should work as intended.
+
+## 52. Deploy to Gl.iNet KVMd Nginx webserver.
+### Webroot for HTTP-01 challenges
+While looking for how the GL.iNet KVMd daemon does certificates, something interesting was found in the file `/etc/kvmd/nginx/certbot.ctx-server.conf`:
+```
+location /.well-known/acme-challenge {
+	root /run/kvmd-certbot/webroot;
+	include /etc/kvmd/nginx/loc-nocache.conf;
+	auth_request off;
+}
+```
+It looks like they were going to have an ACME client at some point, but either that isn't done yet or it got scrapped.
+Either way, setting the webroot directory to `/run/kvmd-certbot/webroot/` means acme.sh can perform HTTP-01 challenges
+without too much modification.
+
+### Restarting the Web UI
+Once new certificates have been retrieved, copying `fullchain.cer` and `<domain>.key` as `server.crt` and `server.key` respectively, then running `/etc/init.d/S99kvmd-nginx restart` makes the Nginx webserver pick up the new certificates.
+
+### Putting it all together:
+To issue a certificate using the HTTP-01 challenge:
+`/root/.acme.sh/acme.sh --issue -d kvm.exmaple.com --webroot /run/kvmd-certbot/webroot/ --home /root/.acme.sh/`
+To deploy to Nginx:
+`/root/.acme.sh/acme.sh --install-cert -d kvm.exmaple.com --key-file /etc/kvmd/user/ssl/server.key --fullchain-file /etc/kvmd/user/ssl/server.crt --reloadcmd '/etc/init.d/S99kvmd-nginx restart' --home /root/.acme.sh/`
+To do both in one run:
+`/root/.acme.sh/acme.sh --issue -d kvm.exmaple.com --webroot /run/kvmd-certbot/webroot/ --key-file /etc/kvmd/user/ssl/server.key --fullchain-file /etc/kvmd/user/ssl/server.crt --reloadcmd '/etc/init.d/S99kvmd-nginx restart' --home /root/.acme.sh/`
+
+Note 1: Parameters to use DNS-01 can be used instead, but this setup assumes you are using a local private CA to issue certificates, as KVM devices are best not exposed to the wide internet, at least not without a VPN.
+Note 2: acme.sh is called with a direct path and the `--home` parameter due to no usable profile on install.
+
+Tested on GL-RM10 Comet Pro on version V1.10.1 release2
