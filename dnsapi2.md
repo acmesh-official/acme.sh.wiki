@@ -4225,6 +4225,45 @@ The `TWH_Login`, `TWH_Password` and `TWH_AppKey` will be saved in `~/.acme.sh/ac
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7400).
 
+<a name="dns_acmedns_multi"/>
+
+## 241. Use acme-dns API (one account per domain)
+
+[acme-dns](https://github.com/joohoi/acme-dns) is a small DNS server that only answers `TXT` queries for the names delegated to it, so a client never needs write access to the whole DNS zone. An acme-dns server keeps **two** `TXT` values per subdomain, which is exactly enough for one challenge name together with its wildcard: `_acme-challenge.example.com` serves both `example.com` and `*.example.com`.
+
+The [dns_acmedns](#dns_acmedns) plugin sends every challenge of an order to a single subdomain. That is fine for one domain, but a certificate that covers several domains needs one `TXT` value per domain at the same time, and a single acme-dns subdomain cannot store them. The API still answers with `{"txt": "..."}` and HTTP 200, but the oldest value is silently overwritten, so the order fails during validation with no useful error.
+
+This plugin keeps one acme-dns account per domain instead. When a challenge name has no account file yet, the plugin registers a new account, stores it in a small file and stops with the `CNAME` record to publish.
+
+```sh
+export ACMEDNS_MULTI_BASE_URL="https://auth.acme-dns.io"   # optional, this is the default
+
+./acme.sh --issue --dns dns_acmedns_multi -d example.com -d example.net
+```
+
+The first run creates the account file for the first domain of the order that has no account yet, and stops with:
+
+```
+Add this record to your DNS zone:
+  _acme-challenge.example.com.  CNAME  <uuid>.auth.acme-dns.io.
+```
+
+Publish that record, then run the same command again. Each new domain needs one such run: the order stops at the first challenge name without an account file, so a certificate with N new domains takes N runs, and the `CNAME` printed by each run must be published before the next one.
+
+Every domain keeps its own account in `$LE_CONFIG_HOME/acmedns/<domain>.conf` (`/etc/acme.sh/acmedns/...` when you use `--config-home /etc/acme.sh`). The directory is created with mode `0700` and the files with `0600`. There is no environment variable for this location: pass a different `--config-home`, or make `<config-home>/acmedns` a symlink (or a bind mount) to the directory that holds the accounts. Cron renewals use the same `--config-home`, so they find the accounts again without any extra variable. A domain and its wildcard share one account file, because they share the same challenge name `_acme-challenge.<domain>`.
+
+Credentials are resolved per field. When the account file exists, the subdomain, the username and the password are read from that file only: environment variables never complete a partial file, so a private account cannot be pointed at another server by accident. The base URL comes from the file first, then from `ACMEDNS_MULTI_BASE_URL`, and finally defaults to `https://auth.acme-dns.io`. The update endpoint is always derived from the base URL as `<base URL>/update`.
+
+A single shared account is still supported: export `ACMEDNS_MULTI_SUBDOMAIN`, `ACMEDNS_MULTI_USERNAME` and `ACMEDNS_MULTI_PASSWORD` instead of letting the plugin register accounts. The values are saved in `account.conf` and the behaviour matches `dns_acmedns`, which means at most two values can be pending at the same time.
+
+All keys are prefixed with `ACMEDNS_MULTI_` (in the environment, in `account.conf` and in the per-domain files) so that `dns_acmedns` and `dns_acmedns_multi` can share one `account.conf`: the original plugin deletes the keys it reads, and neither plugin can adopt the account of the other.
+
+Coming from `dns_acmedns`? That plugin stores the subdomain, username and password in the per-certificate domain config, not in an account file. `dns_acmedns_multi` does not read those values: the first run registers a **new** account for every domain and stops with the `CNAME` to publish. Replace the existing `_acme-challenge.<domain>` record with the new target. Plan for one run per domain when you switch.
+
+The account files contain credentials, so keep the directory and the files readable by the acme.sh user only. The plugin prints neither the username nor the password; use `--debug` only when you need to see the API error, and do not paste its output in public reports.
+
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7444)
+
 <a name="dns_myapi"/>
 
 ## Use custom API
