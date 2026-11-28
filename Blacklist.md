@@ -37,3 +37,5 @@ pardon: arnik@arnik.ru
 - anupamme
 - mediratta@gmail.com
 - otter827877
+- jonathan16091982
+- 126144201+jonathan16091982@users.noreply.github.com
