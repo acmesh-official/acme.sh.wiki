@@ -163,7 +163,6 @@
 - [239. Use N24DNS DNS API](#dns_n24dns)
 - [240. Use Timeweb Host DNS API](#dns_timeweb_host)
 - [242. Use NodeRings DNS API](#dns_noderings)
-- [242. Use NodeRings DNS API](#dns_noderings)
 - [Use custom API](#dns_myapi)
 
 
@@ -4265,26 +4264,6 @@ Coming from `dns_acmedns`? That plugin stores the subdomain, username and passwo
 The account files contain credentials, so keep the directory and the files readable by the acme.sh user only. The plugin prints neither the username nor the password; use `--debug` only when you need to see the API error, and do not paste its output in public reports.
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7444)
-
-<a name="dns_noderings"/>
-
-## 242. Use NodeRings DNS API
-
-[NodeRings](https://noderings.com) is a hosting provider with authoritative DNS on anycast nameservers (`ans1.nrings.io`, `ans2.nrings.io`). Create an API token in the NodeRings dashboard (a service account token is best for servers). The domain must be a zone in NodeRings DNS that the token can manage. API docs: https://docs.noderings.com/docs/client-api
-
-```sh
-export NODERINGS_Token="..."
-
-./acme.sh --issue --dns dns_noderings -d example.com -d '*.example.com'
-```
-
-`NODERINGS_Token` is saved in `~/.acme.sh/account.conf` and reused for renewals.
-
-If the token belongs to more than one organization, also set `NODERINGS_Organization_Id`. Optional: `NODERINGS_TTL` (TTL of the TXT record, default 120, minimum 30).
-
-The plugin finds the zone among the zones the token can see, so subdomains (`-d app.example.com`) work too. NodeRings keeps all TXT values of a name in one record set: the plugin adds its value to that set and on removal takes out only its own value, so a domain and its wildcard can be issued in one run.
-
-Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7451).
 
 <a name="dns_noderings"/>
 
