@@ -163,6 +163,7 @@
 - [239. Use N24DNS DNS API](#dns_n24dns)
 - [240. Use Timeweb Host DNS API](#dns_timeweb_host)
 - [242. Use NodeRings DNS API](#dns_noderings)
+- [243. Use Site.eu DNS API](#dns_site_eu)
 - [Use custom API](#dns_myapi)
 
 
@@ -4284,6 +4285,24 @@ If the token belongs to more than one organization, also set `NODERINGS_Organiza
 The plugin finds the zone among the zones the token can see, so subdomains (`-d app.example.com`) work too. NodeRings keeps all TXT values of a name in one record set: the plugin adds its value to that set and on removal takes out only its own value, so a domain and its wildcard can be issued in one run.
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7451).
+
+<a name="dns_site_eu"/>
+
+## 243. Use Site.eu DNS API
+
+[Site.eu](https://site.eu) (also Site.nl, Site.de, Site.fr and Site.es) is a domain registrar and hosting provider. The domain name must use their DNS (DNS control on), also when it is registered elsewhere. In the dashboard go to Settings → API keys and create a key with only the permission `domains.dns.acme_challenge` ("Add and remove Let's Encrypt check records"). That key can only add and remove `_acme-challenge` TXT values.
+
+```sh
+export SITE_EU_API_KEY="..."
+
+./acme.sh --issue --dns dns_site_eu -d example.com -d '*.example.com'
+```
+
+`SITE_EU_API_KEY` is saved in `~/.acme.sh/account.conf` and reused for renewals. Optional: `SITE_EU_API_URL` (default `https://backend.site.eu/v2`).
+
+The API finds the zone from the record name, so subdomains (`-d app.example.com`) work too. A domain and its wildcard can be issued in one run: each value is added and removed on its own.
+
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7456).
 
 <a name="dns_myapi"/>
 
