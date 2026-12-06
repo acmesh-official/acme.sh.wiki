@@ -1841,3 +1841,31 @@ Note 1: Parameters to use DNS-01 can be used instead, but this setup assumes you
 Note 2: acme.sh is called with a direct path and the `--home` parameter due to no usable profile on install.
 
 Tested on GL-RM10 Comet Pro on version V1.10.1 release2
+
+## 53. Deploy the cert on TrueNAS SCALE with midclt (truenas_ws)
+
+The `truenas_ws` hook uses the `midclt` command and the `truenas_api_client` Python module that ship with TrueNAS SCALE. It replaces the certificate of the Web UI, FTP and every iX app that has a certificate option, then deletes the old Web UI certificate.
+
+### Local mode (acme.sh runs on the TrueNAS server)
+
+Run acme.sh as root on the TrueNAS server itself (usually with a DNS API to validate). Set none of the `DEPLOY_TRUENAS_*` variables: the hook then talks to the local middleware socket directly, so no API key is needed, and the Web UI's HTTPS redirect or certificate does not matter.
+
+```
+acme.sh --deploy -d truenas.example.com --deploy-hook truenas_ws
+```
+
+### API key mode (websocket)
+
+To deploy over the websocket API instead, for example from another machine that has `midclt` and `truenas_api_client` installed, create an API key at `<TRUENAS_HOSTNAME_OR_IP>/ui/apikeys` and set:
+
+```
+export DEPLOY_TRUENAS_APIKEY="<API_KEY_GENERATED_IN_THE_WEB_UI>"   # required in this mode
+export DEPLOY_TRUENAS_HOSTNAME="<TRUENAS_HOSTNAME_OR_IP>"           # optional, default: localhost
+export DEPLOY_TRUENAS_PROTOCOL="wss"                                # optional, ws or wss, default: ws
+export DEPLOY_TRUENAS_PORT="443"                                    # optional, e.g. 80, 443, 8443
+acme.sh --deploy -d truenas.example.com --deploy-hook truenas_ws
+```
+
+The values are saved and reused on renewal. Setting `DEPLOY_TRUENAS_HOSTNAME`, `DEPLOY_TRUENAS_PROTOCOL` or `DEPLOY_TRUENAS_PORT` without an API key is an error. To switch an existing setup to local mode, remove the `SAVED_DEPLOY_TRUENAS_*` lines from the domain's conf file (e.g. `~/.acme.sh/truenas.example.com_ecc/truenas.example.com.conf`).
+
+To deploy from a machine without `midclt` and Python, use the `truenas_websocat` hook (section 48).
