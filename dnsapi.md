@@ -1211,15 +1211,23 @@ export ZM_Key="<key>"
 
 ## 40. Use DreamHost DNS API
 
-DNS API keys may be created at https://panel.dreamhost.com/?tree=home.api.
-Ensure the created key has `add` and `remove` privileges.
+Create an API key in the DreamHost panel at
+https://panel.dreamhost.com/?tree=api.dashboard.
+
+The key needs DNS Full Access, which provides the `dns:read` and `dns:write`
+permissions. Legacy API keys created for the old Web Panel API do not work with
+the new API.
+
+DreamHost API documentation:
+https://developers.dreamhost.com/#tag/dns-management
 
 ```sh
 export DH_API_KEY="<api key>"
-./acme.sh --issue --dns dns_dreamhost -d example.com -d *.example.com
+./acme.sh --issue --dns dns_dreamhost -d example.com -d '*.example.com'
 ```
 
-The `DH_API_KEY` will be saved in `~/.acme.sh/account.conf` and will be reused when needed.
+The `DH_API_KEY` will be saved in `~/.acme.sh/account.conf` and will be reused
+when needed.
 
 
 <a name="dns_da" />
