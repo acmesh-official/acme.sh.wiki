@@ -702,16 +702,20 @@ API Docs: https://sandbox.rest.easydns.net:3001/
 
 Note that initially you are only granted API access to a sandbox environment, not your live DNS settings.
 
+### Use easyDNS.net domain API
+
 ```sh
-export EASYDNS_Token="xxxxxxxxxxxxxxx.xxxxxxxx"
+export EASYDNS_Token="uxxxxxxxxxxxxxx.xxxxxxxx"
 export EASYDNS_Key="apixxxxxxxxxxxxxx.xxxxxxxx"
+# Optional: custom API endpoint (default: [https://rest.easydns.net](https://rest.easydns.net))
+# export EASYDNS_Api="[https://sandbox.rest.easydns.net:3001](https://sandbox.rest.easydns.net:3001)"
 ```
 
 Ok, let's issue a cert now:
 ```sh
 ./acme.sh --issue --dns dns_easydns -d example.com -d *.example.com
 ```
-The `EASYDNS_Token` and `EASYDNS_Key` will be saved in `~/.acme.sh/account.conf` and will be reused when needed.
+The `EASYDNS_Token`,`EASYDNS_Key` and `EASYDNS_Api` will be saved in `~/.acme.sh/account.conf` and will be reused when needed.
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/2647)
 
