@@ -68,7 +68,12 @@ from: [https://cygwin.com/](https://cygwin.com/)
 4) A scheduler task will be installed in your Windows scheduler to renew your certs.
 
 
-## 5. License
+## 5. How to change the key length or other settings of a cert
+
+`--renew` re-runs the saved issue and takes no new options. Run `--issue` again instead:
+https://github.com/acmesh-official/acme.sh/wiki/Change-the-key-length-or-other-settings
+
+## 6. License
 
 Copyright: acme.sh wiki contributors
 
