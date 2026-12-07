@@ -39,3 +39,5 @@ pardon: arnik@arnik.ru
 - otter827877
 - jonathan16091982
 - 126144201+jonathan16091982@users.noreply.github.com
+- theluckystrike
+- 51033404+theluckystrike@users.noreply.github.com
