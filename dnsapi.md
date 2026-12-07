@@ -411,12 +411,18 @@ and optionally (depending on DNS server)
 export NSUPDATE_ZONE="example.com"
 ```
 
+If `_acme-challenge.example.com` is a CNAME into another zone that you update dynamically, set
+```sh
+export NSUPDATE_FOLLOW_CNAME=1
+```
+and the update is sent for the name the CNAME points to, following a chain of up to five. `NSUPDATE_ZONE` is ignored when a CNAME was followed.
+
 Ok, let's issue a cert now:
 ```sh
 ./acme.sh --issue --dns dns_nsupdate -d example.com -d *.example.com
 ```
 
-The `NSUPDATE_SERVER`, `NSUPDATE_KEY`, and `NSUPDATE_ZONE` settings will be saved in `~/.acme.sh/account.conf` and will be reused when needed.
+The `NSUPDATE_SERVER`, `NSUPDATE_KEY`, `NSUPDATE_FOLLOW_CNAME` and `NSUPDATE_ZONE` settings will be saved in `~/.acme.sh/account.conf` and will be reused when needed.
 
 
 <a name="dns_lua" />
