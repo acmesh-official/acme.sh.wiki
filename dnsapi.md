@@ -1348,14 +1348,44 @@ https://github.com/joohoi/acme-dns
 # export ACMEDNS_PASSWORD="<password>"
 # export ACMEDNS_SUBDOMAIN="<subdomain>"
 
-./acme.sh --issue --dns dns_acmedns -d example.com -d *.example.com
+./acme.sh --issue --dns dns_acmedns -d example.com -d '*.example.com'
 ```
 
-The credentials will be saved in `~/.acme.sh/account.conf` and will be reused when needed.
+The credentials will be saved in the per-domain configuration and will be reused when needed.
+
+### Optional JSON storage
+
+Set `ACMEDNS_STORAGE` to an existing JSON file containing your acme-dns registrations:
+
+```json
+{
+  "example.com": {
+    "server_url": "https://auth.acme-dns.io",
+    "username": "<username>",
+    "password": "<password>",
+    "subdomain": "<subdomain>",
+    "fulldomain": "<subdomain>.auth.acme-dns.io"
+  }
+}
+```
+
+Add one entry per challenge domain, without the `_acme-challenge.` prefix. A domain and its wildcard share the same entry; `www.example.com` needs its own entry. Formatted and single-line JSON are supported. The format follows Certbot's acme-dns integration; `fulldomain` is retained for reference but is not read by this plugin.
+
+Create the CNAME `_acme-challenge.example.com` pointing to the registered `fulldomain`, then run:
+
+```sh
+export ACMEDNS_STORAGE="/absolute/path/to/accounts.json"
+chmod 600 "$ACMEDNS_STORAGE"
+./acme.sh --issue --dns dns_acmedns -d example.com -d '*.example.com'
+```
+
+With `ACMEDNS_STORAGE` set, the matching entry is loaded for every challenge. Missing files or entries without a non-empty `username`, `password`, or `subdomain` cause an error without registering a new account. The optional `server_url` applies only to that entry; otherwise, `ACMEDNS_BASE_URL` is used, defaulting to `https://auth.acme-dns.io`.
+
+The storage path is saved for renewals instead of the credentials. Keep the file available at that path. The plugin does not write registrations to this file.
 
 Note:
-There's another acme-dns client, whih is not shell only, but supports multi-domain and multiple acme-dns server with a single certificate.
-If Python is no issue for acme.sh setup, the have a look at https://github.com/maddes-b/acme-dns-client-2
+There's another acme-dns client, which is not shell-only, but supports multiple domains and multiple acme-dns servers with a single certificate.
+If Python is no issue for your acme.sh setup, have a look at https://github.com/maddes-b/acme-dns-client-2
 
 <a name="dns_tele3" />
 
