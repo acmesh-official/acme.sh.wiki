@@ -707,8 +707,8 @@ Note that initially you are only granted API access to a sandbox environment, no
 ```sh
 export EASYDNS_Token="uxxxxxxxxxxxxxx.xxxxxxxx"
 export EASYDNS_Key="apixxxxxxxxxxxxxx.xxxxxxxx"
-# Optional: custom API endpoint (default: [https://rest.easydns.net](https://rest.easydns.net))
-# export EASYDNS_Api="[https://sandbox.rest.easydns.net:3001](https://sandbox.rest.easydns.net:3001)"
+# Optional: custom API endpoint (default: https://rest.easydns.net)
+# export EASYDNS_Api="https://sandbox.rest.easydns.net:3001"
 ```
 
 Ok, let's issue a cert now:
