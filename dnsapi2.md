@@ -188,8 +188,49 @@ Then you can issue your certificates with:
 
 The `SCHLUNDTECH_USER` and `SCHLUNDTECH_PASSWORD` settings will be saved in `~/.acme.sh/account.conf` and will be reused when needed.
 
-Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/2246)
+### API key
 
+Instead of a user and a password you can authenticate with an API key. Create it in AutoDNS in the user menu, `API keys` (that is user management, section API), with `+`. The plugin sends it as a header and leaves the auth block out of the request entirely:
+
+```sh
+export SCHLUNDTECH_API_KEY="<api_key>"
+```
+
+The plugin only calls the zone inquire (`0205`) and the zone update task (`0202001`), so the key needs the `Zone` permissions read and update, nothing else: no domain, contact, certificate or job rights. Keys inherit no ACLs from the user they are created under, at least one ACL has to be set on the key itself.
+
+Reading alone is enough for the zone inquire, a missing write permission shows up at the first record change with `EF00562`. A key that is wrong, expired or that does not match the configured IP restriction answers `EF00222` instead, which is the error to expect when a renewal stops working out of the blue. Keeping an IP restriction on the host that runs the renewals is recommended, and the key has a runtime, so note the expiry date: an expired key fails the next renewal, not earlier.
+
+An API key is not tied to two-factor authentication, so accounts with 2FA need nothing beyond the key. User/password and API key are exclusive: if both are configured the plugin stops with an error instead of silently preferring one.
+
+### 2FA accounts
+
+If the AutoDNS user has two-factor authentication enabled (`auth_type = PASSWORD_TOKEN`), the gateway rejects the request with `EF1321005 The supplied token is missing/wrong`. Also export the base32 TOTP shared secret, the value your authenticator app is set up with (usually shown next to the QR code during enrolment):
+
+```sh
+export SCHLUNDTECH_TOTP_SECRET="<base32_totp_secret>"
+```
+
+When set, the plugin mints a fresh code for every request and sends it inside the auth block. It uses [`oathtool`](https://www.nongnu.org/oath-toolkit/) when that is installed and computes the code itself otherwise, so no extra package is required. The secret is saved to `~/.acme.sh/account.conf`, so unattended renewals keep working. The JSON API of the provider has no 2FA support, the XML API is required for such accounts.
+
+`oathtool` is optional, install it if you prefer it over the built in code:
+
+- Debian / Ubuntu: `apt-get install oathtool`
+- Fedora / RHEL: `dnf install oathtool`
+- Alpine: `apk add oath-toolkit-oathtool`
+- macOS (Homebrew): `brew install oath-toolkit`
+
+An API key sidesteps this completely, the token belongs to the password path only.
+
+A password containing `&`, `<`, `>` or a quote no longer needs any care: the plugin escapes every value before it builds the request. Older releases inserted them verbatim, the request document was broken and the gateway answered `EF00202 User does not exist or password is invalid`, which pointed at the wrong thing.
+
+Error codes worth knowing:
+
+- `EF1321005`: the account has 2FA, `SCHLUNDTECH_TOTP_SECRET` is missing or the clock is off.
+- `EF00222`: API key wrong or expired, or the IP restriction does not match.
+- `EF00562`: the API key lacks the permission for the task, usually the missing zone write.
+- `EF00202`: no usable authentication reached the gateway, or the request document was not parsed.
+
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/2246)
 
 <a name="dns_one"/>
 
