@@ -1869,3 +1869,28 @@ acme.sh --deploy -d truenas.example.com --deploy-hook truenas_ws
 The values are saved and reused on renewal. Setting `DEPLOY_TRUENAS_HOSTNAME`, `DEPLOY_TRUENAS_PROTOCOL` or `DEPLOY_TRUENAS_PORT` without an API key is an error. To switch an existing setup to local mode, remove the `SAVED_DEPLOY_TRUENAS_*` lines from the domain's conf file (e.g. `~/.acme.sh/truenas.example.com_ecc/truenas.example.com.conf`).
 
 To deploy from a machine without `midclt` and Python, use the `truenas_websocat` hook (section 48).
+
+## 54. Deploy your certificate to Alibaba Cloud VOD (视频点播)
+
+Use `ali_vod` for acceleration domains already configured in ApsaraVideo VOD. The hook uses the Shanghai endpoint (`cn-shanghai`) and shares the AccessKey pair saved by `dns_ali` and other Alibaba Cloud hooks. Grant the RAM user both `vod:SetVodDomainSSLCertificate` and `vod:DescribeVodDomainCertificateInfo`.
+
+使用 `ali_vod` 将证书部署到已接入阿里云视频点播的加速域名。该脚本使用上海地域的接口，与 `dns_ali` 等阿里云脚本共用已保存的 AccessKey。请为 RAM 用户授予 `vod:SetVodDomainSSLCertificate` 和 `vod:DescribeVodDomainCertificateInfo` 权限。
+
+If the certificate's main domain is the VOD domain, deploy it directly. Omit the two exports if acme.sh already has the credentials.
+
+如果证书主域名就是点播加速域名，可直接部署。已保存 AccessKey 时可省略前两行。
+
+```sh
+export Ali_Key="<AccessKey ID>"
+export Ali_Secret="<AccessKey secret>"
+acme.sh --deploy -d vod.example.com --ecc --deploy-hook ali_vod
+```
+
+For a wildcard or multi-domain certificate, keep `-d` set to the main domain used at issuance. Set `DEPLOY_ALI_VOD_DOMAIN` to one or more space-separated VOD domains covered by the certificate. acme.sh saves this list for renewals. Omit `--ecc` for an RSA certificate.
+
+使用泛域名或多域名证书时，`-d` 仍填写签发时的主域名。用 `DEPLOY_ALI_VOD_DOMAIN` 指定证书覆盖的点播加速域名，多个域名用空格分隔。续期时会复用该列表。RSA 证书请省略 `--ecc`。
+
+```sh
+export DEPLOY_ALI_VOD_DOMAIN="vod1.example.com vod2.example.com"
+acme.sh --deploy -d example.com --ecc --deploy-hook ali_vod
+```
