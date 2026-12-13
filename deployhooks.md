@@ -1597,23 +1597,23 @@ export DEPLOY_TRUENAS_PORT="443"         # HTTPS port of the TrueNAS web UI (def
 export DEPLOY_TRUENAS_UPDATE_FTP="no"    # yes or no (default: no), also updates the FTP certificate
 export DEPLOY_TRUENAS_UPDATE_APPS="no"   # yes or no (default: no), also updates apps that use a certificate
                                          # WARNING: this redeploys (restarts) every matching app
-export DEPLOY_TRUENAS_INSECURE="no"      # yes or no (default: no), see "First deployment"
 ```
 
-All variables except `DEPLOY_TRUENAS_INSECURE` are saved after a successful deployment and reused for renewals.
+All of these variables are saved after a successful deployment and reused for renewals. `DEPLOY_TRUENAS_INSECURE` (see "First deployment") is different: it is never saved and should not be exported.
 
 ### First deployment
 
-A new TrueNAS presents a self-signed certificate, which cannot be verified. For the first deployment only, skip verification:
+A new TrueNAS presents a self-signed certificate, which cannot be verified. For the first deployment only, skip verification by setting `DEPLOY_TRUENAS_INSECURE=yes` on the same line as the command:
 
 ```sh
 export DEPLOY_TRUENAS_APIKEY="<API key>"
 export DEPLOY_TRUENAS_HOSTNAME="nas.example.com"
-export DEPLOY_TRUENAS_INSECURE="yes"
-acme.sh --deploy -d example.com --deploy-hook truenas_websocat
+DEPLOY_TRUENAS_INSECURE=yes acme.sh --deploy -d example.com --deploy-hook truenas_websocat
 ```
 
-With `DEPLOY_TRUENAS_INSECURE=yes` the connection is encrypted but the server is not authenticated, so only use it on a network you trust. The setting is never saved: the next deployment and all renewals verify the certificate again without any further change.
+Do not `export` this variable. Written on the command line as shown, it applies to that one command only. With `export` it would stay set for the rest of the shell session and disable verification for every later deployment in it.
+
+With `DEPLOY_TRUENAS_INSECURE=yes` the connection is encrypted but the server is not authenticated, so only use it on a network you trust. The setting is never saved: the next deployment and all renewals verify the certificate again.
 
 Alternatively, import the first certificate by hand in the TrueNAS web UI (Credentials > Certificates), select it as the GUI certificate, and run the hook without `DEPLOY_TRUENAS_INSECURE`.
 
@@ -1636,7 +1636,7 @@ export DEPLOY_TRUENAS_PORT="443"
 acme.sh --deploy -d example.com --deploy-hook truenas_websocat
 ```
 
-The new values are saved after the deployment succeeds. If the saved hostname was an IP address or `localhost`, it has to be replaced with a name covered by the certificate, as shown above. If TrueNAS is still presenting a certificate that cannot be verified, add `export DEPLOY_TRUENAS_INSECURE="yes"` for this one run.
+The new values are saved after the deployment succeeds. If the saved hostname was an IP address or `localhost`, it has to be replaced with a name covered by the certificate, as shown above. If TrueNAS is still presenting a certificate that cannot be verified, prefix this one command with `DEPLOY_TRUENAS_INSECURE=yes` as shown under "First deployment".
 
 Note: if the API key was previously used over `ws`, TrueNAS may have revoked it. In that case generate a new key in the web UI and export it as `DEPLOY_TRUENAS_APIKEY` as well.
 
