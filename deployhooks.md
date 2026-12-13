@@ -1569,33 +1569,77 @@ the variable.
 | `HP_EWS_PFX_PASSWORD` | No  | random per run | Password for the generated PKCS#12 bundle. Set it only if you want the bundle to be reproducible |
 | `HP_EWS_INSECURE`     | No  | -              | Set to a non-empty value to skip TLS verification when talking to the printer. acme.sh's global `HTTPS_INSECURE` is honoured as well |
 
-
-
 ## 48. Deploy the cert on TrueNAS Scale Server without Python midclt command (with websocat binary)
 
-The deploy script supports TrueNAS Scale 25.04 or higher.
+This hook talks to the TrueNAS JSON-RPC WebSocket API with the `websocat` binary and `jq`. It does not need `midclt` or Python, so acme.sh can run on another machine (for example a firewall) and push the certificate to TrueNAS.
 
-The generally recommended deployment method is to run acme.sh on the TrueNAS server itself via the built-in midlct command, using the DNS API mode to authenticate to LetsEncrypt. Almost all TrueNAS servers are not (and should not be) exposed directly to the Internet, so authenticating to LetsEncrypt via the HTTP-01 challenge type is usually not feasible. 
+Supports TrueNAS Scale 25.04 or higher.
 
-(The locked-down nature of the TrueNAS web interface also makes it difficult. While it is possible to set a non-standard HTTP port for the web interface, you would still need to set up an additional HTTP server daemon (preferably in a jail) and redirect port 80 to your new HTTP daemon. You will also need to add the non-standard port number to the end of the DEPLOY_TRUENAS_HOSTNAME value. Since most DNS providers now have APIs this is a lot of unnecessary custom work that can be avoided by just using the DNS API approach.) 
+**The connection is always encrypted (`wss`) and the TrueNAS certificate is verified.** The hook sends the API key, which gives full administrative access to TrueNAS, and the private key of the certificate. Unencrypted `ws` is not supported.
 
-Before doing the deployment, you will need to generate an API Key for the server. In the TrueNAS web interface you can click on the gear wheel in the top right corner, then select API Keys from the menu. Carefully record the API Key since it will only be shown once. 
+### Variables
 
-The script uses the following environment variables, which only need to be set during the initial run. (The acme.sh deployment framework will store their values automatically for subsequent runs.) 
+Required:
 
-```
-DEPLOY_TRUENAS_APIKEY="<API_KEY_GENERATED_IN_THE_WEB_UI>"       # required
-DEPLOY_TRUENAS_PROTOCOL="ws"					# ws or wss	(default: ws)
-DEPLOY_TRUENAS_PORT="80"					# 80, 443, 8443	(default: 80)
-DEPLOY_TRUENAS_UPDATE_FTP="no"					# yes or no 	(default: no) also updates the FTP certificate
-DEPLOY_TRUENAS_UPDATE_APPS="no"					# yes or no	(default: no) also updates the certificate for any
+```sh
+export DEPLOY_TRUENAS_APIKEY="<API key generated in the TrueNAS web UI>"
+export DEPLOY_TRUENAS_HOSTNAME="nas.example.com"
 ```
 
-If you run acme.sh on a system other than the TrueNAS server then you will need to set the DEPLOY_TRUENAS_HOSTNAME to the IP or Hostname of the TrueNAS server.
+- The API key is shown only once when it is generated (`https://<truenas>/ui/apikeys`).
+- `DEPLOY_TRUENAS_HOSTNAME` has no default. It must be a name covered by the certificate you deploy. Do not use an IP address or `localhost`: once the new certificate is in place, the name is checked against it on every renewal.
 
+Optional:
+
+```sh
+export DEPLOY_TRUENAS_PROTOCOL="wss"     # only "wss" is accepted (default: wss)
+export DEPLOY_TRUENAS_PORT="443"         # HTTPS port of the TrueNAS web UI (default: 443)
+export DEPLOY_TRUENAS_UPDATE_FTP="no"    # yes or no (default: no), also updates the FTP certificate
+export DEPLOY_TRUENAS_UPDATE_APPS="no"   # yes or no (default: no), also updates apps that use a certificate
+                                         # WARNING: this redeploys (restarts) every matching app
+export DEPLOY_TRUENAS_INSECURE="no"      # yes or no (default: no), see "First deployment"
 ```
-acme.sh --insecure --deploy -d truenas.example.com --deploy-hook truenas_websocat
+
+All variables except `DEPLOY_TRUENAS_INSECURE` are saved after a successful deployment and reused for renewals.
+
+### First deployment
+
+A new TrueNAS presents a self-signed certificate, which cannot be verified. For the first deployment only, skip verification:
+
+```sh
+export DEPLOY_TRUENAS_APIKEY="<API key>"
+export DEPLOY_TRUENAS_HOSTNAME="nas.example.com"
+export DEPLOY_TRUENAS_INSECURE="yes"
+acme.sh --deploy -d example.com --deploy-hook truenas_websocat
 ```
+
+With `DEPLOY_TRUENAS_INSECURE=yes` the connection is encrypted but the server is not authenticated, so only use it on a network you trust. The setting is never saved: the next deployment and all renewals verify the certificate again without any further change.
+
+Alternatively, import the first certificate by hand in the TrueNAS web UI (Credentials > Certificates), select it as the GUI certificate, and run the hook without `DEPLOY_TRUENAS_INSECURE`.
+
+### Later deployments and renewals
+
+```sh
+acme.sh --deploy -d example.com --deploy-hook truenas_websocat
+```
+
+If this fails with a certificate error, check that `DEPLOY_TRUENAS_HOSTNAME` is a name covered by the deployed certificate, and that the machine running acme.sh trusts the issuing CA.
+
+### Migrating an existing configuration
+
+Earlier versions of this hook defaulted to `ws` on port 80 and saved those values. After updating, the hook stops with an error until the saved values are replaced. Set the new values once and deploy again:
+
+```sh
+export DEPLOY_TRUENAS_HOSTNAME="nas.example.com"
+export DEPLOY_TRUENAS_PROTOCOL="wss"
+export DEPLOY_TRUENAS_PORT="443"
+acme.sh --deploy -d example.com --deploy-hook truenas_websocat
+```
+
+The new values are saved after the deployment succeeds. If the saved hostname was an IP address or `localhost`, it has to be replaced with a name covered by the certificate, as shown above. If TrueNAS is still presenting a certificate that cannot be verified, add `export DEPLOY_TRUENAS_INSECURE="yes"` for this one run.
+
+Note: if the API key was previously used over `ws`, TrueNAS may have revoked it. In that case generate a new key in the web UI and export it as `DEPLOY_TRUENAS_APIKEY` as well.
+
 ## 49. Deploy the cert to a JetKVM KVM-over-IP device
 
 This hook uploads a certificate and private key to a [JetKVM](https://jetkvm.com)
