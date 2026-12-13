@@ -1,3 +1,5 @@
+> **Note** (as of Dec 2026): `dns-persist-01` validation is not yet implemented at Let's Encrypt or ZeroSSL. It's only available at LE test server. You cannot issue a new production cert with the commands below. See [deployment status](https://community.letsencrypt.org/t/dns-persist-01-deployment-status-and-timeline/246468)
+
 DNS persist mode lets you publish a **single, long-lived TXT record once** in your zone and then issue / renew certificates **forever without further DNS edits** — including unattended cron renewals.
 
 It implements [draft-ietf-acme-dns-persist-01](https://datatracker.ietf.org/doc/draft-ietf-acme-dns-persist/), an IETF draft that defines a persistent DNS authorization record at `_validation-persist.<your-domain>`.
