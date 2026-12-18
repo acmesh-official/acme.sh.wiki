@@ -83,3 +83,15 @@ by itself; no `--issue` is needed for that. A cert issued with
 `--keylength ec-256 --force` keeps its ec-256 key. With
 `--always-force-new-domain-key`, that renewal still uses the ec-256 key
 pre-generated last time, and the next renewal gets the ec-384 key.
+
+From version 3.1.9 on, the renewal that replaces the ec-256 key with the
+ec-384 key first copies the old key, mode 600, to `backup/key.ec-256.bak`
+in the cert dir:
+
+```
+~/.acme.sh/example.com_ecc/backup/key.ec-256.bak
+```
+
+If the copy cannot be made, the renewal stops before it orders the new
+cert, and the cron job tries again. An existing copy is never replaced.
+Keys moved by 3.1.8 were not kept.
