@@ -41,3 +41,5 @@ pardon: arnik@arnik.ru
 - 126144201+jonathan16091982@users.noreply.github.com
 - theluckystrike
 - 51033404+theluckystrike@users.noreply.github.com
+- hyeongijeon
+- 20420583+hyeongijeon@users.noreply.github.com
