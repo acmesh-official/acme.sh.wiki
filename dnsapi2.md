@@ -164,6 +164,7 @@
 - [240. Use Timeweb Host DNS API](#dns_timeweb_host)
 - [242. Use NodeRings DNS API](#dns_noderings)
 - [243. Use Site.eu DNS API](#dns_site_eu)
+- [244. Use Contabo.com DNS API](#dns_contabo)
 - [Use custom API](#dns_myapi)
 
 
@@ -4348,6 +4349,31 @@ export SITE_EU_API_KEY="..."
 The API finds the zone from the record name, so subdomains (`-d app.example.com`) work too. A domain and its wildcard can be issued in one run: each value is added and removed on its own.
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7456).
+
+```markdown
+<a name="dns_contabo"/>
+
+## 244. Use Contabo.com DNS API
+
+[Contabo.com](https://contabo.com) is a hosting provider with managed DNS. Create the API credentials in the Contabo customer panel under **API management** (an OAuth2 client with client id and client secret, plus the API user and its password). The domain must use Contabo DNS, i.e. it must be a zone in your Contabo account.
+
+```sh
+export Contabo_ClientID="your-client-id"
+export Contabo_ClientSecret="your-client-secret"
+export Contabo_APIUser="api-user@example.com"
+export Contabo_APIPassword="your-api-password"
+
+./acme.sh --issue --dns dns_contabo -d example.com -d '*.example.com'
+```
+
+`Contabo_ClientID`, `Contabo_ClientSecret`, `Contabo_APIUser` and `Contabo_APIPassword` are saved in `~/.acme.sh/account.conf` and reused for renewals.
+
+The plugin finds the zone by probing the domain suffixes (`_acme-challenge.acme.example.net` → `acme.example.net` → `example.net`), so subdomains (`-d acme.example.net`) work too. Wildcards are supported; a domain and its wildcard can be issued in one run. The `_acme-challenge` TXT records are created with TTL 300 and removed again after validation — the fulldomain is used exactly as given by acme.sh (the `_acme-challenge.` prefix is never stripped or re-added by the plugin), and the Contabo API returns record names as FQDN, so removal matches the fulldomain exactly, by name and value.
+
+Author: Roland Schliwinski
+
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7507).
+```
 
 <a name="dns_myapi"/>
 
