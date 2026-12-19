@@ -4350,7 +4350,6 @@ The API finds the zone from the record name, so subdomains (`-d app.example.com`
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7456).
 
-```markdown
 <a name="dns_contabo"/>
 
 ## 244. Use Contabo.com DNS API
@@ -4373,7 +4372,6 @@ The plugin finds the zone by probing the domain suffixes (`_acme-challenge.acme.
 Author: Roland Schliwinski
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7507).
-```
 
 <a name="dns_myapi"/>
 
