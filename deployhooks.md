@@ -861,6 +861,8 @@ If you run acme.sh on a system other than the TrueNAS server then you will need 
 acme.sh --insecure --deploy -d truenas.example.com --deploy-hook truenas
 ```
 
+Deprecation note: This deploy hook relies on the TrueNAS REST API which is deprecated in TrueNAS 25.04+ and will result in a warning. In TrueNAS 27, the REST API is completely removed and this hook will not function. For deployment to 25.04+, use either the [truenas_ws](#53-deploy-the-cert-on-truenas-scale-with-midclt-truenas_ws) or [truenas_websocat](#48-deploy-the-cert-on-truenas-scale-server-without-python-midclt-command-with-websocat-binary) deploy hook.
+
 ## 26. Deploy the cert on OpenMediaVault (OMV)
 
 This deploy script is tested on OpenMediaVault 5.x. It supports both local and remote deployment. The way it works is that if a cert with the matching domain name is not found, it will firstly create a dummy cert to get its uuid, and then replace it with your cert.
@@ -1640,6 +1642,8 @@ The new values are saved after the deployment succeeds. If the saved hostname wa
 
 Note: if the API key was previously used over `ws`, TrueNAS may have revoked it. In that case generate a new key in the web UI and export it as `DEPLOY_TRUENAS_APIKEY` as well.
 
+Deprecation note: This deploy hook relies on the TrueNAS API method `auth.login_with_api_key` which is deprecated and replaced by `auth.login_ex` in TrueNAS 27 and will result in a warning. In TrueNAS 28, `auth.login_with_api_key` is removed completely and this deploy hook will not function (`auth.login_ex` is not implemented yet.)
+
 ## 49. Deploy the cert to a JetKVM KVM-over-IP device
 
 This hook uploads a certificate and private key to a [JetKVM](https://jetkvm.com)
@@ -1913,6 +1917,8 @@ acme.sh --deploy -d truenas.example.com --deploy-hook truenas_ws
 The values are saved and reused on renewal. Setting `DEPLOY_TRUENAS_HOSTNAME`, `DEPLOY_TRUENAS_PROTOCOL` or `DEPLOY_TRUENAS_PORT` without an API key is an error. To switch an existing setup to local mode, remove the `SAVED_DEPLOY_TRUENAS_*` lines from the domain's conf file (e.g. `~/.acme.sh/truenas.example.com_ecc/truenas.example.com.conf`).
 
 To deploy from a machine without `midclt` and Python, use the `truenas_websocat` hook (section 48).
+
+Deprecation note: This deploy hook relies on the TrueNAS API method `auth.login_with_api_key` which is deprecated and replaced by `auth.login_ex` in TrueNAS 27 and will result in a warning. In TrueNAS 28, `auth.login_with_api_key` is removed completely and this deploy hook will not function (`auth.login_ex` is not implemented yet.)
 
 ## 54. Deploy your certificate to Alibaba Cloud VOD (视频点播)
 
