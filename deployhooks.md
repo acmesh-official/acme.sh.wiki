@@ -1944,3 +1944,71 @@ For a wildcard or multi-domain certificate, keep `-d` set to the main domain use
 export DEPLOY_ALI_VOD_DOMAIN="vod1.example.com vod2.example.com"
 acme.sh --deploy -d example.com --ecc --deploy-hook ali_vod
 ```
+
+## 55. Deploy the cert to a JetKVM Mini
+
+The `jetkvm_mini` deploy hook uploads certificates to a JetKVM Mini through
+its authenticated HTTPS JSON-RPC API. It is separate from the
+`jetkvm` SSH deploy hook for the original JetKVM.
+
+### Prerequisites
+
+- JetKVM Mini with HTTPS and API access enabled.
+- An Admin API token created on the device.
+- A certificate already issued by acme.sh for the Mini's hostname.
+- OpenSSL and a working acme.sh HTTP backend (curl or wget). The deploy host
+  also needs a direct TLS connection to the Mini for certificate verification.
+
+### Configuration and deployment
+
+Set the Admin API token in the environment from a protected source:
+
+```sh
+export DEPLOY_JETKVM_MINI_TOKEN
+```
+
+The token must already be set to its actual value; do not enter a literal
+token in shell history. The hook saves the token in the domain configuration
+for unattended renewals. Protect the acme.sh configuration and its backups.
+
+By default, the hook connects to `https://<certificate domain>`. Set
+`DEPLOY_JETKVM_MINI_URL` to an alternative HTTPS origin if needed, including
+a non-default HTTPS port. The final TLS certificate must still match the
+certificate domain.
+
+For an ECC certificate:
+
+```sh
+acme.sh --deploy -d kvm.example.com --ecc --deploy-hook jetkvm_mini
+```
+
+Omit `--ecc` for RSA certificates. If you use a custom acme.sh home or config
+home, use the same options as those used to issue the certificate.
+
+After successful deployment, future renewals reuse the saved deployment
+configuration.
+
+### TLS verification and first deployment
+
+The hook does not enable insecure HTTPS. If the device currently uses a
+private CA or self-signed certificate, use acme.sh's standard
+`--ca-bundle` or `--ca-path` options with the independently verified
+certificate or CA. The trust configuration must also trust the newly issued
+certificate chain for the post-deployment check. For staging use a dedicated
+test CA bundle, not the system trust store. With acme.sh 3.1.1, the custom
+CA bundle is saved during issuance/renewal, not during a deploy-only command.
+If it was not already saved, supply `--ca-bundle` on each deploy-only invocation
+and on the staging issuance or renewal. Explicitly specify `--staging` on
+staging renewals to avoid switching to the production CA.
+
+The hook waits briefly after upload and checks the actual served leaf
+certificate over a new hostname- and chain-verified TLS connection.
+The SHA-256 fingerprint must match the issued certificate before the hook
+reports success. The firmware may restart its HTTPS listener during upload;
+if the response is interrupted, the hook checks the served certificate
+before reporting success or failure rather than blindly resending the key.
+
+The Mini currently limits the PEM full chain to 8192 bytes and the PEM
+private key to 4096 bytes.
+
+API reference: [JetKVM Mini API](https://github.com/jetkvm/mini/blob/main/docs/api.md).
