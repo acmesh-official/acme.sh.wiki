@@ -1407,8 +1407,8 @@ export Baidu_SK="your-secret-access-key"
 export DEPLOY_BAIDU_CDN_DOMAIN="cdn.example.com"
 # To deploy a certificate to multiple domains
 export DEPLOY_BAIDU_CDN_DOMAIN="cdn1.example.com cdn2.example.com"
-# To deploy a wildcard certificate to domains with the same certId (retrieved from Baidu Cloud API):
-export DEPLOY_BAIDU_CDN_WILDCARD_APPLY_ALL_DOMAIN="cdn3.example.com"
+# To deploy a wildcard certificate to domains with the same certId (retrieved from Baidu Cloud CDN API):
+export DEPLOY_BAIDU_CDN_WILDCARD_APPLY_ALL_DOMAIN="cdn3.example.com" # single reference domain, will be added to domain list too
 ```
 
 Both main account AccessKey and sub account AccessKey are fine. However, if you use a sub account AccessKey, make sure the sub account has `CDNFullControlAccessPolicy` permission policy.
