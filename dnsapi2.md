@@ -3906,10 +3906,6 @@ Create an API token in the [Opteamax panel](https://panel.opteam.ax) under *API-
 export OPTEAMAX_Token="oxt_xxxxxxxxxxxxxxxxxxxxxxxx"
 ```
 
-Optional settings:
-
-- `OPTEAMAX_Api` overrides the API base url, which defaults to `https://api.opteam.ax/api/v2`.
-
 To issue a cert:
 
 ```sh
@@ -3919,6 +3915,19 @@ To issue a cert:
 The settings are saved on the first issuance and reused on renewal, so an unattended renewal needs nothing in its environment.
 
 The zone is detected from the account's own zone list, so a delegated subzone is used in preference to its parent, and DNS alias mode works as well.
+
+The challenge records are created with a lifetime of one hour. acme.sh removes them as soon as validation is done. If a run is interrupted before that, the API deletes them on its own after the hour, so no stale `_acme-challenge` records are left in the zone.
+
+### Using your own API server
+
+By default the plugin talks to `https://api.opteam.ax/api/v2`. To use your own name servers, run [dnsmanager](https://github.com/opteamax/dnsmanager), which provides the same API. Set `OPTEAMAX_Api` to your server, together with a token issued by that server:
+
+```sh
+export OPTEAMAX_Token="your_api_token"
+export OPTEAMAX_Api="https://dns-api.example.com/api/v2"
+```
+
+The URL includes the version path (`/api/v2`). Use `https`, because the token is sent with every request. `OPTEAMAX_Api` is saved together with the token and reused on renewal.
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7245)
 
