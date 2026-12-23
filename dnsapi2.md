@@ -165,6 +165,7 @@
 - [242. Use NodeRings DNS API](#dns_noderings)
 - [243. Use Site.eu DNS API](#dns_site_eu)
 - [244. Use Contabo.com DNS API](#dns_contabo)
+- [245. Use NordName.com DNS API](#dns_nordname)
 - [Use custom API](#dns_myapi)
 
 
@@ -4381,6 +4382,24 @@ The plugin finds the zone by probing the domain suffixes (`_acme-challenge.acme.
 Author: Roland Schliwinski
 
 Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7507).
+
+<a name="dns_nordname"/>
+
+## 245. Use NordName.com DNS API
+
+[NordName](https://nordname.com) is a domain registrar with managed DNS. The domain must use the NordName nameservers, and its DNS zone must be in your NordName account. Log in, open the [API page](https://app.nordname.eu/en/api-docs) and generate an API key. If you fill in the IP whitelist there, include the address of the machine that runs acme.sh.
+
+```sh
+export NORDNAME_API_KEY="..."
+
+./acme.sh --issue --dns dns_nordname -d example.com -d '*.example.com'
+```
+
+`NORDNAME_API_KEY` is saved in `~/.acme.sh/account.conf` and reused for renewals.
+
+The plugin finds the zone by probing the domain suffixes, so subdomains (`-d app.example.com`) work too. A domain and its wildcard can be issued in one run: each TXT value is added and removed on its own. The TXT records are created with TTL 3600, the lowest value that the free DNS plan allows.
+
+Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issues/7532).
 
 <a name="dns_myapi"/>
 
