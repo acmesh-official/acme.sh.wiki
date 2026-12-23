@@ -1411,6 +1411,8 @@ export DEPLOY_BAIDU_CDN_DOMAIN="cdn1.example.com cdn2.example.com"
 export DEPLOY_BAIDU_CDN_WILDCARD_APPLY_ALL_DOMAIN="cdn3.example.com" # single reference domain, will be added to domain list too
 # To exclude specified domains when deploying a wildcard certificate
 export DEPLOY_BAIDU_CDN_WILDCARD_APPLY_EXCLUDE_DOMAIN="exclude1.example.com exclude2.example.com" # domains to exclude for wildcard certificate deploy
+# To clear the exclusion list, set it to a name that matches no CDN domain
+export DEPLOY_BAIDU_CDN_WILDCARD_APPLY_EXCLUDE_DOMAIN="none.invalid"
 ```
 
 Both main account AccessKey and sub account AccessKey are fine. However, if you use a sub account AccessKey, make sure the sub account has `CDNFullControlAccessPolicy` permission policy.
