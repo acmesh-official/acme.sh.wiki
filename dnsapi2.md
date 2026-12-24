@@ -2590,9 +2590,9 @@ Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issu
 
 <a name="dns_openprovider_rest"/>
 
-## 176. Use OpenProvider (REST) DNS API *(merge request pending)*
+## 176. Use OpenProvider (REST) DNS API
 
-This script uses DNS API for [OpenProvider](https://www.openprovider.com) domain and dns service and is based on their newer REST [API documentation](https://docs.openprovider.com/doc/all). Now allowing usage of a single request validation entry for the DNS API script without the need to do a full DNS zone overlay everytime like in the older XML specifications.
+This script uses DNS API for [OpenProvider](https://www.openprovider.com) domain and dns service and is based on their REST [API documentation](https://developer.openprovider.com/) API. This allows usage of a single request validation entry for the DNS API script without the need to do a full DNS zone overlay everytime like in the legacy XML specifications.
 
 Before first execution define the following in sh (or bash):
 ```sh
@@ -2606,7 +2606,7 @@ The API authentication is based on the [OpenProvider control panel](https://cp.o
 
 Both `OPENPROVIDER_REST_USERNAME` and `OPENPROVIDER_REST_PASSWORD` will be saved in `~/.acme.sh/account.conf` and will be reused when needed.
 
-If there are multiple control panel contacts (like admin/tech/billing) under a reseller account, decide which account/contact you want to use for API connection/integration and use its username and password. You could create a dedicated account for the DNS API scripting to be executed. For more information please use the OpenProvider article [Getting-started-with-Openprovider-API](https://support.openprovider.eu/hc/en-us/articles/360025683173-Getting-started-with-Openprovider-API)
+If there are multiple control panel contacts (like admin/tech/billing) under a reseller account, decide which account/contact you want to use for API connection/integration and use its username and password. You could create a dedicated account for the DNS API scripting to be executed. For more information please use the OpenProvider [get started](https://developer.openprovider.com/get-started.html) documentation.
 
 To issue a cert:
 ```sh
