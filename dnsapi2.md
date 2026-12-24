@@ -2592,7 +2592,7 @@ Report any bugs or issues [here](https://github.com/acmesh-official/acme.sh/issu
 
 ## 176. Use OpenProvider (REST) DNS API
 
-This script uses DNS API for [OpenProvider](https://www.openprovider.com) domain and dns service and is based on their REST [API documentation](https://developer.openprovider.com/) API. This allows usage of a single request validation entry for the DNS API script without the need to do a full DNS zone overlay everytime like in the legacy XML specifications.
+This script uses DNS API for [OpenProvider](https://www.openprovider.com) domain and dns service and is based on their REST [API documentation](https://developer.openprovider.com/). This allows usage of a single request validation entry for the DNS API script without the need to do a full DNS zone overlay everytime like in the legacy XML specifications.
 
 Before first execution define the following in sh (or bash):
 ```sh
