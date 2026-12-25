@@ -821,3 +821,18 @@ acme.sh --set-notify --notify-hook healthchecks --notify-level 3
 `--notify-level 3` is required so a ping is sent even when all certs are skipped. Use the default notify mode (bulk, `--notify-mode 0`): it sends one ping per run with the worst result.
 
 The `HEALTHCHECKS_URL` will be saved in ~/.acme.sh/account.conf and will be reused when needed.
+
+## 30. Set notification for WxPusher
+
+This hook requires a version of acme.sh that includes `notify/wxpusher.sh` and `_post_file` (see [PR #7541](https://github.com/acmesh-official/acme.sh/pull/7541)), plus `jq` 1.6 or later and `mktemp`. It sends a fixed test, success, failure or skip message to one recipient. It omits the original subject, hostnames and certificate names. Check your local logs for details.
+
+Get your own [Simple Push Token (SPT)](https://wxpusher.zjiecode.com/docs/spt.html?utm_source=acme-sh&utm_medium=integration&utm_campaign=cert-renewal&utm_content=guide-spt#get). Save it as one line in a private file (mode 0600) in a trusted directory (mode 0700) accessible to the account running acme.sh. Keep the token out of commands and logs.
+
+The following command sends a real test notification and sets the notification hook list. If you already use other hooks, include them in the comma-separated list to keep them enabled.
+
+```sh
+export WXPUSHER_SPT_FILE="/path/to/private/wxpusher-spt"
+acme.sh --set-notify --notify-hook wxpusher
+```
+
+Check your client for `acme.sh notification test.` Only the absolute file path is saved in `account.conf`. Keep the file available for future cron runs. To rotate the token, securely replace its contents.
